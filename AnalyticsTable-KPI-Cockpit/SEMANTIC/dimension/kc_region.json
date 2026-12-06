@@ -1,0 +1,16 @@
+{
+  "createdAt": "2026-12-04T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:kc_orders",
+  "dataType": "string",
+  "expression": "region",
+  "folder": "KPI Cockpit",
+  "id": "kc_region",
+  "kind": "dimension",
+  "name": "Region",
+  "owner": "Sales operations",
+  "tags": [
+    "kpi-cockpit"
+  ],
+  "updatedAt": "2026-12-04T08:00:00.000Z",
+  "urn": "urn:analytics:dimension:kc_region"
+}

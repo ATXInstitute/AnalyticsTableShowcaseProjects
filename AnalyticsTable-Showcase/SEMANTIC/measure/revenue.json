@@ -1,0 +1,22 @@
+{
+  "agg": "sum",
+  "businessDefinition": "Invoiced amount in euros, net of discounts, summed over order lines.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "expression": "revenue",
+  "folder": "Sales",
+  "id": "revenue",
+  "kind": "measure",
+  "name": "Revenue",
+  "owner": "Sales operations",
+  "synonyms": [
+    "sales",
+    "turnover",
+    "net sales"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:measure:revenue"
+}

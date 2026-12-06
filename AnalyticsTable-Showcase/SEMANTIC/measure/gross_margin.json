@@ -1,0 +1,21 @@
+{
+  "agg": "sum",
+  "businessDefinition": "Revenue minus cost of goods, in euros.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "expression": "revenue - cost",
+  "folder": "Sales",
+  "id": "gross_margin",
+  "kind": "measure",
+  "name": "Gross margin",
+  "owner": "Sales operations",
+  "synonyms": [
+    "margin",
+    "gross profit"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:measure:gross_margin"
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "atx-data-access/v1",
+  "version": 1,
+  "description": "DataAccess-RLS-Test: row- and column-level security on two DuckDB tables, a view chain, and a sheet. See README.md.",
+  "owners": [
+    "desktop",
+    "group:atx-data-owners"
+  ],
+  "hashSalt": "rls-test-salt-NOT-A-SECRET-0123456789",
+  "attributes": {
+    "region": {
+      "group:sales-emea": [
+        "EMEA"
+      ],
+      "user:anna@atx-test.example": [
+        "APAC"
+      ]
+    },
+    "dept": {
+      "group:managers-ops": [
+        "Ops"
+      ]
+    }
+  },
+  "personas": [
+    {
+      "id": "owner",
+      "label": "Data owner (sees everything)",
+      "user": "owner@atx-test.example",
+      "groups": [
+        "atx-data-owners"
+      ],
+      "rbacRole": "analyst"
+    },
+    {
+      "id": "emea-sales",
+      "label": "EMEA sales",
+      "user": "gus@atx-test.example",
+      "groups": [
+        "sales",
+        "sales-emea"
+      ]
+    },
+    {
+      "id": "anna",
+      "label": "Anna — EMEA sales, also covers APAC",
+      "user": "anna@atx-test.example",
+      "groups": [
+        "sales",
+        "sales-emea"
+      ]
+    },
+    {
+      "id": "bob",
+      "label": "Bob — sales, no region assigned yet",
+      "user": "bob@atx-test.example",
+      "groups": [
+        "sales"
+      ]
+    },
+    {
+      "id": "risk",
+      "label": "Risk (all trades, counterparties pseudonymised)",
+      "user": "rita@atx-test.example",
+      "groups": [
+        "risk"
+      ]
+    },
+    {
+      "id": "auditor",
+      "label": "Internal audit (masked traders, no commission or contacts)",
+      "user": "audit@atx-test.example",
+      "groups": [
+        "audit"
+      ]
+    },
+    {
+      "id": "hr",
+      "label": "HR (all staff, all columns)",
+      "user": "hr@atx-test.example",
+      "groups": [
+        "hr"
+      ]
+    },
+    {
+      "id": "ops-manager",
+      "label": "Ops manager (Ops salaries; everyone else without pay)",
+      "user": "olga@atx-test.example",
+      "groups": [
+        "managers",
+        "managers-ops"
+      ]
+    },
+    {
+      "id": "outsider",
+      "label": "Outsider (no grant at all)",
+      "user": "guest@atx-test.example",
+      "groups": [
+        "contractors"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "trades",
+      "kind": "table",
+      "name": "trades",
+      "description": "Trades: sales see their own regions; risk sees all trades with pseudonymised counterparties; audit sees all trades with masked traders.",
+      "rules": [
+        {
+          "id": "sales-by-region",
+          "description": "Sales see the regions they hold. Commission is empty, traders are pseudonyms, counterparty e-mails are masked.",
+          "principals": [
+            "group:sales"
+          ],
+          "rows": {
+            "column": "region",
+            "op": "in",
+            "attribute": "region"
+          },
+          "columns": {
+            "commission": "null",
+            "trader": "hash",
+            "counterparty_email": {
+              "mask": {
+                "keepLast": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "risk-all-rows",
+          "description": "Risk sees every trade; counterparties are pseudonyms so exposure can still be grouped by counterparty.",
+          "principals": [
+            "group:risk"
+          ],
+          "rows": "all",
+          "columns": {
+            "counterparty_email": "hash"
+          }
+        },
+        {
+          "id": "audit-all-rows",
+          "description": "Audit sees every trade with traders masked; commission and contacts are not there at all.",
+          "principals": [
+            "group:audit"
+          ],
+          "rows": "all",
+          "columns": {
+            "trader": {
+              "mask": {
+                "keepLast": 2
+              }
+            },
+            "commission": "hide",
+            "counterparty_email": "hide"
+          }
+        },
+        {
+          "id": "owners",
+          "description": "Data owners and the desktop user who built this project.",
+          "principals": [
+            "desktop",
+            "group:atx-data-owners"
+          ],
+          "rows": "all"
+        }
+      ]
+    },
+    {
+      "id": "employees",
+      "kind": "table",
+      "name": "employees",
+      "description": "Staff: HR sees everything; a manager sees pay for their own department and names for everyone; national ids never leave HR.",
+      "rules": [
+        {
+          "id": "hr",
+          "principals": [
+            "group:hr"
+          ],
+          "rows": "all"
+        },
+        {
+          "id": "manager-own-dept",
+          "principals": [
+            "group:managers"
+          ],
+          "rows": {
+            "column": "dept",
+            "op": "eq",
+            "attribute": "dept"
+          },
+          "columns": {
+            "national_id": "hide"
+          }
+        },
+        {
+          "id": "manager-directory",
+          "principals": [
+            "group:managers"
+          ],
+          "rows": "all",
+          "columns": {
+            "salary": "null",
+            "national_id": "hide"
+          }
+        },
+        {
+          "id": "owners",
+          "principals": [
+            "desktop",
+            "group:atx-data-owners"
+          ],
+          "rows": "all"
+        }
+      ]
+    },
+    {
+      "id": "salaries-sheet",
+      "kind": "sheet",
+      "sheet": "Salaries",
+      "headerRow": 2,
+      "description": "The Salaries sheet: the same rules as the employees table, applied to cells.",
+      "rules": [
+        {
+          "id": "hr",
+          "principals": [
+            "group:hr"
+          ],
+          "rows": "all"
+        },
+        {
+          "id": "manager-own-dept",
+          "principals": [
+            "group:managers"
+          ],
+          "rows": {
+            "column": "Dept",
+            "op": "eq",
+            "attribute": "dept"
+          },
+          "columns": {
+            "Email": {
+              "mask": {
+                "keepLast": 12
+              }
+            }
+          }
+        },
+        {
+          "id": "manager-directory",
+          "principals": [
+            "group:managers"
+          ],
+          "rows": "all",
+          "columns": {
+            "Salary": "null",
+            "Email": "null"
+          }
+        },
+        {
+          "id": "owners",
+          "principals": [
+            "desktop",
+            "group:atx-data-owners"
+          ],
+          "rows": "all"
+        }
+      ]
+    }
+  ]
+}

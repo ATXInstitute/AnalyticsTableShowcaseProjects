@@ -1,0 +1,73 @@
+{
+  "kind": "dashboard",
+  "urn": "urn:analytics:dashboard:semantic_layer_test",
+  "id": "semantic_layer_test",
+  "name": "Semantic-Layer-Test",
+  "description": "Governed metrics on a dashboard: a hierarchy level on a chart, and a geo filter that only reaches widgets reading geo (G5).",
+  "tags": [
+    "semantic-layer-test"
+  ],
+  "layout": {
+    "cols": 12,
+    "rowHeight": 32
+  },
+  "filters": [
+    {
+      "id": "emea",
+      "filterUrn": "urn:analytics:filter:emea_only",
+      "defaultEnabled": false
+    },
+    {
+      "id": "completed",
+      "filterUrn": "urn:analytics:filter:completed_only",
+      "defaultEnabled": false
+    }
+  ],
+  "widgets": [
+    {
+      "id": "revenue_by_region",
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Revenue by region",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 8
+      },
+      "measureUrns": [
+        "urn:analytics:measure:revenue"
+      ],
+      "dimensionUrn": "urn:analytics:dimension:geography/Region"
+    },
+    {
+      "id": "revenue_by_category",
+      "type": "table",
+      "title": "Revenue by category",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 8
+      },
+      "measureUrns": [
+        "urn:analytics:measure:revenue"
+      ],
+      "dimensionUrns": [
+        "urn:analytics:dimension:product/Category"
+      ]
+    },
+    {
+      "id": "completed_kpi",
+      "type": "kpi",
+      "title": "Completed revenue",
+      "layout": {
+        "x": 0,
+        "y": 8,
+        "w": 6,
+        "h": 8
+      },
+      "measureUrn": "urn:analytics:measure:completed_revenue"
+    }
+  ]
+}

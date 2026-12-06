@@ -1,0 +1,16 @@
+{
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "description": "Only order lines booked in 2026 (January to September).",
+  "expression": "quarter LIKE '2026%'",
+  "folder": "Sales",
+  "id": "year_2026",
+  "kind": "filter",
+  "name": "Year 2026",
+  "owner": "Sales operations",
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:filter:year_2026"
+}

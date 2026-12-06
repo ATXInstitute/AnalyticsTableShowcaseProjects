@@ -1,0 +1,9 @@
+{
+  "app": "AnalyticsTableSchedules",
+  "version": 1,
+  "exportedAt": "2026-10-08T20:27:02.345Z",
+  "refreshTimeoutMinutes": 360,
+  "schedules": [],
+  "runs": {},
+  "importRuns": []
+}

@@ -1,0 +1,77 @@
+{
+  "app": "AnalyticsTablePipeline",
+  "binding": {
+    "includeHeaders": true,
+    "kind": "gridRange",
+    "label": "Live C1R39:C6R48",
+    "range": {
+      "endCol": 5,
+      "endRow": 47,
+      "startCol": 0,
+      "startRow": 38
+    },
+    "sheetId": "live"
+  },
+  "createdAt": "2026-06-30T06:10:00.000Z",
+  "id": "pipe-live-grow",
+  "name": "Live grow — merge the file, then add a day",
+  "onError": "stop",
+  "slug": "live-grow",
+  "steps": [
+    {
+      "enabled": true,
+      "id": "grow-sql",
+      "label": "1 — Merge what arrived, then add one day",
+      "order": 1,
+      "params": {
+        "connectionId": null,
+        "inputTableName": "input",
+        "limit": 5000,
+        "placement": {
+          "enabled": false,
+          "includeHeaders": true,
+          "mode": "pin",
+          "startCell": "C1R1"
+        },
+        "savedQueryId": null,
+        "savedQueryName": "live/append_next_day.sql",
+        "sql": "-- 1. Anything the scheduled import brought that we have not got yet.\n--    The > guard is what makes this safe to run twice.\nINSERT INTO sales_daily\nSELECT order_date, region, product, channel, revenue, units\nFROM daily_import\nWHERE order_date > (SELECT COALESCE(MAX(order_date), DATE '1900-01-01') FROM sales_daily);\n\n-- 2. One more day, from whatever the newest day now is. Works whether or\n--    not a file arrived. The drift is deterministic, not random.\nINSERT INTO sales_daily\nSELECT order_date + INTERVAL 1 DAY,\n       region, product, channel,\n       ROUND(revenue * (1 + ((CAST(strftime(order_date + INTERVAL 1 DAY, '%j') AS INTEGER) % 7) - 3) / 100.0), -1),\n       units\nFROM sales_daily\nWHERE order_date = (SELECT MAX(order_date) FROM sales_daily);\n\n-- 3. What this run produced. The last statement that returns rows becomes\n--    the pipeline table, so these are the rows that land on the sheet.\nSELECT strftime(order_date, '%Y-%m-%d') AS order_date,\n       region, product, channel, revenue, units\nFROM sales_daily\nWHERE order_date = (SELECT MAX(order_date) FROM sales_daily)\nORDER BY revenue DESC"
+      },
+      "type": "runSql"
+    },
+    {
+      "enabled": true,
+      "id": "grow-header",
+      "label": "2 — Paint the header",
+      "order": 2,
+      "params": {
+        "columns": [],
+        "style": {
+          "alignH": "center",
+          "backgroundColor": "#1B6FA8",
+          "bold": true,
+          "color": "#FFFFFF",
+          "fontSize": 11
+        }
+      },
+      "type": "formatHeader"
+    },
+    {
+      "enabled": true,
+      "id": "grow-borders",
+      "label": "3 — Box the result",
+      "order": 3,
+      "params": {
+        "color": "#12324F",
+        "columns": [],
+        "mode": "outside",
+        "style": "solid",
+        "target": "all",
+        "width": 2
+      },
+      "type": "borders"
+    }
+  ],
+  "updatedAt": "2026-06-30T06:10:00.000Z",
+  "version": 1
+}

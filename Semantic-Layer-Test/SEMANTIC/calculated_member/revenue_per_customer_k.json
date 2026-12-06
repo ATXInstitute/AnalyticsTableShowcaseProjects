@@ -1,0 +1,12 @@
+{
+  "createdAt": "2026-10-31T08:00:00.000Z",
+  "formula": "{{urn:analytics:calculated_member:revenue_per_customer}} / 1000",
+  "id": "revenue_per_customer_k",
+  "kind": "calculated_member",
+  "name": "Revenue per customer (thousands)",
+  "tags": [
+    "semantic-layer-test"
+  ],
+  "updatedAt": "2026-10-31T08:00:00.000Z",
+  "urn": "urn:analytics:calculated_member:revenue_per_customer_k"
+}

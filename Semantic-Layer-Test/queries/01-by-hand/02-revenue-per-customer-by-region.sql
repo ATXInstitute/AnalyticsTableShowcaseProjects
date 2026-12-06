@@ -1,0 +1,1 @@
+SELECT g.region, SUM(o.amount) / COUNT(DISTINCT c.customer_id) AS revenue_per_customer FROM orders o LEFT JOIN customers c ON c.customer_id = o.customer_id LEFT JOIN geo g ON g.city_id = c.city_id GROUP BY 1 ORDER BY 1

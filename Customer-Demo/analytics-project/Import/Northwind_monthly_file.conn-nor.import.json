@@ -1,0 +1,18 @@
+{
+  "app": "AnalyticsTableImportConfig",
+  "version": 1,
+  "savedAt": "2026-10-08T20:27:02.135Z",
+  "connection": {
+    "id": "conn-northwind-xlsx",
+    "name": "Northwind monthly file",
+    "kind": "excel",
+    "target": "${sampleDir}\\northwind-june.xlsx",
+    "hasSecrets": false,
+    "importOnStartup": false,
+    "isDefault": true,
+    "password": "",
+    "apiKey": "",
+    "githubToken": "",
+    "serviceAccountJson": ""
+  }
+}

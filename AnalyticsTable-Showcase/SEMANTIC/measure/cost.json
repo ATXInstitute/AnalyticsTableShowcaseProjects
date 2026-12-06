@@ -1,0 +1,21 @@
+{
+  "agg": "sum",
+  "businessDefinition": "Cost of the goods sold on the order lines, in euros.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "expression": "cost",
+  "folder": "Sales",
+  "id": "cost",
+  "kind": "measure",
+  "name": "Cost of goods",
+  "owner": "Sales operations",
+  "synonyms": [
+    "COGS",
+    "cost of sales"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:measure:cost"
+}

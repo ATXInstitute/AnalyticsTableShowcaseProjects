@@ -1,0 +1,13 @@
+{
+  "createdAt": "2026-10-31T08:00:00.000Z",
+  "dataType": "string",
+  "default": "Enterprise",
+  "id": "focus_segment",
+  "kind": "parameter",
+  "name": "Focus segment",
+  "tags": [
+    "semantic-layer-test"
+  ],
+  "updatedAt": "2026-10-31T08:00:00.000Z",
+  "urn": "urn:analytics:parameter:focus_segment"
+}

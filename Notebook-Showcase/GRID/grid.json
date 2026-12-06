@@ -1,0 +1,30 @@
+{
+  "app": "AnalyticsTableGrid",
+  "version": 1,
+  "savedAt": "2026-12-05T14:44:34.523Z",
+  "columnSizes": {
+    "nb-start": {
+      "C1": 140,
+      "C2": 900
+    },
+    "nb-sales": {
+      "C1": 90,
+      "C2": 80
+    },
+    "nb-long": {
+      "C1": 210,
+      "C2": 190,
+      "C3": 300,
+      "C4": 340,
+      "C5": 260,
+      "C6": 160,
+      "C7": 120
+    }
+  },
+  "rowSizes": {},
+  "columnColors": {},
+  "hiddenColumns": {},
+  "hiddenRows": {},
+  "condRules": [],
+  "outlineGroups": {}
+}

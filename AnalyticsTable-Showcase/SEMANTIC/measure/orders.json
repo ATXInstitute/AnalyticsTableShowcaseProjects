@@ -1,0 +1,21 @@
+{
+  "agg": "count",
+  "businessDefinition": "Number of order lines. Each order line has its own order id.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "expression": "order_id",
+  "folder": "Sales",
+  "id": "orders",
+  "kind": "measure",
+  "name": "Orders",
+  "owner": "Sales operations",
+  "synonyms": [
+    "order count",
+    "deals"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:measure:orders"
+}

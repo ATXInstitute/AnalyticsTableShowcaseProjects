@@ -1,0 +1,15 @@
+{
+  "agg": "sum",
+  "createdAt": "2026-10-31T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:orders",
+  "description": "Project measure on the shared Orders dataset. NULL discounts are ignored.",
+  "expression": "discount",
+  "id": "discount_total",
+  "kind": "measure",
+  "name": "Discount total",
+  "tags": [
+    "semantic-layer-test"
+  ],
+  "updatedAt": "2026-10-31T08:00:00.000Z",
+  "urn": "urn:analytics:measure:discount_total"
+}

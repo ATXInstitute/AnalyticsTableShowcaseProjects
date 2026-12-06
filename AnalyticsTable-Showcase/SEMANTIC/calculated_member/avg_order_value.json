@@ -1,0 +1,19 @@
+{
+  "businessDefinition": "Revenue divided by the number of order lines.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "folder": "Sales",
+  "formula": "{{urn:analytics:measure:revenue}} / NULLIF({{urn:analytics:measure:orders}}, 0)",
+  "id": "avg_order_value",
+  "kind": "calculated_member",
+  "name": "Average order value",
+  "owner": "Sales operations",
+  "synonyms": [
+    "AOV",
+    "average deal size"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:calculated_member:avg_order_value"
+}

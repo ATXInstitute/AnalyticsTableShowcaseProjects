@@ -1,0 +1,17 @@
+{
+  "app": "AnalyticsTableGrid",
+  "version": 1,
+  "savedAt": "2026-11-03T08:48:27.867Z",
+  "columnSizes": {
+    "readme": {
+      "C1": 60,
+      "C2": 460,
+      "C3": 620
+    },
+    "expected": {
+      "C1": 280,
+      "C2": 220,
+      "C3": 380
+    }
+  }
+}

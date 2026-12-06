@@ -1,0 +1,191 @@
+{
+  "app": "AnalyticsTablePipeline",
+  "binding": {
+    "includeHeaders": true,
+    "kind": "gridRange",
+    "label": "Report C1R5:C7R17",
+    "range": {
+      "endCol": 6,
+      "endRow": 16,
+      "startCol": 0,
+      "startRow": 4
+    },
+    "sheetId": "report"
+  },
+  "createdAt": "2026-10-11T06:00:00.000Z",
+  "id": "pipe-build-report",
+  "name": "Build executive report",
+  "onError": "stop",
+  "slug": "build-executive-report",
+  "steps": [
+    {
+      "enabled": true,
+      "id": "st-sql",
+      "label": "1 — Query DuckDB: 2026 by region and quarter",
+      "order": 1,
+      "params": {
+        "connectionId": null,
+        "inputTableName": "input",
+        "limit": 5000,
+        "placement": {
+          "enabled": false,
+          "includeHeaders": true,
+          "mode": "pin",
+          "startCell": "C1R5"
+        },
+        "savedQueryId": null,
+        "savedQueryName": null,
+        "sql": "WITH q AS (\n  SELECT region, quarter, COUNT(*) AS orders, SUM(units) AS units,\n         SUM(revenue) AS revenue, SUM(revenue - cost) AS profit\n  FROM sales GROUP BY region, quarter\n)\nSELECT c.region, c.quarter, c.orders, c.units,\n       ROUND(c.revenue, 2)                        AS revenue,\n       ROUND(100.0 * c.profit / c.revenue, 1)     AS margin_pct,\n       ROUND(100.0 * (c.revenue / p.revenue - 1), 1) AS vs_last_year_pct\nFROM q c\nLEFT JOIN q p\n  ON p.region = c.region\n AND p.quarter = CAST(CAST(substr(c.quarter, 1, 4) AS INTEGER) - 1 AS VARCHAR) || substr(c.quarter, 5)\nWHERE c.quarter LIKE '2026%'\nORDER BY c.region, c.quarter"
+      },
+      "type": "runSql"
+    },
+    {
+      "enabled": true,
+      "id": "st-header",
+      "label": "2 — Style the header",
+      "order": 2,
+      "params": {
+        "columns": [],
+        "style": {
+          "alignH": "center",
+          "backgroundColor": "#12324F",
+          "bold": true,
+          "color": "#FFFFFF",
+          "fontSize": 11
+        }
+      },
+      "type": "formatHeader"
+    },
+    {
+      "enabled": true,
+      "id": "st-borders",
+      "label": "3 — Rule the table",
+      "order": 3,
+      "params": {
+        "color": "#C9D8E4",
+        "columns": [],
+        "mode": "all",
+        "style": "solid",
+        "target": "all",
+        "width": 1
+      },
+      "type": "borders"
+    },
+    {
+      "enabled": true,
+      "id": "st-colour",
+      "label": "4 — Colour growth and margin",
+      "order": 4,
+      "params": {
+        "rules": [
+          {
+            "bg": "#E8F5EE",
+            "column": "vs_last_year_pct",
+            "fg": "#1E7B4D",
+            "id": "pc-up",
+            "name": "growth ≥ 20%",
+            "op": ">=",
+            "value": "20"
+          },
+          {
+            "bg": "#FDE7E9",
+            "column": "vs_last_year_pct",
+            "fg": "#A4262C",
+            "id": "pc-down",
+            "name": "below last year",
+            "op": "<",
+            "value": "0"
+          },
+          {
+            "bg": "#FDF2E9",
+            "column": "margin_pct",
+            "fg": "#B8571E",
+            "id": "pc-thin",
+            "name": "margin below 22%",
+            "op": "<",
+            "value": "22"
+          }
+        ]
+      },
+      "type": "condFormat"
+    },
+    {
+      "enabled": true,
+      "id": "st-pdf",
+      "label": "5 — Print the Executive Sales Pack (PDF)",
+      "order": 5,
+      "params": {
+        "skipWhenEmpty": true,
+        "spec": {
+          "dest": {
+            "dirPath": "${outDir}",
+            "fileName": "Aurora-Executive-Pack-${asOf}",
+            "kind": "pdf",
+            "reportId": "rpt-executive-pack"
+          },
+          "source": {
+            "firstRowAsHeader": true,
+            "kind": "grid",
+            "tabId": "report"
+          }
+        }
+      },
+      "type": "exportData"
+    },
+    {
+      "enabled": true,
+      "id": "st-xlsx",
+      "label": "6 — Write the Excel extract",
+      "order": 6,
+      "params": {
+        "skipWhenEmpty": true,
+        "spec": {
+          "dest": {
+            "dirPath": "${outDir}",
+            "fileName": "Aurora-region-quarter-${asOf}",
+            "includeHeader": true,
+            "kind": "xlsx",
+            "sheetName": "Region x quarter"
+          },
+          "source": {
+            "firstRowAsHeader": true,
+            "kind": "selection",
+            "rangeText": "C1R5:C7R17",
+            "tabId": "report"
+          }
+        }
+      },
+      "type": "exportData"
+    },
+    {
+      "enabled": true,
+      "id": "st-ai-summary",
+      "label": "7 — AI: write the executive summary on the Roadmap sheet",
+      "order": 7,
+      "params": {
+        "destination": {
+          "cell": "C2R64",
+          "includeProvenance": true,
+          "layout": "single",
+          "tabId": "roadmap"
+        },
+        "maxRows": 200,
+        "maxWords": 90,
+        "onFailure": "warn",
+        "prompt": "Write a short executive summary of this revenue bridge: total growth from Jan–Sep 2025 to Jan–Sep 2026, the region that contributed most, and any region that shrank. Quote the figures. Do not speculate about causes.",
+        "providerId": null,
+        "refresh": "auto",
+        "source": {
+          "headerRow": true,
+          "kind": "gridRange",
+          "range": "C8R37:C10R41",
+          "tabId": "roadmap"
+        },
+        "style": "text"
+      },
+      "type": "aiAnalyse"
+    }
+  ],
+  "updatedAt": "2026-10-11T06:00:00.000Z",
+  "version": 1
+}

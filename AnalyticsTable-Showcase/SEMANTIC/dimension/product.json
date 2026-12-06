@@ -1,0 +1,21 @@
+{
+  "businessDefinition": "The product line sold on the order line.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "dataType": "string",
+  "expression": "product",
+  "folder": "Sales",
+  "id": "product",
+  "kind": "dimension",
+  "name": "Product",
+  "owner": "Sales operations",
+  "synonyms": [
+    "product line",
+    "item"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:dimension:product"
+}

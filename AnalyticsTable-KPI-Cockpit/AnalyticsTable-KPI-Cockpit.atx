@@ -1,0 +1,1756 @@
+{
+  "app": "AnalyticsTableProject",
+  "version": 1,
+  "exportedAt": "2026-12-04T21:14:18.705Z",
+  "activeTabId": "start",
+  "tabs": [
+    {
+      "id": "start",
+      "kind": "sheet",
+      "name": "Start",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Nordlicht Outdoor — KPI Cockpit",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "ATX AnalyticsTable sample project · 18,309 order lines, 2024-01-01 to 2026-11-30, in project.duckdb · fictional company",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "WHAT IS IN IT",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Object",
+          "C2": "What it shows",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "KPI Cockpit (dashboard)",
+          "C2": "Six KPI cards — periods, comparisons, gauge, bullet, sparklines, targets, what-if — with a date filter, slicers, insight text, buttons, drill-down and saved views.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Regions (dashboard)",
+          "C2": "Region › Country › City drill-down, a heatmap grouped by month, a pivot to right-click → Show rows.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Numbers (sheet)",
+          "C2": "What every card must show, with its date window, taken from the database — check any card by hand.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "SEMANTIC\\ and EMBED\\",
+          "C2": "The same Revenue card on the governed model, as a URN dashboard for the in-app view and embedded frames.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "TEN THINGS TO TRY",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Try",
+          "C2": "How",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Read the six cards",
+          "C2": "Dashboard → Switch → KPI Cockpit. Each card names its period; the line under the number is the comparison.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Change the date filter",
+          "C2": "Order date → Last 30 days. Every card on order_date takes that window as its period and compares it with the 30 days before.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Pick a region",
+          "C2": "Region → EMEA. Cards, charts, pivot and the insight text follow; the filter bar shows a chip for it.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Drill down",
+          "C2": "Click EMEA in \"Revenue by region\": the chart shows its countries; click Germany for cities; the breadcrumb walks back.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Click a channel",
+          "C2": "In the channel donut, click Online: only the month chart and the pivot follow (Click filters → Only these widgets).",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Move the slider",
+          "C2": "What if prices change by → +5 %: the year-to-date card shows the adjusted value and says so.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Change the plan",
+          "C2": "Settings → Parameters → revenueTarget → 2800000: the plan bullet moves.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Apply a saved view",
+          "C2": "Click \"View: EMEA · last quarter\", or Dashboard → Views. Save your own with Dashboard → Save view.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Show the rows",
+          "C2": "Right-click a KPI card or the Regions pivot → Show rows: the order lines behind the number, up to 500, Save CSV.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Ask for a summary",
+          "C2": "Click the insight card → properties → Write summary: Ask Greg writes two or three sentences from the card numbers only (needs an AI provider).",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "The data ends on 2026-11-30. The cards measure their periods back from that day — the latest date in the data — not from today.",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        }
+      ],
+      "rowCount": 34,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "cockpit",
+      "kind": "dashboard",
+      "name": "KPI Cockpit",
+      "sql": "",
+      "columns": [],
+      "rows": [],
+      "rowCount": 0,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 100,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {},
+      "widgets": [
+        {
+          "id": "c-title",
+          "kind": "title",
+          "layout": {
+            "x": 24,
+            "y": 16,
+            "width": 1200,
+            "height": 58
+          },
+          "config": {
+            "text": "Nordlicht Outdoor — KPI Cockpit",
+            "fontSize": 24,
+            "fontBold": true,
+            "align": "left",
+            "vAlign": "middle",
+            "color": "#FFFFFF",
+            "backgroundColor": "#16324A"
+          }
+        },
+        {
+          "id": "c-date",
+          "kind": "dropdownFilter",
+          "layout": {
+            "x": 24,
+            "y": 88,
+            "width": 389.3333333333333,
+            "height": 92
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "column": "order_date",
+            "label": "Order date",
+            "mode": "date",
+            "dateAnchor": "latest",
+            "defaultDatePreset": "all"
+          }
+        },
+        {
+          "id": "c-region",
+          "kind": "dropdownFilter",
+          "layout": {
+            "x": 429.3333333333333,
+            "y": 88,
+            "width": 389.3333333333333,
+            "height": 92
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "column": "region",
+            "label": "Region"
+          }
+        },
+        {
+          "id": "c-channel",
+          "kind": "dropdownFilter",
+          "layout": {
+            "x": 834.6666666666666,
+            "y": 88,
+            "width": 389.3333333333333,
+            "height": 92
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "column": "channel",
+            "label": "Channel"
+          }
+        },
+        {
+          "id": "k-revenue-mtd",
+          "kind": "kpiNumber",
+          "layout": {
+            "x": 24,
+            "y": 196,
+            "width": 389.3333333333333,
+            "height": 176
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "dateColumn": "order_date",
+            "periodAnchor": "latest",
+            "thousandSeparator": ",",
+            "decimalSeparator": ".",
+            "numberStyle": {
+              "color": "#16324A",
+              "fontBold": true,
+              "fontSize": 28
+            },
+            "labelStyle": {
+              "color": "#5C7080",
+              "fontSize": 12
+            },
+            "label": "Revenue · month to date",
+            "valueColumn": "revenue",
+            "aggregation": "sum",
+            "period": "month",
+            "periodMode": "toDate",
+            "comparison": "previousPeriod",
+            "deltaMode": "both",
+            "prefix": "€",
+            "decimals": 0,
+            "sparkline": {
+              "enabled": true,
+              "bucket": "month",
+              "points": 12,
+              "style": "line"
+            }
+          }
+        },
+        {
+          "id": "k-orders-quarter",
+          "kind": "kpiNumber",
+          "layout": {
+            "x": 429.3333333333333,
+            "y": 196,
+            "width": 389.3333333333333,
+            "height": 176
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "dateColumn": "order_date",
+            "periodAnchor": "latest",
+            "thousandSeparator": ",",
+            "decimalSeparator": ".",
+            "numberStyle": {
+              "color": "#16324A",
+              "fontBold": true,
+              "fontSize": 28
+            },
+            "labelStyle": {
+              "color": "#5C7080",
+              "fontSize": 12
+            },
+            "label": "Orders · last full quarter",
+            "valueColumn": "order_id",
+            "aggregation": "count",
+            "period": "quarter",
+            "periodMode": "lastComplete",
+            "comparison": "previousYear",
+            "deltaMode": "pct",
+            "decimals": 0,
+            "sparkline": {
+              "enabled": true,
+              "bucket": "quarter",
+              "points": 8,
+              "style": "bars"
+            }
+          }
+        },
+        {
+          "id": "k-margin",
+          "kind": "kpiNumber",
+          "layout": {
+            "x": 834.6666666666666,
+            "y": 196,
+            "width": 389.3333333333333,
+            "height": 176
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "dateColumn": "order_date",
+            "periodAnchor": "latest",
+            "thousandSeparator": ",",
+            "decimalSeparator": ".",
+            "numberStyle": {
+              "color": "#16324A",
+              "fontBold": true,
+              "fontSize": 28
+            },
+            "labelStyle": {
+              "color": "#5C7080",
+              "fontSize": 12
+            },
+            "label": "Avg margin per line · 90 days",
+            "valueColumn": "margin_pct",
+            "aggregation": "avg",
+            "period": "rolling90",
+            "comparison": "target",
+            "target": 45,
+            "targetLabel": "Target",
+            "display": "gauge",
+            "decimals": 1,
+            "suffix": "%",
+            "colorRules": [
+              {
+                "basis": "target",
+                "op": "<",
+                "value": 95,
+                "color": "#B8571E"
+              }
+            ]
+          }
+        },
+        {
+          "id": "k-returns",
+          "kind": "kpiNumber",
+          "layout": {
+            "x": 24,
+            "y": 388,
+            "width": 389.3333333333333,
+            "height": 176
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "dateColumn": "order_date",
+            "periodAnchor": "latest",
+            "thousandSeparator": ",",
+            "decimalSeparator": ".",
+            "numberStyle": {
+              "color": "#16324A",
+              "fontBold": true,
+              "fontSize": 28
+            },
+            "labelStyle": {
+              "color": "#5C7080",
+              "fontSize": 12
+            },
+            "label": "Return rate · 30 days",
+            "valueColumn": "returned_pct",
+            "aggregation": "avg",
+            "period": "rolling30",
+            "comparison": "previousYear",
+            "deltaMode": "abs",
+            "higherIsBetter": false,
+            "target": 5,
+            "display": "bullet",
+            "decimals": 1,
+            "suffix": "%"
+          }
+        },
+        {
+          "id": "k-revenue-ytd",
+          "kind": "kpiNumber",
+          "layout": {
+            "x": 429.3333333333333,
+            "y": 388,
+            "width": 389.3333333333333,
+            "height": 176
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "dateColumn": "order_date",
+            "periodAnchor": "latest",
+            "thousandSeparator": ",",
+            "decimalSeparator": ".",
+            "numberStyle": {
+              "color": "#16324A",
+              "fontBold": true,
+              "fontSize": 28
+            },
+            "labelStyle": {
+              "color": "#5C7080",
+              "fontSize": 12
+            },
+            "label": "Revenue · year to date",
+            "valueColumn": "revenue",
+            "aggregation": "sum",
+            "period": "year",
+            "periodMode": "toDate",
+            "comparison": "target",
+            "targetParam": "revenueTarget",
+            "targetLabel": "Plan",
+            "adjustParam": "priceChange",
+            "display": "bullet",
+            "prefix": "€",
+            "decimals": 0
+          }
+        },
+        {
+          "id": "k-delivery",
+          "kind": "kpiNumber",
+          "layout": {
+            "x": 834.6666666666666,
+            "y": 388,
+            "width": 389.3333333333333,
+            "height": 176
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "dateColumn": "order_date",
+            "periodAnchor": "latest",
+            "thousandSeparator": ",",
+            "decimalSeparator": ".",
+            "numberStyle": {
+              "color": "#16324A",
+              "fontBold": true,
+              "fontSize": 28
+            },
+            "labelStyle": {
+              "color": "#5C7080",
+              "fontSize": 12
+            },
+            "label": "Avg delivery · last full quarter",
+            "valueColumn": "delivery_days",
+            "aggregation": "avg",
+            "period": "quarter",
+            "periodMode": "lastComplete",
+            "comparison": "previousYear",
+            "deltaMode": "both",
+            "higherIsBetter": false,
+            "decimals": 2,
+            "suffix": " days"
+          }
+        },
+        {
+          "id": "c-insight",
+          "kind": "insight",
+          "layout": {
+            "x": 24,
+            "y": 580,
+            "width": 588,
+            "height": 150
+          },
+          "config": {
+            "title": "What the numbers say",
+            "text": "Revenue this month is {{value:k-revenue-mtd}}, {{delta:k-revenue-mtd}} against the same days of October. Last quarter brought {{value:k-orders-quarter}} orders ({{delta:k-orders-quarter}} year on year). Returns run at {{value:k-returns}} against a {{target:k-returns}} ceiling. Year to date we stand at {{value:k-revenue-ytd}} of a {{target:k-revenue-ytd}} plan, with a price change of {{param:priceChange}} %. Filtered by: {{filters}}. Refreshed {{refreshed}}.",
+            "fontSize": 13,
+            "color": "#16324A",
+            "backgroundColor": "#EAF2FA",
+            "colorDeltas": true
+          }
+        },
+        {
+          "id": "c-whatif",
+          "kind": "whatIf",
+          "layout": {
+            "x": 628,
+            "y": 580,
+            "width": 290,
+            "height": 150
+          },
+          "config": {
+            "label": "What if prices change by",
+            "paramName": "priceChange",
+            "min": -10,
+            "max": 10,
+            "step": 0.5,
+            "defaultValue": 0,
+            "suffix": " %"
+          }
+        },
+        {
+          "id": "c-btn-reset",
+          "kind": "button",
+          "layout": {
+            "x": 934,
+            "y": 580,
+            "width": 290,
+            "height": 42
+          },
+          "config": {
+            "label": "Reset all filters",
+            "action": "resetFilters"
+          }
+        },
+        {
+          "id": "c-btn-view",
+          "kind": "button",
+          "layout": {
+            "x": 934,
+            "y": 634,
+            "width": 290,
+            "height": 42
+          },
+          "config": {
+            "label": "View: EMEA · last quarter",
+            "action": "applyView",
+            "viewId": "view-emea-last-quarter"
+          }
+        },
+        {
+          "id": "c-btn-regions",
+          "kind": "button",
+          "layout": {
+            "x": 934,
+            "y": 688,
+            "width": 290,
+            "height": 42
+          },
+          "config": {
+            "label": "Open the Regions board →",
+            "action": "goToDashboard",
+            "dashboardTabId": "regions",
+            "backgroundColor": "#16324A",
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "id": "c-chart-region",
+          "kind": "chart",
+          "layout": {
+            "x": 24,
+            "y": 746,
+            "width": 592,
+            "height": 300
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "chartType": "bar",
+            "dimension": "region",
+            "series": [
+              {
+                "column": "revenue"
+              }
+            ],
+            "aggregation": "sum",
+            "limit": 200,
+            "title": "Revenue by region — click to drill to country and city",
+            "showLegend": false,
+            "legendPosition": "bottom",
+            "showGrid": true,
+            "showXAxis": true,
+            "showYAxis": true,
+            "fontSize": 11,
+            "axisColor": "#5C7080",
+            "showDataLabels": true,
+            "curveType": "monotone",
+            "showDots": true,
+            "strokeWidth": 3,
+            "areaOpacity": 0.2,
+            "stacked": false,
+            "barRadius": 4,
+            "innerRadius": 0,
+            "showPercentage": true,
+            "valueFormat": {
+              "compact": true,
+              "decimals": 1,
+              "prefix": "€"
+            },
+            "sortBy": "valueDesc",
+            "drillLevels": [
+              "country",
+              "city"
+            ]
+          }
+        },
+        {
+          "id": "c-chart-month",
+          "kind": "chart",
+          "layout": {
+            "x": 632,
+            "y": 746,
+            "width": 592,
+            "height": 300
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "chartType": "line",
+            "dimension": "month",
+            "series": [
+              {
+                "column": "revenue"
+              }
+            ],
+            "aggregation": "sum",
+            "limit": 60,
+            "title": "Revenue by month",
+            "showLegend": false,
+            "legendPosition": "bottom",
+            "showGrid": true,
+            "showXAxis": true,
+            "showYAxis": true,
+            "fontSize": 11,
+            "axisColor": "#5C7080",
+            "showDataLabels": false,
+            "curveType": "monotone",
+            "showDots": true,
+            "strokeWidth": 3,
+            "areaOpacity": 0.2,
+            "stacked": false,
+            "barRadius": 4,
+            "innerRadius": 0,
+            "showPercentage": true,
+            "valueFormat": {
+              "compact": true,
+              "decimals": 1,
+              "prefix": "€"
+            },
+            "sortBy": "labelAsc"
+          }
+        },
+        {
+          "id": "c-chart-channel",
+          "kind": "chart",
+          "layout": {
+            "x": 24,
+            "y": 1062,
+            "width": 592,
+            "height": 300
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "chartType": "pie",
+            "dimension": "channel",
+            "series": [
+              {
+                "column": "revenue"
+              }
+            ],
+            "aggregation": "sum",
+            "limit": 200,
+            "title": "Channel mix — a click filters only the month chart and the pivot",
+            "showLegend": true,
+            "legendPosition": "bottom",
+            "showGrid": true,
+            "showXAxis": true,
+            "showYAxis": true,
+            "fontSize": 11,
+            "axisColor": "#5C7080",
+            "showDataLabels": true,
+            "curveType": "monotone",
+            "showDots": true,
+            "strokeWidth": 3,
+            "areaOpacity": 0.2,
+            "stacked": false,
+            "barRadius": 4,
+            "innerRadius": 60,
+            "showPercentage": true,
+            "valueFormat": {
+              "compact": true,
+              "decimals": 1,
+              "prefix": "€"
+            },
+            "clickTargetMode": "only",
+            "clickTargetIds": [
+              "c-chart-month",
+              "c-pivot"
+            ]
+          }
+        },
+        {
+          "id": "c-pivot",
+          "kind": "pivotTable",
+          "layout": {
+            "x": 632,
+            "y": 1062,
+            "width": 592,
+            "height": 300
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "rowDimensions": [
+              "category"
+            ],
+            "columnDimensions": [
+              "region"
+            ],
+            "valueColumn": "revenue",
+            "aggregation": "sum",
+            "showSubtotals": false,
+            "showGrandTotal": true,
+            "title": "Revenue by category and region",
+            "valueFormat": {
+              "decimals": 0,
+              "thousandSeparator": ",",
+              "prefix": "€"
+            },
+            "conditional": {
+              "enabled": true,
+              "mode": "dataBar",
+              "barColor": "rgba(15,108,189,0.30)"
+            }
+          }
+        }
+      ],
+      "dashboardTheme": {
+        "canvasBackground": "#F3F5F8",
+        "tileBackground": "#FFFFFF",
+        "tileBorderColor": "#D9DEE5",
+        "tileBorderWidth": 1,
+        "tileRadius": 10,
+        "textColor": "#1F2933",
+        "accentColor": "#0F6CBD",
+        "fontFamily": "Segoe UI, system-ui, sans-serif",
+        "palette": [
+          "#0F6CBD",
+          "#2E9E8F",
+          "#E3A21A",
+          "#C4314B",
+          "#6B5FB5",
+          "#5C7080"
+        ]
+      },
+      "dashboardRememberFilters": true,
+      "dashboardRefreshSeconds": 0,
+      "dashboardViews": [
+        {
+          "id": "view-emea-last-quarter",
+          "name": "EMEA · last quarter",
+          "filters": {
+            "c-date": {
+              "kind": "date",
+              "preset": "lastQuarter",
+              "from": "2026-07-01",
+              "to": "2026-10-01"
+            },
+            "c-region": "EMEA"
+          },
+          "cross": {},
+          "drill": {}
+        },
+        {
+          "id": "view-online-30-days",
+          "name": "Online · last 30 days",
+          "filters": {
+            "c-date": {
+              "kind": "date",
+              "preset": "last30",
+              "from": "2026-11-01",
+              "to": "2026-12-01"
+            },
+            "c-channel": "Online"
+          },
+          "cross": {},
+          "drill": {
+            "c-chart-region": [
+              "EMEA"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "regions",
+      "kind": "dashboard",
+      "name": "Regions",
+      "sql": "",
+      "columns": [],
+      "rows": [],
+      "rowCount": 0,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 100,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {},
+      "widgets": [
+        {
+          "id": "r-title",
+          "kind": "title",
+          "layout": {
+            "x": 24,
+            "y": 16,
+            "width": 924,
+            "height": 58
+          },
+          "config": {
+            "text": "Regions — where the revenue comes from",
+            "fontSize": 22,
+            "fontBold": true,
+            "align": "left",
+            "vAlign": "middle",
+            "color": "#FFFFFF",
+            "backgroundColor": "#16324A"
+          }
+        },
+        {
+          "id": "r-btn-back",
+          "kind": "button",
+          "layout": {
+            "x": 964,
+            "y": 16,
+            "width": 260,
+            "height": 58
+          },
+          "config": {
+            "label": "← Back to the KPI Cockpit",
+            "action": "goToDashboard",
+            "dashboardTabId": "cockpit"
+          }
+        },
+        {
+          "id": "r-date",
+          "kind": "dropdownFilter",
+          "layout": {
+            "x": 24,
+            "y": 88,
+            "width": 380,
+            "height": 92
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "column": "order_date",
+            "label": "Order date",
+            "mode": "date",
+            "dateAnchor": "latest",
+            "defaultDatePreset": "ytd"
+          }
+        },
+        {
+          "id": "r-drill",
+          "kind": "chart",
+          "layout": {
+            "x": 24,
+            "y": 196,
+            "width": 1200,
+            "height": 320
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "chartType": "barHorizontal",
+            "dimension": "region",
+            "series": [
+              {
+                "column": "revenue"
+              }
+            ],
+            "aggregation": "sum",
+            "limit": 200,
+            "title": "Revenue — Region › Country › City (click a bar)",
+            "showLegend": false,
+            "legendPosition": "bottom",
+            "showGrid": true,
+            "showXAxis": true,
+            "showYAxis": true,
+            "fontSize": 11,
+            "axisColor": "#5C7080",
+            "showDataLabels": true,
+            "curveType": "monotone",
+            "showDots": true,
+            "strokeWidth": 3,
+            "areaOpacity": 0.2,
+            "stacked": false,
+            "barRadius": 4,
+            "innerRadius": 0,
+            "showPercentage": true,
+            "valueFormat": {
+              "compact": true,
+              "decimals": 1,
+              "prefix": "€"
+            },
+            "sortBy": "valueDesc",
+            "drillLevels": [
+              "country",
+              "city"
+            ]
+          }
+        },
+        {
+          "id": "r-heatmap",
+          "kind": "chart",
+          "layout": {
+            "x": 24,
+            "y": 532,
+            "width": 1200,
+            "height": 300
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "chartType": "heatmap",
+            "dimension": "region",
+            "series": [
+              {
+                "column": "order_id"
+              }
+            ],
+            "aggregation": "count",
+            "limit": 2000,
+            "title": "Orders by region and month",
+            "showLegend": false,
+            "legendPosition": "bottom",
+            "showGrid": true,
+            "showXAxis": true,
+            "showYAxis": true,
+            "fontSize": 11,
+            "axisColor": "#5C7080",
+            "showDataLabels": false,
+            "curveType": "monotone",
+            "showDots": true,
+            "strokeWidth": 3,
+            "areaOpacity": 0.2,
+            "stacked": false,
+            "barRadius": 4,
+            "innerRadius": 0,
+            "showPercentage": true,
+            "valueFormat": {
+              "decimals": 0,
+              "thousandSeparator": ","
+            },
+            "heatmapColumnDimension": "order_date",
+            "heatmapColumnBucket": "month",
+            "heatmapLayout": "long",
+            "heatmapColorScheme": "blues",
+            "heatmapShowRowTotals": true
+          }
+        },
+        {
+          "id": "r-table",
+          "kind": "pivotTable",
+          "layout": {
+            "x": 24,
+            "y": 848,
+            "width": 1200,
+            "height": 300
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "orders",
+            "sourceKind": "table",
+            "rowDimensions": [
+              "country"
+            ],
+            "columnDimensions": [
+              "channel"
+            ],
+            "valueColumn": "revenue",
+            "aggregation": "sum",
+            "showSubtotals": false,
+            "showGrandTotal": true,
+            "title": "Revenue by country and channel — right-click → Show rows",
+            "valueFormat": {
+              "decimals": 0,
+              "thousandSeparator": ",",
+              "prefix": "€"
+            }
+          }
+        }
+      ],
+      "dashboardTheme": {
+        "canvasBackground": "#F3F5F8",
+        "tileBackground": "#FFFFFF",
+        "tileBorderColor": "#D9DEE5",
+        "tileBorderWidth": 1,
+        "tileRadius": 10,
+        "textColor": "#1F2933",
+        "accentColor": "#0F6CBD",
+        "fontFamily": "Segoe UI, system-ui, sans-serif",
+        "palette": [
+          "#0F6CBD",
+          "#2E9E8F",
+          "#E3A21A",
+          "#C4314B",
+          "#6B5FB5",
+          "#5C7080"
+        ]
+      },
+      "dashboardRememberFilters": true
+    },
+    {
+      "id": "numbers",
+      "kind": "sheet",
+      "name": "Numbers",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        },
+        {
+          "name": "C7",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "What every KPI card must show",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Taken from project.duckdb, windows measured back from 2026-11-30 (the latest order date). Nothing on this sheet is typed by hand.",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Card",
+          "C2": "Period (days)",
+          "C3": "Value",
+          "C4": "Compared with",
+          "C5": "Prior value",
+          "C6": "Change",
+          "C7": "What it shows"
+        },
+        {
+          "C1": "Revenue · month to date",
+          "C2": "2026-11-01 – 2026-11-30",
+          "C3": "€240,652",
+          "C4": "Previous period 2026-10-01 – 2026-10-30",
+          "C5": "€246,328",
+          "C6": "-2.3 %",
+          "C7": "November so far against the same 30 days of October; the line is the last 12 months."
+        },
+        {
+          "C1": "Orders · last full quarter",
+          "C2": "2026-07-01 – 2026-09-30",
+          "C3": "2020",
+          "C4": "Previous year 2025-07-01 – 2025-09-30",
+          "C5": "1758",
+          "C6": "+14.9 %",
+          "C7": "Q3 2026 against Q3 2025 — a whole quarter against the same quarter a year earlier."
+        },
+        {
+          "C1": "Avg margin per line · 90 days",
+          "C2": "2026-09-02 – 2026-11-30",
+          "C3": "44.3%",
+          "C4": "Target 45.0%",
+          "C5": "",
+          "C6": "-1.5 %",
+          "C7": "A gauge against a 45 % target; amber below 95 % of the target."
+        },
+        {
+          "C1": "Return rate · 30 days",
+          "C2": "2026-11-01 – 2026-11-30",
+          "C3": "6.5%",
+          "C4": "Previous year 2025-11-01 – 2025-11-30",
+          "C5": "5.3%",
+          "C6": "+23.2 %",
+          "C7": "Lower is better, so a rise is red. The bullet bar marks the 5 % ceiling."
+        },
+        {
+          "C1": "Revenue · year to date",
+          "C2": "2026-01-01 – 2026-11-30",
+          "C3": "€2,849,080",
+          "C4": "Target €3,000,000",
+          "C5": "",
+          "C6": "-5.0 %",
+          "C7": "Against the ${revenueTarget} plan; the What-if slider applies a price change to the value."
+        },
+        {
+          "C1": "Avg delivery · last full quarter",
+          "C2": "2026-07-01 – 2026-09-30",
+          "C3": "2.68 days",
+          "C4": "Previous year 2025-07-01 – 2025-09-30",
+          "C5": "2.96 days",
+          "C6": "-9.5 %",
+          "C7": "Faster is better: a fall in days is green."
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Check one by hand (SQL tab, Local DuckDB):",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "SELECT SUM(revenue) FROM orders WHERE order_date >= DATE '2026-11-01' AND order_date < DATE '2026-12-01'",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Revenue by region, last full quarter (2026-07-01 – 2026-09-30):",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "APAC",
+          "C2": "€158,063",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Americas",
+          "C2": "€296,230",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "EMEA",
+          "C2": "€392,970",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        }
+      ],
+      "rowCount": 24,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    }
+  ],
+  "cellStyles": {
+    "start": {
+      "0:0": {
+        "fontBold": true,
+        "fontSize": 22,
+        "color": "#16324A"
+      },
+      "1:0": {
+        "fontSize": 12,
+        "color": "#5C7080"
+      },
+      "3:0": {
+        "fontBold": true,
+        "color": "#0F6CBD"
+      },
+      "4:0": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "4:1": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "5:0": {
+        "fontBold": true
+      },
+      "5:1": {
+        "wrapText": true
+      },
+      "6:0": {
+        "fontBold": true
+      },
+      "6:1": {
+        "wrapText": true
+      },
+      "7:0": {
+        "fontBold": true
+      },
+      "7:1": {
+        "wrapText": true
+      },
+      "8:0": {
+        "fontBold": true
+      },
+      "8:1": {
+        "wrapText": true
+      },
+      "10:0": {
+        "fontBold": true,
+        "color": "#0F6CBD"
+      },
+      "11:0": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "11:1": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "12:0": {
+        "fontBold": true
+      },
+      "12:1": {
+        "wrapText": true
+      },
+      "13:0": {
+        "fontBold": true
+      },
+      "13:1": {
+        "wrapText": true
+      },
+      "14:0": {
+        "fontBold": true
+      },
+      "14:1": {
+        "wrapText": true
+      },
+      "15:0": {
+        "fontBold": true
+      },
+      "15:1": {
+        "wrapText": true
+      },
+      "16:0": {
+        "fontBold": true
+      },
+      "16:1": {
+        "wrapText": true
+      },
+      "17:0": {
+        "fontBold": true
+      },
+      "17:1": {
+        "wrapText": true
+      },
+      "18:0": {
+        "fontBold": true
+      },
+      "18:1": {
+        "wrapText": true
+      },
+      "19:0": {
+        "fontBold": true
+      },
+      "19:1": {
+        "wrapText": true
+      },
+      "20:0": {
+        "fontBold": true
+      },
+      "20:1": {
+        "wrapText": true
+      },
+      "21:0": {
+        "fontBold": true
+      },
+      "21:1": {
+        "wrapText": true
+      },
+      "23:0": {
+        "fontSize": 12,
+        "color": "#5C7080",
+        "fontItalic": true
+      }
+    },
+    "cockpit": {},
+    "regions": {},
+    "numbers": {
+      "0:0": {
+        "fontBold": true,
+        "fontSize": 22,
+        "color": "#16324A"
+      },
+      "1:0": {
+        "fontSize": 12,
+        "color": "#5C7080"
+      },
+      "3:0": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "3:1": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "3:2": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "3:3": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "3:4": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "3:5": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "3:6": {
+        "fontBold": true,
+        "backgroundColor": "#16324A",
+        "color": "#FFFFFF",
+        "cellAlignH": "center"
+      },
+      "4:0": {
+        "fontBold": true
+      },
+      "4:6": {
+        "wrapText": true,
+        "color": "#5C7080"
+      },
+      "5:0": {
+        "fontBold": true
+      },
+      "5:6": {
+        "wrapText": true,
+        "color": "#5C7080"
+      },
+      "6:0": {
+        "fontBold": true
+      },
+      "6:6": {
+        "wrapText": true,
+        "color": "#5C7080"
+      },
+      "7:0": {
+        "fontBold": true
+      },
+      "7:6": {
+        "wrapText": true,
+        "color": "#5C7080"
+      },
+      "8:0": {
+        "fontBold": true
+      },
+      "8:6": {
+        "wrapText": true,
+        "color": "#5C7080"
+      },
+      "9:0": {
+        "fontBold": true
+      },
+      "9:6": {
+        "wrapText": true,
+        "color": "#5C7080"
+      },
+      "12:0": {
+        "fontBold": true,
+        "color": "#0F6CBD"
+      },
+      "13:0": {
+        "fontFamily": "Consolas",
+        "color": "#5C7080"
+      },
+      "15:0": {
+        "fontBold": true,
+        "color": "#0F6CBD"
+      }
+    }
+  },
+  "savedQueries": [],
+  "parameters": [
+    {
+      "id": "p-revenue-target",
+      "name": "revenueTarget",
+      "expression": "3000000",
+      "format": "",
+      "description": "The 2026 revenue plan the year-to-date card is measured against. Try 2800000."
+    },
+    {
+      "id": "p-price-change",
+      "name": "priceChange",
+      "expression": "0",
+      "format": "",
+      "description": "What-if: a price change in percent, applied to the year-to-date revenue card. Set by the slider on the dashboard."
+    }
+  ],
+  "connections": [],
+  "reports": [],
+  "refreshSchedules": [],
+  "scheduleRuns": {},
+  "refreshTimeoutMinutes": 360,
+  "duckdbSizeLimitMb": 0,
+  "savedRecodeTables": [],
+  "pipelines": [],
+  "namedRanges": [],
+  "valueLists": [],
+  "listCells": {},
+  "rowFilters": {},
+  "filterIcons": {}
+}

@@ -1,0 +1,2422 @@
+{
+  "app": "AnalyticsTableProject",
+  "version": 1,
+  "exportedAt": "2026-10-31T08:00:00.000Z",
+  "activeTabId": "readme",
+  "tabs": [
+    {
+      "id": "readme",
+      "kind": "sheet",
+      "name": "Read me",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        },
+        {
+          "name": "C7",
+          "type": "TEXT"
+        },
+        {
+          "name": "C8",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Semantic-Layer-Test — the governed semantic layer, end to end",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Step",
+          "C2": "What to do",
+          "C3": "What you should see",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "1",
+          "C2": "Settings → Semantic objects. Before anything else: Validate all.",
+          "C3": "Dangling references: the project objects (SEMANTIC/) lean on shared ones you have not imported yet.",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "2",
+          "C2": "Import JSON… → bundles/shared-bundle.json, scope Shared.",
+          "C3": "40 shared objects. The list shows a Scope column: 40 Shared + 8 This project.",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "3",
+          "C2": "Validate all again.",
+          "C3": "No issues.",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "4",
+          "C2": "Import JSON… → bundles/broken-bundle.json (Shared), then Validate all.",
+          "C3": "FOUR issues: cycle trap_a↔trap_b, cycle trap_x→trap_y→trap_z, dangling trap_missing, unknown level \"Planet\". Delete the seven trap_* objects afterwards.",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "5",
+          "C2": "Open Revenue (measure). Note synonyms, business definition, owner.",
+          "C3": "Scope Shared, certification None.",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "6",
+          "C2": "Try a query: Revenue × Geography / Region.",
+          "C3": "AMER 46,230 · APAC 58,540 · EMEA 73,880 (see the Expected sheet for every case).",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "7",
+          "C2": "Request certification on Revenue and on Orders; certify both (Settings → Governance).",
+          "C3": "Chip turns Certified. Try a query again: provenance lists Revenue certified.",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "8",
+          "C2": "Edit Revenue's business definition, save.",
+          "C3": "Certification lapses (Lapsed). History shows two versions. Put the old text back → Certified again.",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "9",
+          "C2": "Save Revenue again with nothing changed.",
+          "C3": "Still Certified — a re-save is bookkeeping, not a definition change.",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "10",
+          "C2": "Try to save Discount total (a project measure) to the Shared scope.",
+          "C3": "Refused: the URN already exists in the project catalog (409).",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "11",
+          "C2": "Settings → Data access → Preview as web-team, then Try a query: Revenue.",
+          "C3": "Only web orders count (see Expected, persona rows).",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "12",
+          "C2": "Ask Greg — see the Ask Greg sheet for prompts and the badge each answer must carry.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "13",
+          "C2": "Transform → Pipelines → \"Governed revenue by region\" → Run.",
+          "C3": "The Governed pipeline sheet fills with EMEA 58,240 (33 orders) · APAC 37,970 (24 orders) · AMER 29,970 (22 orders). The run log names Revenue and Order count with their certification and version (#hash).",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "14",
+          "C2": "Edit the step: Geography / City, limit 3. Run.",
+          "C3": "The step FAILS: \"more than 3 rows\" — a cut result is never written as if complete. Untick \"Fail when the result is cut at the row limit\" and it passes with 3 rows.",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "15",
+          "C2": "Tick \"Run only on certified definitions\" and run before certifying Geography.",
+          "C3": "The step fails and names Geography (and Geography dataset if uncertified).",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Automated:",
+          "C2": "cd apps/bff && node --import tsx ../../testProjects/Semantic-Layer-Test/tools/verify.mjs   (offline; add --base http://127.0.0.1:<port> for live)",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "node --import tsx ../../testProjects/Semantic-Layer-Test/tools/ask-greg.mjs   (Ask Greg badges, scripted model)",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        }
+      ],
+      "rowCount": 30,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "model",
+      "kind": "sheet",
+      "name": "Model",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        },
+        {
+          "name": "C7",
+          "type": "TEXT"
+        },
+        {
+          "name": "C8",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Every semantic object in this test — scope, kind, id, name, synonyms, business definition",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Scope",
+          "C2": "Kind",
+          "C3": "Id",
+          "C4": "Name",
+          "C5": "Synonyms",
+          "C6": "Business definition",
+          "C7": "Definition",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dataset",
+          "C3": "orders",
+          "C4": "Orders",
+          "C5": "",
+          "C6": "Every order placed, whatever its status, in the currency of the invoice.",
+          "C7": "table orders",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dataset",
+          "C3": "customers",
+          "C4": "Customers",
+          "C5": "",
+          "C6": "",
+          "C7": "table customers",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dataset",
+          "C3": "geo",
+          "C4": "Geography",
+          "C5": "",
+          "C6": "",
+          "C7": "table geo",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dataset",
+          "C3": "products",
+          "C4": "Products",
+          "C5": "",
+          "C6": "",
+          "C7": "table products",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dataset",
+          "C3": "shipments",
+          "C4": "Shipments",
+          "C5": "",
+          "C6": "",
+          "C7": "table shipments",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dataset",
+          "C3": "completed_orders",
+          "C4": "Completed orders",
+          "C5": "",
+          "C6": "",
+          "C7": "SQL: SELECT * FROM {{urn:analytics:dataset:orders}} WHERE status = 'completed'",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "join",
+          "C3": "orders_customers",
+          "C4": "Orders → customers",
+          "C5": "",
+          "C6": "",
+          "C7": "orders.customer_id = customers.customer_id (many-to-one, left)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "join",
+          "C3": "customers_geo",
+          "C4": "Customers → geography",
+          "C5": "",
+          "C6": "",
+          "C7": "customers.city_id = geo.city_id (many-to-one, left)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "join",
+          "C3": "orders_products",
+          "C4": "Orders → products",
+          "C5": "",
+          "C6": "",
+          "C7": "orders.product_id = products.product_id (many-to-one, left)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "join",
+          "C3": "orders_shipments",
+          "C4": "Orders → shipments (to-many)",
+          "C5": "",
+          "C6": "",
+          "C7": "orders.order_id = shipments.order_id (one-to-many, left)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dimension",
+          "C3": "geography",
+          "C4": "Geography",
+          "C5": "location, territory",
+          "C6": "",
+          "C7": "region · levels Region → Country → City",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dimension",
+          "C3": "product",
+          "C4": "Product",
+          "C5": "",
+          "C6": "",
+          "C7": "category · levels Category → Subcategory → Product",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dimension",
+          "C3": "order_date",
+          "C4": "Order date",
+          "C5": "",
+          "C6": "",
+          "C7": "order_date · levels Year → Quarter → Month",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dimension",
+          "C3": "channel",
+          "C4": "Sales channel",
+          "C5": "",
+          "C6": "",
+          "C7": "channel",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dimension",
+          "C3": "status",
+          "C4": "Order status",
+          "C5": "",
+          "C6": "",
+          "C7": "status",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dimension",
+          "C3": "customer_name",
+          "C4": "Customer name",
+          "C5": "client name",
+          "C6": "",
+          "C7": "customer_name",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dimension",
+          "C3": "segment",
+          "C4": "Customer segment",
+          "C5": "",
+          "C6": "",
+          "C7": "segment",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "dimension",
+          "C3": "carrier",
+          "C4": "Carrier",
+          "C5": "",
+          "C6": "",
+          "C7": "carrier",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "revenue",
+          "C4": "Revenue",
+          "C5": "turnover, sales",
+          "C6": "Gross order value: list price times quantity, before discounts, every status included.",
+          "C7": "sum(amount)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "order_count",
+          "C4": "Order count",
+          "C5": "number of orders",
+          "C6": "",
+          "C7": "count(order_id)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "active_customers",
+          "C4": "Active customers",
+          "C5": "",
+          "C6": "Customers with at least one order.",
+          "C7": "count_distinct(customer_id)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "avg_order_value",
+          "C4": "Average order value",
+          "C5": "AOV, basket size",
+          "C6": "",
+          "C7": "avg(amount)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "smallest_order",
+          "C4": "Smallest order",
+          "C5": "",
+          "C6": "",
+          "C7": "min(amount)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "largest_order",
+          "C4": "Largest order",
+          "C5": "",
+          "C6": "",
+          "C7": "max(amount)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "units",
+          "C4": "Units sold",
+          "C5": "",
+          "C6": "",
+          "C7": "sum(qty)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "returned_revenue",
+          "C4": "Returned revenue",
+          "C5": "",
+          "C6": "",
+          "C7": "custom(SUM(amount) FILTER (WHERE status = 'returned'))",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "customer_count",
+          "C4": "Customer count",
+          "C5": "clients, customer base",
+          "C6": "",
+          "C7": "count_distinct(customer_id)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "shipment_count",
+          "C4": "Shipment count",
+          "C5": "",
+          "C6": "",
+          "C7": "count(shipment_id)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "measure",
+          "C3": "completed_revenue",
+          "C4": "Completed revenue",
+          "C5": "",
+          "C6": "Revenue of completed orders only (the SQL-view dataset).",
+          "C7": "sum(amount)",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "calculated_member",
+          "C3": "return_rate",
+          "C4": "Return rate",
+          "C5": "",
+          "C6": "",
+          "C7": "{{urn:analytics:measure:returned_revenue}} / {{urn:analytics:measure:revenue}}",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "parameter",
+          "C3": "min_amount",
+          "C4": "Minimum order amount",
+          "C5": "",
+          "C6": "",
+          "C7": "number, default 0",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "parameter",
+          "C3": "channels",
+          "C4": "Channels",
+          "C5": "",
+          "C6": "",
+          "C7": "list_string, default [\"web\",\"store\",\"phone\"], allowed [\"web\",\"store\",\"phone\"]",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "parameter",
+          "C3": "since",
+          "C4": "Orders since",
+          "C5": "",
+          "C6": "",
+          "C7": "date, default \"2025-01-01\"",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "parameter",
+          "C3": "include_returns",
+          "C4": "Include returns",
+          "C5": "",
+          "C6": "",
+          "C7": "boolean, default true",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "filter",
+          "C3": "completed_only",
+          "C4": "Completed orders only",
+          "C5": "",
+          "C6": "",
+          "C7": "status = 'completed'",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "filter",
+          "C3": "big_orders",
+          "C4": "Big orders",
+          "C5": "",
+          "C6": "",
+          "C7": "amount >= {{urn:analytics:parameter:min_amount}}",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "filter",
+          "C3": "in_channels",
+          "C4": "In the chosen channels",
+          "C5": "",
+          "C6": "",
+          "C7": "channel IN {{urn:analytics:parameter:channels}}",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "filter",
+          "C3": "since_date",
+          "C4": "Since a date",
+          "C5": "",
+          "C6": "",
+          "C7": "order_date >= {{urn:analytics:parameter:since}}",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "filter",
+          "C3": "returns_toggle",
+          "C4": "Returns on/off",
+          "C5": "",
+          "C6": "",
+          "C7": "({{urn:analytics:parameter:include_returns}} OR status <> 'returned')",
+          "C8": ""
+        },
+        {
+          "C1": "shared",
+          "C2": "filter",
+          "C3": "emea_only",
+          "C4": "EMEA only",
+          "C5": "",
+          "C6": "",
+          "C7": "region = 'EMEA'",
+          "C8": ""
+        },
+        {
+          "C1": "project",
+          "C2": "measure",
+          "C3": "discount_total",
+          "C4": "Discount total",
+          "C5": "",
+          "C6": "",
+          "C7": "sum(discount)",
+          "C8": ""
+        },
+        {
+          "C1": "project",
+          "C2": "dimension",
+          "C3": "order_size",
+          "C4": "Order size",
+          "C5": "",
+          "C6": "",
+          "C7": "CASE WHEN amount >= 1000 THEN 'large' ELSE 'small' END",
+          "C8": ""
+        },
+        {
+          "C1": "project",
+          "C2": "parameter",
+          "C3": "focus_segment",
+          "C4": "Focus segment",
+          "C5": "",
+          "C6": "",
+          "C7": "string, default \"Enterprise\"",
+          "C8": ""
+        },
+        {
+          "C1": "project",
+          "C2": "filter",
+          "C3": "focus_segment_only",
+          "C4": "Focus segment only",
+          "C5": "",
+          "C6": "",
+          "C7": "segment = {{urn:analytics:parameter:focus_segment}}",
+          "C8": ""
+        },
+        {
+          "C1": "project",
+          "C2": "calculated_member",
+          "C3": "revenue_per_customer",
+          "C4": "Revenue per customer",
+          "C5": "revenue per client",
+          "C6": "Revenue divided by the number of distinct customers who ordered.",
+          "C7": "{{urn:analytics:measure:revenue}} / {{urn:analytics:measure:customer_count}}",
+          "C8": ""
+        },
+        {
+          "C1": "project",
+          "C2": "calculated_member",
+          "C3": "revenue_per_customer_k",
+          "C4": "Revenue per customer (thousands)",
+          "C5": "",
+          "C6": "",
+          "C7": "{{urn:analytics:calculated_member:revenue_per_customer}} / 1000",
+          "C8": ""
+        },
+        {
+          "C1": "project",
+          "C2": "calculated_member",
+          "C3": "revenue_per_unit",
+          "C4": "Revenue per unit",
+          "C5": "",
+          "C6": "",
+          "C7": "{{urn:analytics:measure:revenue}} / {{urn:analytics:measure:units}}",
+          "C8": ""
+        },
+        {
+          "C1": "project",
+          "C2": "calculated_member",
+          "C3": "net_revenue",
+          "C4": "Net revenue",
+          "C5": "revenue after discount",
+          "C6": "Revenue minus every recorded discount.",
+          "C7": "{{urn:analytics:measure:revenue}} - {{urn:analytics:measure:discount_total}}",
+          "C8": ""
+        },
+        {
+          "C1": "trap (broken bundle)",
+          "C2": "calculated_member",
+          "C3": "trap_a",
+          "C4": "Trap A",
+          "C5": "",
+          "C6": "",
+          "C7": "{{urn:analytics:calculated_member:trap_b}} + 1",
+          "C8": ""
+        },
+        {
+          "C1": "trap (broken bundle)",
+          "C2": "calculated_member",
+          "C3": "trap_b",
+          "C4": "Trap B",
+          "C5": "",
+          "C6": "",
+          "C7": "{{urn:analytics:calculated_member:trap_a}} + 1",
+          "C8": ""
+        },
+        {
+          "C1": "trap (broken bundle)",
+          "C2": "calculated_member",
+          "C3": "trap_x",
+          "C4": "Trap X",
+          "C5": "",
+          "C6": "",
+          "C7": "{{urn:analytics:calculated_member:trap_y}} * 2",
+          "C8": ""
+        },
+        {
+          "C1": "trap (broken bundle)",
+          "C2": "calculated_member",
+          "C3": "trap_y",
+          "C4": "Trap Y",
+          "C5": "",
+          "C6": "",
+          "C7": "{{urn:analytics:calculated_member:trap_z}} * 2",
+          "C8": ""
+        },
+        {
+          "C1": "trap (broken bundle)",
+          "C2": "calculated_member",
+          "C3": "trap_z",
+          "C4": "Trap Z",
+          "C5": "",
+          "C6": "",
+          "C7": "{{urn:analytics:calculated_member:trap_x}} * 2",
+          "C8": ""
+        },
+        {
+          "C1": "trap (broken bundle)",
+          "C2": "measure",
+          "C3": "trap_orphan",
+          "C4": "Trap orphan",
+          "C5": "",
+          "C6": "",
+          "C7": "sum(amount)",
+          "C8": ""
+        },
+        {
+          "C1": "trap (broken bundle)",
+          "C2": "filter",
+          "C3": "trap_planet",
+          "C4": "Trap planet",
+          "C5": "",
+          "C6": "",
+          "C7": "{{urn:analytics:dimension:geography/Planet}} = 'Earth'",
+          "C8": ""
+        }
+      ],
+      "rowCount": 57,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "expected",
+      "kind": "sheet",
+      "name": "Expected",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        },
+        {
+          "name": "C7",
+          "type": "TEXT"
+        },
+        {
+          "name": "C8",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Every governed query the verifier runs, with the rows computed independently in tools/expect.mjs",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Case",
+          "C2": "What",
+          "C3": "Request (POST /api/semantic/query)",
+          "C4": "Expected rows",
+          "C5": "Persona",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "totals-every-agg",
+          "C2": "every agg type over all orders: sum, count, count_distinct, avg, min, max, custom",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\",\"active_customers\",\"avg_order_value\",\"smallest_order\",\"largest_order\",\"units\",\"returned_revenue\"]}",
+          "C4": "revenue=178650, order_count=120, active_customers=19, avg_order_value=1488.75, smallest_order=250, largest_order=3600, units=300, returned_revenue=27600",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "by-channel-null-group",
+          "C2": "grouped by a dimension with a NULL value (order 1051 has no channel)",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\",\"avg_order_value\"],\"dimensions\":[\"channel\"]}",
+          "C4": "channel=web, revenue=66010, order_count=39, avg_order_value=1692.564103 | channel=store, revenue=60170, order_count=40, avg_order_value=1504.25 | channel=phone, revenue=51570, order_count=40, avg_order_value=1289.25 | channel=NULL, revenue=900, order_count=1, avg_order_value=900",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "level-region-ordered",
+          "C2": "hierarchy level geography/Region through two joins, ordered",
+          "C3": "{\"measures\":[\"revenue\"],\"dimensions\":[\"geography/Region\"],\"orderBy\":[{\"ref\":\"geography/Region\",\"dir\":\"asc\"}]}",
+          "C4": "Geography / Region=AMER, revenue=46230 | Geography / Region=APAC, revenue=58540 | Geography / Region=EMEA, revenue=73880",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "level-country-full-urn",
+          "C2": "a level named on a full URN (urn:…:dimension:geography/Country)",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\"],\"dimensions\":[\"urn:analytics:dimension:geography/Country\"]}",
+          "C4": "Geography / Country=Poland, revenue=35140, order_count=25 | Geography / Country=USA, revenue=36120, order_count=25 | Geography / Country=Japan, revenue=37580, order_count=25 | Geography / Country=Germany, revenue=38740, order_count=25 | Geography / Country=Canada, revenue=10110, order_count=7 | Geography / Country=Australia, revenue=20960, order_count=13",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "two-levels-one-dimension",
+          "C2": "two levels of the product hierarchy at once",
+          "C3": "{\"measures\":[\"revenue\",\"units\"],\"dimensions\":[\"product/Category\",\"product/Subcategory\"]}",
+          "C4": "Product / Category=Hardware, Product / Subcategory=Laptops, revenue=72000, units=45 | Product / Category=Software, Product / Subcategory=Licences, revenue=30750, units=45 | Product / Category=Hardware, Product / Subcategory=Monitors, revenue=46500, units=105 | Product / Category=Services, Product / Subcategory=Support, revenue=24000, units=60 | Product / Category=Software, Product / Subcategory=Subscriptions, revenue=5400, units=45",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "level-label-order-limit-truncated",
+          "C2": "a level with a label (\"Product name\"), two ORDER BY items, LIMIT 3 of 8 → truncated",
+          "C3": "{\"measures\":[\"units\"],\"dimensions\":[\"product/Product\"],\"orderBy\":[{\"ref\":\"units\",\"dir\":\"desc\"},{\"ref\":\"product/Product\",\"dir\":\"asc\"}],\"limit\":3}",
+          "C4": "Product / Product name=Premium Support, units=60 | Product / Product name=View 32, units=60 | Product / Product name=Cloud Backup, units=45",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "limit-exact-not-truncated",
+          "C2": "LIMIT equal to the row count → not truncated",
+          "C3": "{\"measures\":[\"units\"],\"dimensions\":[\"product/Product\"],\"limit\":8}",
+          "C4": "Product / Product name=ThinBook 13, units=15 | Product / Product name=Design Pro, units=30 | Product / Product name=View 24, units=45 | Product / Product name=Premium Support, units=60 | Product / Product name=Office Suite, units=15 | Product / Product name=ProBook 15, units=30 | Product / Product name=Cloud Backup, units=45 | Product / Product name=View 32, units=60",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "year-custom-and-calc",
+          "C2": "Year level; custom agg (FILTER) and a shared calculated member over it",
+          "C3": "{\"measures\":[\"revenue\",\"returned_revenue\",\"return_rate\"],\"dimensions\":[\"order_date/Year\"]}",
+          "C4": "Order date / Year=2025, revenue=87050, returned_revenue=12600, return_rate=0.144744 | Order date / Year=2026, revenue=91600, returned_revenue=15000, return_rate=0.163755",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "quarter-ordered",
+          "C2": "Quarter level (string expression), 8 quarters over 2 years, ordered",
+          "C3": "{\"measures\":[\"revenue\"],\"dimensions\":[\"order_date/Quarter\"],\"orderBy\":[{\"ref\":\"order_date/Quarter\",\"dir\":\"asc\"}]}",
+          "C4": "Order date / Quarter=2025-Q1, revenue=19500 | Order date / Quarter=2025-Q2, revenue=27250 | Order date / Quarter=2025-Q3, revenue=18800 | Order date / Quarter=2025-Q4, revenue=21500 | Order date / Quarter=2026-Q1, revenue=21050 | Order date / Quarter=2026-Q2, revenue=26000 | Order date / Quarter=2026-Q3, revenue=13750 | Order date / Quarter=2026-Q4, revenue=30800",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "calc-two-joined-datasets",
+          "C2": "project calc Revenue per customer = revenue (orders) / customer_count (customers), by Region",
+          "C3": "{\"measures\":[\"revenue_per_customer\",\"revenue\",\"customer_count\"],\"dimensions\":[\"geography/Region\"]}",
+          "C4": "Geography / Region=EMEA, revenue_per_customer=9235, revenue=73880, customer_count=8 | Geography / Region=AMER, revenue_per_customer=9246, revenue=46230, customer_count=5 | Geography / Region=APAC, revenue_per_customer=9756.666667, revenue=58540, customer_count=6",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "calc-over-calc",
+          "C2": "project calc over a project calc (revenue_per_customer / 1000)",
+          "C3": "{\"measures\":[\"revenue_per_customer_k\"]}",
+          "C4": "revenue_per_customer_k=9.402632",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "project-measure-and-calcs-by-segment",
+          "C2": "project measure discount_total (NULL discounts), net_revenue and revenue_per_unit by segment (NULL segment)",
+          "C3": "{\"measures\":[\"discount_total\",\"net_revenue\",\"revenue_per_unit\"],\"dimensions\":[\"segment\"]}",
+          "C4": "segment=Enterprise, discount_total=240, net_revenue=47400, revenue_per_unit=595.5 | segment=NULL, discount_total=210, net_revenue=39120, revenue_per_unit=634.354839 | segment=Consumer, discount_total=260, net_revenue=47380, revenue_per_unit=595.5 | segment=SMB, discount_total=250, net_revenue=43790, revenue_per_unit=564.615385",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "sql-view-dataset",
+          "C2": "measure on the SQL-view dataset completed_orders ({{orders}} inside its SQL)",
+          "C3": "{\"measures\":[\"completed_revenue\"]}",
+          "C4": "completed_revenue=123450",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "fan-out-to-many",
+          "C2": "revenue by carrier over the to-many join: over-counted on purpose, and the plan says so",
+          "C3": "{\"measures\":[\"revenue\",\"shipment_count\"],\"dimensions\":[\"carrier\"]}",
+          "C4": "carrier=DHL, revenue=65610, shipment_count=66 | carrier=UPS, revenue=71460, shipment_count=48 | carrier=FedEx, revenue=8130, shipment_count=12 | carrier=NULL, revenue=55200, shipment_count=0",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "where-eq-quote-backslash",
+          "C2": "where customer_name = \"O'Brien \\\\ Sons\" (a quote AND a backslash)",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\"],\"where\":[{\"dimension\":\"customer_name\",\"op\":\"eq\",\"values\":[\"O'Brien \\\\ Sons\"]}]}",
+          "C4": "revenue=9950, order_count=6",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "where-injection-stays-a-literal",
+          "C2": "where customer_name = \"x' OR '1'='1\" matches nothing",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\"],\"where\":[{\"dimension\":\"customer_name\",\"op\":\"eq\",\"values\":[\"x' OR '1'='1\"]}]}",
+          "C4": "revenue=NULL, order_count=0",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "where-neq",
+          "C2": "where status <> completed, by status",
+          "C3": "{\"measures\":[\"revenue\"],\"dimensions\":[\"status\"],\"where\":[{\"dimension\":\"status\",\"op\":\"neq\",\"values\":[\"completed\"]}]}",
+          "C4": "status=returned, revenue=27600 | status=cancelled, revenue=27600",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "where-in",
+          "C2": "where channel IN (web, store)",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\"],\"where\":[{\"dimension\":\"channel\",\"op\":\"in\",\"values\":[\"web\",\"store\"]}]}",
+          "C4": "revenue=126180, order_count=79",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "where-not-in-drops-null",
+          "C2": "where channel NOT IN (web) — the NULL channel is not counted",
+          "C3": "{\"measures\":[\"order_count\"],\"where\":[{\"dimension\":\"channel\",\"op\":\"not_in\",\"values\":[\"web\"]}]}",
+          "C4": "order_count=80",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "where-between-dates",
+          "C2": "where order_date BETWEEN 2025-03-01 AND 2025-06-30 (DATE literals)",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\"],\"where\":[{\"dimension\":\"order_date\",\"op\":\"between\",\"values\":[\"2025-03-01\",\"2025-06-30\"]}]}",
+          "C4": "revenue=31750, order_count=20",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "where-is-null",
+          "C2": "where channel IS NULL",
+          "C3": "{\"measures\":[\"order_count\",\"revenue\"],\"where\":[{\"dimension\":\"channel\",\"op\":\"is_null\"}]}",
+          "C4": "order_count=1, revenue=900",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "where-not-null",
+          "C2": "where segment IS NOT NULL, by segment",
+          "C3": "{\"measures\":[\"revenue\"],\"dimensions\":[\"segment\"],\"where\":[{\"dimension\":\"segment\",\"op\":\"not_null\"}]}",
+          "C4": "segment=Enterprise, revenue=47640 | segment=Consumer, revenue=47640 | segment=SMB, revenue=44040",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "where-gte-on-level",
+          "C2": "where Year >= 2026 (a predicate on a hierarchy level)",
+          "C3": "{\"measures\":[\"revenue\"],\"where\":[{\"dimension\":\"order_date/Year\",\"op\":\"gte\",\"values\":[2026]}]}",
+          "C4": "revenue=91600",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "where-lte-gt-lt",
+          "C2": "where Year <= 2025 AND order_date > 2025-06-30 AND order_date < 2025-10-01",
+          "C3": "{\"measures\":[\"order_count\"],\"where\":[{\"dimension\":\"order_date/Year\",\"op\":\"lte\",\"values\":[2025]},{\"dimension\":\"order_date\",\"op\":\"gt\",\"values\":[\"2025-06-30\"]},{\"dimension\":\"order_date\",\"op\":\"lt\",\"values\":[\"2025-10-01\"]}]}",
+          "C4": "order_count=15",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "filter-object",
+          "C2": "filter object completed_only",
+          "C3": "{\"measures\":[\"revenue\"],\"filters\":[\"completed_only\"]}",
+          "C4": "revenue=123450",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "filter-param-number-default",
+          "C2": "big_orders with the parameter default (0) keeps every order",
+          "C3": "{\"measures\":[\"order_count\"],\"filters\":[\"big_orders\"]}",
+          "C4": "order_count=120",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "filter-param-number",
+          "C2": "big_orders with min_amount = 1000",
+          "C3": "{\"measures\":[\"order_count\",\"revenue\"],\"filters\":[\"big_orders\"],\"parameters\":{\"min_amount\":1000}}",
+          "C4": "order_count=75, revenue=156000",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "filter-param-list-by-urn",
+          "C2": "in_channels with channels = [phone], keyed by the parameter URN",
+          "C3": "{\"measures\":[\"revenue\"],\"filters\":[\"urn:analytics:filter:in_channels\"],\"parameters\":{\"urn:analytics:parameter:channels\":[\"phone\"]}}",
+          "C4": "revenue=51570",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "filter-param-date",
+          "C2": "since_date with since = 2026-01-01",
+          "C3": "{\"measures\":[\"revenue\"],\"filters\":[\"since_date\"],\"parameters\":{\"since\":\"2026-01-01\"}}",
+          "C4": "revenue=91600",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "filter-param-boolean",
+          "C2": "returns_toggle with include_returns = false",
+          "C3": "{\"measures\":[\"revenue\"],\"filters\":[\"returns_toggle\"],\"parameters\":{\"include_returns\":false}}",
+          "C4": "revenue=151050",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "filter-on-joined-dataset",
+          "C2": "emea_only (bound to geo) pulls customers + geo into a channel query",
+          "C3": "{\"measures\":[\"revenue\"],\"dimensions\":[\"channel\"],\"filters\":[\"emea_only\"]}",
+          "C4": "channel=web, revenue=34900 | channel=phone, revenue=15640 | channel=store, revenue=23340",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "project-filter-project-param-default",
+          "C2": "project filter focus_segment_only with its project parameter default (Enterprise)",
+          "C3": "{\"measures\":[\"revenue\"],\"filters\":[\"focus_segment_only\"]}",
+          "C4": "revenue=47640",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "project-filter-project-param",
+          "C2": "focus_segment_only with focus_segment = SMB (string parameter)",
+          "C3": "{\"measures\":[\"revenue\"],\"filters\":[\"focus_segment_only\"],\"parameters\":{\"focus_segment\":\"SMB\"}}",
+          "C4": "revenue=44040",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "project-dimension",
+          "C2": "project dimension order_size (a CASE expression)",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\"],\"dimensions\":[\"order_size\"]}",
+          "C4": "order_size=large, revenue=156000, order_count=75 | order_size=small, revenue=22650, order_count=45",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "persona-owner-total",
+          "C2": "owner: revenue and order count",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\"]}",
+          "C4": "revenue=178650, order_count=120",
+          "C5": "owner",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "persona-owner-completed",
+          "C2": "owner: completed revenue through the SQL-view dataset",
+          "C3": "{\"measures\":[\"completed_revenue\"]}",
+          "C4": "completed_revenue=123450",
+          "C5": "owner",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "persona-owner-by-region",
+          "C2": "owner: revenue by Region (joins + policy)",
+          "C3": "{\"measures\":[\"revenue\"],\"dimensions\":[\"geography/Region\"]}",
+          "C4": "Geography / Region=EMEA, revenue=73880 | Geography / Region=AMER, revenue=46230 | Geography / Region=APAC, revenue=58540",
+          "C5": "owner",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "persona-web-team-total",
+          "C2": "web-team: revenue and order count",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\"]}",
+          "C4": "revenue=66010, order_count=39",
+          "C5": "web-team",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "persona-web-team-completed",
+          "C2": "web-team: completed revenue through the SQL-view dataset",
+          "C3": "{\"measures\":[\"completed_revenue\"]}",
+          "C4": "completed_revenue=47210",
+          "C5": "web-team",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "persona-web-team-by-region",
+          "C2": "web-team: revenue by Region (joins + policy)",
+          "C3": "{\"measures\":[\"revenue\"],\"dimensions\":[\"geography/Region\"]}",
+          "C4": "Geography / Region=EMEA, revenue=34900 | Geography / Region=APAC, revenue=13210 | Geography / Region=AMER, revenue=17900",
+          "C5": "web-team",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "persona-outsider-total",
+          "C2": "outsider: revenue and order count",
+          "C3": "{\"measures\":[\"revenue\",\"order_count\"]}",
+          "C4": "revenue=NULL, order_count=0",
+          "C5": "outsider",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "persona-outsider-completed",
+          "C2": "outsider: completed revenue through the SQL-view dataset",
+          "C3": "{\"measures\":[\"completed_revenue\"]}",
+          "C4": "completed_revenue=NULL",
+          "C5": "outsider",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "persona-outsider-by-region",
+          "C2": "outsider: revenue by Region (joins + policy)",
+          "C3": "{\"measures\":[\"revenue\"],\"dimensions\":[\"geography/Region\"]}",
+          "C4": "",
+          "C5": "outsider",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Refused requests",
+          "C2": "code",
+          "C3": "request",
+          "C4": "message contains",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "unknown-measure",
+          "C2": "not_found",
+          "C3": "{\"measures\":[\"ghost_metric\"]}",
+          "C4": "Measure not found",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "unknown-level",
+          "C2": "plan",
+          "C3": "{\"measures\":[\"revenue\"],\"dimensions\":[\"geography/Planet\"]}",
+          "C4": "no level \"Planet\" \\(levels: Region, Country, City\\)",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "list-param-not-allowed",
+          "C2": "plan",
+          "C3": "{\"measures\":[\"revenue\"],\"filters\":[\"in_channels\"],\"parameters\":{\"channels\":[\"fax\"]}}",
+          "C4": "\"fax\" is not one of",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "date-param-not-a-date",
+          "C2": "plan",
+          "C3": "{\"measures\":[\"revenue\"],\"filters\":[\"since_date\"],\"parameters\":{\"since\":\"yesterday\"}}",
+          "C4": "not a YYYY-MM-DD date",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "between-one-value",
+          "C2": "plan",
+          "C3": "{\"measures\":[\"revenue\"],\"where\":[{\"dimension\":\"order_date\",\"op\":\"between\",\"values\":[\"2025-01-01\"]}]}",
+          "C4": "exactly 2 values",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "null-needs-is-null",
+          "C2": "plan",
+          "C3": "{\"measures\":[\"revenue\"],\"where\":[{\"dimension\":\"channel\",\"op\":\"eq\",\"values\":[null]}]}",
+          "C4": "use is_null",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "cannot-join",
+          "C2": "plan",
+          "C3": "{\"measures\":[\"completed_revenue\"],\"dimensions\":[\"geography/Region\"]}",
+          "C4": "no declared join connects",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "order-by-not-in-query",
+          "C2": "plan",
+          "C3": "{\"measures\":[\"revenue\"],\"orderBy\":[{\"ref\":\"units\",\"dir\":\"desc\"}]}",
+          "C4": "is not one of the query's measures or dimensions",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "measures-not-a-list",
+          "C2": "invalid",
+          "C3": "{\"measures\":\"revenue\"}",
+          "C4": "measures must be an array",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Pipeline step (semanticQuery)",
+          "C2": "what",
+          "C3": "step params",
+          "C4": "expected rows",
+          "C5": "parameters: {\"channelA\":\"web\",\"channelB\":\"store\"}",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "step-region-web-store",
+          "C2": "Revenue and Order count by Geography / Region, channel IN (${channelA}, ${channelB}), sorted by revenue desc",
+          "C3": "{\"filters\":[],\"parameters\":{},\"limit\":10000,\"mode\":\"replace\",\"failOnTruncated\":true,\"requireCertified\":false,\"includeHeaders\":true,\"placement\":{\"enabled\":false,\"startCell\":\"C1R1\",\"mode\":\"pin\",\"includeHeaders\":true},\"measures\":[\"urn:analytics:measure:revenue\",\"urn:analytics:measure:order_count\"],\"dimensions\":[\"urn:analytics:dimension:geography/Region\"],\"where\":[{\"dimension\":\"urn:analytics:dimension:channel\",\"op\":\"in\",\"values\":[\"${channelA}\",\"${channelB}\"]}],\"orderBy\":[{\"ref\":\"urn:analytics:measure:revenue\",\"dir\":\"desc\"}]}",
+          "C4": "Geography / Region=EMEA, revenue=58240, order_count=33 | Geography / Region=APAC, revenue=37970, order_count=24 | Geography / Region=AMER, revenue=29970, order_count=22",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "step-truncated",
+          "C2": "the same by Geography / City with a row limit of 3 — the step must FAIL (failOnTruncated)",
+          "C3": "{\"filters\":[],\"parameters\":{},\"limit\":3,\"mode\":\"replace\",\"failOnTruncated\":true,\"requireCertified\":false,\"includeHeaders\":true,\"placement\":{\"enabled\":false,\"startCell\":\"C1R1\",\"mode\":\"pin\",\"includeHeaders\":true},\"measures\":[\"urn:analytics:measure:revenue\"],\"dimensions\":[\"urn:analytics:dimension:geography/City\"],\"where\":[],\"orderBy\":[]}",
+          "C4": "FAILS: truncated",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        }
+      ],
+      "rowCount": 60,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "askgreg",
+      "kind": "sheet",
+      "name": "Ask Greg",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        },
+        {
+          "name": "C7",
+          "type": "TEXT"
+        },
+        {
+          "name": "C8",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Ask Greg and governed metrics — what to ask and the badge each answer must carry",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Prompt",
+          "C2": "Expected tool use",
+          "C3": "Expected badge",
+          "C4": "Expected number",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "What is total revenue?",
+          "C2": "search_metrics → query_metrics(revenue)",
+          "C3": "Certified (after step 7 of Read me)",
+          "C4": "178650",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "What is revenue by region?",
+          "C2": "query_metrics(revenue, geography/Region)",
+          "C3": "Governed until Geography (and Geography dataset) are certified too",
+          "C4": "AMER / APAC / EMEA as on Expected",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Sum the amount column of the orders table with SQL.",
+          "C2": "run_sql",
+          "C3": "Unverified",
+          "C4": "178650",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "(Ask Greg → Governance → Data policy → Governed metrics: Require) Sum orders.amount with SQL.",
+          "C2": "run_sql refused, pointing at query_metrics",
+          "C3": "—",
+          "C4": "refused",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "tools/ask-greg.mjs drives these with a scripted model (no endpoint needed) and checks the badges.",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        }
+      ],
+      "rowCount": 30,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "pipeout",
+      "kind": "sheet",
+      "name": "Governed pipeline",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        },
+        {
+          "name": "C7",
+          "type": "TEXT"
+        },
+        {
+          "name": "C8",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "(the pipeline \"Governed revenue by region\" writes here)",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        }
+      ],
+      "rowCount": 30,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    }
+  ],
+  "connections": [],
+  "cellStyles": {},
+  "savedQueries": [],
+  "parameters": [
+    {
+      "id": "p-channelA",
+      "name": "channelA",
+      "expression": "web",
+      "format": "",
+      "description": "Used by the Governed revenue by region pipeline"
+    },
+    {
+      "id": "p-channelB",
+      "name": "channelB",
+      "expression": "store",
+      "format": "",
+      "description": "Used by the Governed revenue by region pipeline"
+    }
+  ],
+  "refreshSchedules": [],
+  "scheduleRuns": {},
+  "refreshTimeoutMinutes": 360,
+  "duckdbSizeLimitMb": 0,
+  "savedRecodeTables": [],
+  "pipelines": [
+    {
+      "id": "pl-governed-region",
+      "name": "Governed revenue by region",
+      "slug": "governed-revenue-by-region",
+      "binding": {
+        "kind": "gridRange",
+        "sheetId": "pipeout",
+        "range": {
+          "startRow": 0,
+          "endRow": 20,
+          "startCol": 0,
+          "endCol": 4
+        },
+        "includeHeaders": true,
+        "label": "Governed pipeline"
+      },
+      "steps": [
+        {
+          "id": "st-semantic",
+          "order": 1,
+          "type": "semanticQuery",
+          "enabled": true,
+          "label": "Revenue and orders by region (web + store)",
+          "params": {
+            "filters": [],
+            "parameters": {},
+            "limit": 10000,
+            "mode": "replace",
+            "failOnTruncated": true,
+            "requireCertified": false,
+            "includeHeaders": true,
+            "placement": {
+              "enabled": false,
+              "startCell": "C1R1",
+              "mode": "pin",
+              "includeHeaders": true
+            },
+            "measures": [
+              "urn:analytics:measure:revenue",
+              "urn:analytics:measure:order_count"
+            ],
+            "dimensions": [
+              "urn:analytics:dimension:geography/Region"
+            ],
+            "where": [
+              {
+                "dimension": "urn:analytics:dimension:channel",
+                "op": "in",
+                "values": [
+                  "${channelA}",
+                  "${channelB}"
+                ]
+              }
+            ],
+            "orderBy": [
+              {
+                "ref": "urn:analytics:measure:revenue",
+                "dir": "desc"
+              }
+            ]
+          }
+        }
+      ],
+      "onError": "stop",
+      "createdAt": "2026-10-31T08:00:00.000Z",
+      "updatedAt": "2026-10-31T08:00:00.000Z"
+    }
+  ],
+  "namedRanges": [],
+  "valueLists": [],
+  "listCells": {},
+  "rowFilters": {},
+  "filterIcons": {},
+  "reports": []
+}

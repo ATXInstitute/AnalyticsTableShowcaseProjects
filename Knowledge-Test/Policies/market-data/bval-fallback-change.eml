@@ -1,0 +1,27 @@
+From: Market Data <market.data@example.com>
+To: Valuation Control <valuation.control@example.com>
+Subject: BVAL fallback for EUR government bonds changes on 1 November
+Date: Tue, 20 Oct 2026 09:15:00 +0200
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="atx-knowledge-test-boundary"
+
+--atx-knowledge-test-boundary
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Dear colleagues,
+
+from 1 November 2026, a EUR government bond without a BVAL price is valued at its previous day's BVAL price. The CBBT composite is no longer used as the fallback.
+
+The coverage report is attached.
+
+Market Data
+
+--atx-knowledge-test-boundary
+Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet; name="bval-coverage.xlsx"
+Content-Disposition: attachment; filename="bval-coverage.xlsx"
+Content-Transfer-Encoding: base64
+
+bm90IGEgcmVhbCB3b3JrYm9vaw==
+
+--atx-knowledge-test-boundary--

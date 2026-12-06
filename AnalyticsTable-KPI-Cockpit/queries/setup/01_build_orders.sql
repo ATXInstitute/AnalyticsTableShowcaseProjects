@@ -1,0 +1,2 @@
+-- Rebuilds the orders table from DATA\orders.csv (the seeded project.duckdb already has it).
+CREATE OR REPLACE TABLE orders AS SELECT * FROM read_csv('${projectDir}/DATA/orders.csv', header = true, columns = {'order_id': 'INTEGER', 'order_date': 'DATE', 'month': 'VARCHAR', 'quarter': 'VARCHAR', 'region': 'VARCHAR', 'country': 'VARCHAR', 'city': 'VARCHAR', 'channel': 'VARCHAR', 'category': 'VARCHAR', 'units': 'INTEGER', 'revenue': 'DOUBLE', 'cost': 'DOUBLE', 'margin_pct': 'DOUBLE', 'returned_pct': 'DOUBLE', 'delivery_days': 'DOUBLE'})

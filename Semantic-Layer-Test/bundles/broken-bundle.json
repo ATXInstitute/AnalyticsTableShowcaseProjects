@@ -1,0 +1,81 @@
+{
+  "app": "AnalyticsTableSemantic",
+  "version": 1,
+  "exportedAt": "2026-10-31T00:00:00.000Z",
+  "scope": [],
+  "objects": [
+    {
+      "kind": "calculated_member",
+      "urn": "urn:analytics:calculated_member:trap_a",
+      "id": "trap_a",
+      "name": "Trap A",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "formula": "{{urn:analytics:calculated_member:trap_b}} + 1"
+    },
+    {
+      "kind": "calculated_member",
+      "urn": "urn:analytics:calculated_member:trap_b",
+      "id": "trap_b",
+      "name": "Trap B",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "formula": "{{urn:analytics:calculated_member:trap_a}} + 1"
+    },
+    {
+      "kind": "calculated_member",
+      "urn": "urn:analytics:calculated_member:trap_x",
+      "id": "trap_x",
+      "name": "Trap X",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "formula": "{{urn:analytics:calculated_member:trap_y}} * 2"
+    },
+    {
+      "kind": "calculated_member",
+      "urn": "urn:analytics:calculated_member:trap_y",
+      "id": "trap_y",
+      "name": "Trap Y",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "formula": "{{urn:analytics:calculated_member:trap_z}} * 2"
+    },
+    {
+      "kind": "calculated_member",
+      "urn": "urn:analytics:calculated_member:trap_z",
+      "id": "trap_z",
+      "name": "Trap Z",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "formula": "{{urn:analytics:calculated_member:trap_x}} * 2"
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:trap_orphan",
+      "id": "trap_orphan",
+      "name": "Trap orphan",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:trap_missing",
+      "expression": "amount",
+      "agg": "sum"
+    },
+    {
+      "kind": "filter",
+      "urn": "urn:analytics:filter:trap_planet",
+      "id": "trap_planet",
+      "name": "Trap planet",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:geo",
+      "expression": "{{urn:analytics:dimension:geography/Planet}} = 'Earth'"
+    }
+  ]
+}

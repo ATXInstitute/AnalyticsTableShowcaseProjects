@@ -1,0 +1,14 @@
+{
+  "app": "AnalyticsTableFilters",
+  "version": 1,
+  "exportedAt": "2026-10-29T21:35:40.224Z",
+  "filters": {},
+  "hiddenCounts": {},
+  "icons": {},
+  "formatVersion": 2,
+  "savedBy": {
+    "app": "AnalyticsTable",
+    "version": "1.5.0",
+    "format": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "createdAt": "2026-10-31T08:00:00.000Z",
+  "dataType": "string",
+  "datasetUrn": "urn:analytics:dataset:orders",
+  "expression": "CASE WHEN amount >= 1000 THEN 'large' ELSE 'small' END",
+  "id": "order_size",
+  "kind": "dimension",
+  "name": "Order size",
+  "tags": [
+    "semantic-layer-test"
+  ],
+  "updatedAt": "2026-10-31T08:00:00.000Z",
+  "urn": "urn:analytics:dimension:order_size"
+}

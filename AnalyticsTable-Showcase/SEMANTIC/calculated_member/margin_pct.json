@@ -1,0 +1,19 @@
+{
+  "businessDefinition": "Gross margin as a share of revenue. A ratio: computed from the totals, never averaged across rows.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "folder": "Sales",
+  "formula": "100.0 * {{urn:analytics:measure:gross_margin}} / NULLIF({{urn:analytics:measure:revenue}}, 0)",
+  "id": "margin_pct",
+  "kind": "calculated_member",
+  "name": "Gross margin %",
+  "owner": "Sales operations",
+  "synonyms": [
+    "margin rate",
+    "GM%"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:calculated_member:margin_pct"
+}

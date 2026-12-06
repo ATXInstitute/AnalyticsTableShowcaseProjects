@@ -1,0 +1,42 @@
+{
+  "app": "AnalyticsTablePipeline",
+  "version": 1,
+  "id": "nb-long-sql",
+  "name": "Long run - SQL notebook (2 h)",
+  "slug": "long-run-sql-notebook-2-h",
+  "binding": {
+    "kind": "gridRange",
+    "sheetId": "nb-long",
+    "range": {
+      "startRow": 27,
+      "endRow": 28,
+      "startCol": 0,
+      "endCol": 5
+    },
+    "includeHeaders": true,
+    "label": "LongRun C1R28:C6R29"
+  },
+  "steps": [
+    {
+      "id": "nb-long-sql-step",
+      "order": 1,
+      "type": "runNotebook",
+      "enabled": true,
+      "label": "Run notebook \"07 Long run - SQL (2 h)\", result long_sql",
+      "params": {
+        "path": "Notebooks/07 Long run - SQL (2 h).sql",
+        "cell": "long_sql",
+        "placement": {
+          "enabled": true,
+          "tabId": "nb-long",
+          "startCell": "C1R28",
+          "mode": "cells",
+          "includeHeaders": true
+        }
+      }
+    }
+  ],
+  "onError": "stop",
+  "createdAt": "2026-12-05T12:00:00.000Z",
+  "updatedAt": "2026-12-05T12:00:00.000Z"
+}

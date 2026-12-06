@@ -1,0 +1,16 @@
+{
+  "createdAt": "2026-12-04T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:kc_orders",
+  "dataType": "date",
+  "expression": "order_date",
+  "folder": "KPI Cockpit",
+  "id": "kc_order_date",
+  "kind": "dimension",
+  "name": "Order date",
+  "owner": "Sales operations",
+  "tags": [
+    "kpi-cockpit"
+  ],
+  "updatedAt": "2026-12-04T08:00:00.000Z",
+  "urn": "urn:analytics:dimension:kc_order_date"
+}

@@ -1,0 +1,42 @@
+{
+  "app": "AnalyticsTablePipeline",
+  "version": 1,
+  "id": "nb-notebook-step",
+  "name": "Notebook - report app as a step",
+  "slug": "notebook-report-app-as-a-step",
+  "binding": {
+    "kind": "gridRange",
+    "sheetId": "nb-sales",
+    "range": {
+      "startRow": 0,
+      "endRow": 24,
+      "startCol": 0,
+      "endCol": 3
+    },
+    "includeHeaders": true,
+    "label": "Sales C1R1:C4R25"
+  },
+  "steps": [
+    {
+      "id": "nb-run-report-app",
+      "order": 1,
+      "type": "runNotebook",
+      "enabled": true,
+      "label": "Run notebook \"04 Report app\", result totals",
+      "params": {
+        "path": "Notebooks/04 Report app.sql",
+        "cell": "totals",
+        "placement": {
+          "enabled": true,
+          "tabId": "nb-start",
+          "startCell": "C4R20",
+          "mode": "cells",
+          "includeHeaders": true
+        }
+      }
+    }
+  ],
+  "onError": "stop",
+  "createdAt": "2026-12-04T20:00:00.000Z",
+  "updatedAt": "2026-12-04T20:00:00.000Z"
+}

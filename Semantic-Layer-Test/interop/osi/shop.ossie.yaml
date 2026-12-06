@@ -1,0 +1,27 @@
+# Apache Ossie (OSI) 0.2 model of the Semantic-Layer-Test shop. Id prefix "osi".
+version: 0.2.0.dev0
+name: shop
+ai_context:
+  instructions: Sales of the Semantic-Layer-Test shop.
+datasets:
+  - name: orders
+    source: orders
+    primary_key: [order_id]
+    fields:
+      - name: channel
+        expression: { dialects: [ { dialect: ANSI_SQL, expression: orders.channel } ] }
+        dimension: { is_time: false }
+      - name: status
+        expression: { dialects: [ { dialect: ANSI_SQL, expression: status } ] }
+        dimension: {}
+      - name: amount
+        expression: { dialects: [ { dialect: ANSI_SQL, expression: amount } ] }
+        datatype: Decimal
+metrics:
+  - name: total_revenue
+    expression: { dialects: [ { dialect: ANSI_SQL, expression: SUM(orders.amount) } ] }
+    ai_context: { synonyms: [turnover] }
+  - name: avg_order
+    expression: { dialects: [ { dialect: ANSI_SQL, expression: SUM(orders.amount) / COUNT(orders.order_id) } ] }
+  - name: tableau_only
+    expression: { dialects: [ { dialect: TABLEAU, expression: "SUM([Amount])" } ] }

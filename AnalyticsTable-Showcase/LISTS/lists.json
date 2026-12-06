@@ -1,0 +1,13 @@
+{
+  "app": "AnalyticsTableLists",
+  "version": 1,
+  "exportedAt": "2026-10-24T20:11:21.167Z",
+  "lists": [],
+  "assignments": {},
+  "formatVersion": 2,
+  "savedBy": {
+    "app": "AnalyticsTable",
+    "version": "1.3.0",
+    "format": 2
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "app": "AnalyticsTableGrid",
+  "version": 1,
+  "savedAt": "2026-10-31T08:00:00.000Z",
+  "columnSizes": {
+    "readme": {
+      "C1": 90,
+      "C2": 520,
+      "C3": 560
+    },
+    "model": {
+      "C3": 180,
+      "C4": 220,
+      "C6": 360,
+      "C7": 420
+    },
+    "expected": {
+      "C1": 260,
+      "C2": 380,
+      "C3": 420,
+      "C4": 600
+    },
+    "askgreg": {
+      "C1": 380,
+      "C2": 320,
+      "C3": 300,
+      "C4": 220
+    }
+  },
+  "rowSizes": {},
+  "columnColors": {},
+  "hiddenColumns": {},
+  "hiddenRows": {},
+  "condRules": [],
+  "outlineGroups": {},
+  "cellMerges": {}
+}

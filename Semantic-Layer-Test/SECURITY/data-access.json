@@ -1,0 +1,73 @@
+{
+  "$schema": "atx-data-access/v1",
+  "version": 1,
+  "description": "Semantic-Layer-Test: the web team sees only web-channel orders, so every governed metric over orders changes for them. See README.md.",
+  "owners": [
+    "desktop",
+    "group:atx-data-owners"
+  ],
+  "attributes": {
+    "channel": {
+      "group:web": [
+        "web"
+      ]
+    }
+  },
+  "personas": [
+    {
+      "id": "owner",
+      "label": "Data owner (sees every order)",
+      "user": "owner@atx-test.example",
+      "groups": [
+        "atx-data-owners"
+      ],
+      "rbacRole": "analyst"
+    },
+    {
+      "id": "web-team",
+      "label": "Web team — sees web orders only",
+      "user": "wanda@atx-test.example",
+      "groups": [
+        "sales",
+        "web"
+      ]
+    },
+    {
+      "id": "outsider",
+      "label": "Outsider (no grant at all)",
+      "user": "guest@atx-test.example",
+      "groups": [
+        "contractors"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "orders",
+      "kind": "table",
+      "name": "orders",
+      "description": "Orders: sales see the channels they hold.",
+      "rules": [
+        {
+          "id": "sales-by-channel",
+          "principals": [
+            "group:sales"
+          ],
+          "rows": {
+            "column": "channel",
+            "op": "in",
+            "attribute": "channel"
+          }
+        },
+        {
+          "id": "owners",
+          "principals": [
+            "desktop",
+            "group:atx-data-owners"
+          ],
+          "rows": "all"
+        }
+      ]
+    }
+  ]
+}

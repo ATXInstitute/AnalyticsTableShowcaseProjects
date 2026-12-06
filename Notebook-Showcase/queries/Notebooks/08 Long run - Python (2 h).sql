@@ -1,0 +1,61 @@
+-- @notebook v1
+
+-- %% [markdown]
+-- # Long run — Python (2 hours)
+--
+-- One Python cell that waits for **run_minutes** minutes (shipped: 120) in 5-second heartbeats and then returns a receipt.
+--
+-- **Limits** — the smallest of three wins, and all three default to **6 hours**, so a 2-hour run needs no settings changed:
+-- 1. The cell's **Time limit (s)** box (empty here = 6 hours; `timeout=` in the file).
+-- 2. The server's ceiling `ANALYTICS_PYTHON_MAX_TIMEOUT_SEC`.
+-- 3. Settings → Advanced configuration → **Background job timeout**.
+--
+-- Last run: planned **{{long_python.planned_s}} s**, ran **{{long_python.elapsed_s}} s**, {{long_python.heartbeats}} heartbeats, longest gap **{{long_python.max_gap_s}} s**.
+
+-- %% [param] name=run_minutes control=number label="Minutes to run"
+120
+
+-- %% [python] name=long_python
+-- import time
+-- from datetime import datetime, timezone
+--
+-- minutes = float(params.get('run_minutes') or 120)
+-- planned = minutes * 60
+-- start = time.time()
+-- deadline = start + planned
+-- heartbeats, max_gap, last = 0, 0.0, start
+-- while True:
+--     now = time.time()
+--     if now >= deadline:
+--         break
+--     time.sleep(min(5.0, deadline - now))
+--     t = time.time()
+--     max_gap = max(max_gap, t - last)
+--     last = t
+--     heartbeats += 1
+-- end = time.time()
+--
+-- def utc(s):
+--     return datetime.fromtimestamp(s, timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
+--
+-- print(f"Planned {planned:.0f} s, ran {end - start:.1f} s, {heartbeats} heartbeats, longest gap {max_gap:.1f} s")
+-- output = [{
+--     'planned_s': planned,
+--     'started_utc': utc(start),
+--     'finished_utc': utc(end),
+--     'elapsed_s': round(end - start, 1),
+--     'heartbeats': heartbeats,
+--     'max_gap_s': round(max_gap, 1),
+--     'reached_deadline': 1 if end >= deadline else 0,
+-- }]
+
+-- %% [check] source=long_python
+-- rows = 1
+-- min(reached_deadline) >= 1
+-- max(max_gap_s) < 30
+
+-- %% [markdown]
+-- ## What to watch (LongRun sheet, scenarios L2, L3, L6–L12)
+--
+-- - **max_gap_s** is the longest pause between two heartbeats. About 5 s is normal; a sleep of the computer shows up here (and fails the last check rule on purpose — the run itself still ends on time).
+-- - While it runs, Task Manager shows one python.exe. After Stop, a time limit or closing the app it must be gone.

@@ -1,0 +1,10 @@
+{
+  "app": "AnalyticsTablePipelines",
+  "version": 1,
+  "slugs": [
+    "long-run-python-notebook-2-h",
+    "long-run-sql-notebook-2-h",
+    "notebook-report-app-as-a-step",
+    "python-margin-columns"
+  ]
+}

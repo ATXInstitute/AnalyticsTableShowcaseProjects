@@ -1,0 +1,229 @@
+{
+  "app": "AnalyticsTablePipeline",
+  "binding": {
+    "includeHeaders": true,
+    "kind": "gridRange",
+    "label": "Pipeline C1R8:C9R28",
+    "range": {
+      "endCol": 8,
+      "endRow": 27,
+      "startCol": 0,
+      "startRow": 7
+    },
+    "sheetId": "pipeline"
+  },
+  "createdAt": "2026-06-01T06:30:00.000Z",
+  "id": "pipe-monthly-clean",
+  "name": "Monthly clean — supplier file to a file you can send",
+  "onError": "stop",
+  "slug": "monthly-clean",
+  "steps": [
+    {
+      "enabled": true,
+      "id": "step-anomalies",
+      "label": "1 — Strip what nobody can see",
+      "order": 1,
+      "params": {
+        "anomalyIds": [
+          "htmlEntities",
+          "nbsp",
+          "zeroWidth",
+          "repeatedSpaces",
+          "edgeWhitespace"
+        ],
+        "columns": [
+          "region",
+          "product",
+          "contact_name",
+          "contact_email"
+        ],
+        "replacement": " "
+      },
+      "type": "replaceAnomalies"
+    },
+    {
+      "enabled": true,
+      "id": "step-clean",
+      "label": "2 — Take the padding and the case out of the region",
+      "order": 2,
+      "params": {
+        "columns": [
+          "region"
+        ],
+        "ops": [
+          "trim",
+          "lower"
+        ]
+      },
+      "type": "textClean"
+    },
+    {
+      "enabled": true,
+      "id": "step-map",
+      "label": "3 — One name per region, however it was spelled",
+      "order": 3,
+      "params": {
+        "column": "region",
+        "spec": {
+          "mappings": [
+            {
+              "fromValues": [
+                "emea",
+                "e m e a"
+              ],
+              "id": "m-emea",
+              "toValue": "EMEA"
+            },
+            {
+              "fromValues": [
+                "americas"
+              ],
+              "id": "m-amer",
+              "toValue": "Americas"
+            },
+            {
+              "fromValues": [
+                "apac",
+                "asia pacific"
+              ],
+              "id": "m-apac",
+              "toValue": "APAC"
+            }
+          ],
+          "matchOptions": {
+            "caseSensitive": false,
+            "trimWhitespace": true
+          },
+          "unmatchedStrategy": "keepOriginal"
+        }
+      },
+      "type": "valueMapping"
+    },
+    {
+      "enabled": true,
+      "id": "step-dedupe",
+      "label": "4 — One row per order reference",
+      "order": 4,
+      "params": {
+        "caseInsensitive": true,
+        "columns": [
+          "source_ref"
+        ],
+        "keep": "first",
+        "mode": "combined",
+        "trim": true
+      },
+      "type": "dedupe"
+    },
+    {
+      "enabled": true,
+      "id": "step-mask",
+      "label": "5 — Mask the personal columns",
+      "order": 5,
+      "params": {
+        "rules": [
+          {
+            "column": "contact_name",
+            "kind": "fullName",
+            "method": "redact"
+          },
+          {
+            "column": "contact_email",
+            "kind": "email",
+            "method": "partial"
+          }
+        ]
+      },
+      "type": "maskPii"
+    },
+    {
+      "enabled": true,
+      "id": "step-header",
+      "label": "6 — Make the header look like a header",
+      "order": 6,
+      "params": {
+        "columns": [],
+        "style": {
+          "alignH": "center",
+          "backgroundColor": "#12324F",
+          "bold": true,
+          "color": "#FFFFFF",
+          "fontSize": 11
+        }
+      },
+      "type": "formatHeader"
+    },
+    {
+      "enabled": true,
+      "id": "step-borders",
+      "label": "7 — Rule the table",
+      "order": 7,
+      "params": {
+        "color": "#C9D8E4",
+        "columns": [],
+        "mode": "all",
+        "style": "solid",
+        "target": "all",
+        "width": 1
+      },
+      "type": "borders"
+    },
+    {
+      "enabled": true,
+      "id": "step-cond",
+      "label": "8 — Colour the revenue that needs a second look",
+      "order": 8,
+      "params": {
+        "rules": [
+          {
+            "bg": "#FDE7E9",
+            "column": "revenue",
+            "fg": "#A4262C",
+            "id": "cf-high",
+            "name": "far above the band",
+            "op": ">",
+            "scope": "row",
+            "value": "100000"
+          },
+          {
+            "bg": "#FFF4CE",
+            "column": "revenue",
+            "fg": "#8A5300",
+            "id": "cf-low",
+            "name": "zero or negative",
+            "op": "<=",
+            "scope": "row",
+            "value": "0"
+          }
+        ]
+      },
+      "type": "condFormat"
+    },
+    {
+      "enabled": true,
+      "id": "step-export",
+      "label": "9 — Write the masked extract",
+      "order": 9,
+      "params": {
+        "skipWhenEmpty": true,
+        "spec": {
+          "dest": {
+            "dirPath": "${outDir}",
+            "fileName": "Northwind-masked-${asOf}",
+            "includeHeader": true,
+            "kind": "xlsx",
+            "sheetName": "Masked extract"
+          },
+          "source": {
+            "firstRowAsHeader": true,
+            "kind": "grid",
+            "tabId": "pipeline"
+          }
+        }
+      },
+      "type": "exportData"
+    }
+  ],
+  "updatedAt": "2026-06-30T06:40:00.000Z",
+  "version": 1
+}

@@ -1,0 +1,170 @@
+{
+  "app": "AnalyticsTablePipeline",
+  "binding": {
+    "includeHeaders": true,
+    "kind": "gridRange",
+    "label": "Publish C1R33:C5R42",
+    "range": {
+      "endCol": 4,
+      "endRow": 41,
+      "startCol": 0,
+      "startRow": 32
+    },
+    "sheetId": "pipeline"
+  },
+  "createdAt": "2026-06-01T07:00:00.000Z",
+  "id": "pipe-publish-board-pack",
+  "name": "Publish — aggregate in the database, format, print the board pack",
+  "onError": "stop",
+  "slug": "publish-board-pack",
+  "steps": [
+    {
+      "enabled": true,
+      "id": "pub-sql",
+      "label": "1 — Ask the database for the numbers",
+      "order": 1,
+      "params": {
+        "connectionId": null,
+        "inputTableName": "input",
+        "limit": 5000,
+        "placement": {
+          "enabled": false,
+          "includeHeaders": true,
+          "mode": "pin",
+          "startCell": "C1R1"
+        },
+        "savedQueryId": null,
+        "savedQueryName": null,
+        "sql": "-- The board pack's own numbers, computed by the database, not by a sheet.\nSELECT region,\n       product,\n       SUM(revenue)                                        AS revenue,\n       SUM(units)                                          AS units,\n       ROUND(SUM(revenue * margin_pct) / SUM(revenue), 1)   AS weighted_margin_pct\nFROM sales\nGROUP BY region, product\nORDER BY region, product"
+      },
+      "type": "runSql"
+    },
+    {
+      "enabled": true,
+      "id": "pub-header",
+      "label": "2 — Style the header",
+      "order": 2,
+      "params": {
+        "columns": [],
+        "style": {
+          "alignH": "center",
+          "backgroundColor": "#1B6FA8",
+          "bold": true,
+          "color": "#FFFFFF",
+          "fontSize": 11
+        }
+      },
+      "type": "formatHeader"
+    },
+    {
+      "enabled": true,
+      "id": "pub-borders",
+      "label": "3 — Box the table",
+      "order": 3,
+      "params": {
+        "color": "#12324F",
+        "columns": [],
+        "mode": "outside",
+        "style": "solid",
+        "target": "all",
+        "width": 2
+      },
+      "type": "borders"
+    },
+    {
+      "enabled": true,
+      "id": "pub-cond",
+      "label": "4 — Colour by size and by margin",
+      "order": 4,
+      "params": {
+        "rules": [
+          {
+            "bg": "#E8F5EE",
+            "column": "revenue",
+            "fg": "#1E7B4D",
+            "id": "pub-big",
+            "name": "a big line",
+            "op": ">=",
+            "value": "300000"
+          },
+          {
+            "bg": "#FDF2E9",
+            "column": "weighted_margin_pct",
+            "fg": "#B8571E",
+            "id": "pub-thin",
+            "name": "thin margin",
+            "op": "<",
+            "value": "26"
+          }
+        ]
+      },
+      "type": "condFormat"
+    },
+    {
+      "enabled": true,
+      "id": "pub-pdf",
+      "label": "5 — Print the board pack",
+      "order": 5,
+      "params": {
+        "skipWhenEmpty": true,
+        "spec": {
+          "dest": {
+            "dirPath": "${outDir}",
+            "fileName": "Northwind-QBR-${asOf}",
+            "kind": "pdf",
+            "reportId": "rpt-quarterly-review"
+          },
+          "source": {
+            "firstRowAsHeader": true,
+            "kind": "grid",
+            "tabId": "pipeline"
+          }
+        }
+      },
+      "type": "exportData"
+    },
+    {
+      "enabled": false,
+      "id": "pub-mail",
+      "label": "6 — Mail it to the board (ships OFF — pick a profile first)",
+      "order": 6,
+      "params": {
+        "attachment": {
+          "fileName": "Northwind-QBR-numbers-${asOf}",
+          "files": [
+            "${projectDir}\\REPORTS_OUT\\Northwind-QBR-${asOf}.pdf"
+          ],
+          "table": "xlsx"
+        },
+        "bcc": [],
+        "bodyFormat": "text",
+        "bodyTemplate": "Morning,\n\nThe quarterly pack for ${asOf} is attached. It was produced by the\n\"{{pipelineName}}\" recipe at {{runAt}} from {{rowCount}} rows of\n{{binding}} — revenue {{agg:SUM(revenue)}} across {{rowCount}} lines.\n\nNo personal data is in it: the customer contact columns are masked by\nrule earlier in the same recipe, before anything is written.\n\n{{table}}\n\nSent automatically. Nobody assembled this.",
+        "cc": [
+          "finance@northwind.example"
+        ],
+        "condition": {
+          "kind": "always"
+        },
+        "inlineTable": {
+          "enabled": true,
+          "maxRows": 12
+        },
+        "profileId": "",
+        "skipWhenEmpty": true,
+        "subject": "Northwind QBR — ${asOf}",
+        "suppression": {
+          "cooldownMinutes": 0,
+          "maxPerDay": 4,
+          "notifyOnRecovery": false,
+          "onlyOnChange": true
+        },
+        "to": [
+          "board@northwind.example"
+        ]
+      },
+      "type": "sendEmail"
+    }
+  ],
+  "updatedAt": "2026-06-30T07:00:00.000Z",
+  "version": 1
+}

@@ -1,0 +1,64 @@
+# dbt MetricFlow semantic models for the Semantic-Layer-Test shop.
+# Imported with Settings -> Semantic objects -> Import dbt / OSI..., id prefix "dbt".
+semantic_models:
+  - name: orders
+    description: One row per order.
+    model: ref('orders')
+    defaults:
+      agg_time_dimension: order_date
+    entities:
+      - { name: order, type: primary, expr: order_id }
+      - { name: customer, type: foreign, expr: customer_id }
+    dimensions:
+      - name: order_date
+        type: time
+        type_params: { time_granularity: day }
+      - { name: status, type: categorical }
+      - { name: channel, type: categorical }
+    measures:
+      - { name: revenue, agg: sum, expr: amount, description: Order amount before discount. }
+      - { name: order_count, agg: count, expr: order_id }
+  - name: customers
+    model: ref('customers')
+    entities:
+      - { name: customer, type: primary, expr: customer_id }
+      - { name: city, type: foreign, expr: city_id }
+    dimensions:
+      - { name: segment, type: categorical }
+  - name: geo
+    model: ref('geo')
+    entities:
+      - { name: city, type: primary, expr: city_id }
+    dimensions:
+      - { name: region, type: categorical }
+      - { name: country, type: categorical }
+
+metrics:
+  - { name: revenue, label: Revenue, description: Booked revenue., type: simple, type_params: { measure: revenue } }
+  - { name: orders, label: Orders, type: simple, type_params: { measure: order_count } }
+  - name: completed_revenue
+    label: Completed revenue
+    type: simple
+    type_params: { measure: revenue }
+    filter: "{{ Dimension('order__status') }} = 'completed'"
+  - name: aov
+    label: Average order value
+    type: ratio
+    type_params: { numerator: revenue, denominator: orders }
+  - name: cumulative_revenue
+    type: cumulative
+    type_params: { measure: revenue }
+  - name: revenue_mom
+    label: Revenue, month over month
+    type: derived
+    type_params:
+      expr: (revenue - revenue_prev) / NULLIF(revenue_prev, 0)
+      metrics: [ { name: revenue }, { name: revenue, alias: revenue_prev, offset_window: 1 month } ]
+  - name: revenue_start_of_month
+    type: derived
+    type_params:
+      expr: revenue_som
+      metrics: [ { name: revenue, alias: revenue_som, offset_to_grain: month } ]
+  - name: checkout_conversion
+    type: conversion
+    type_params: { conversion_type_params: { base_measure: order_count, conversion_measure: order_count, entity: customer } }

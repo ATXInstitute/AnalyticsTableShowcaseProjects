@@ -1,0 +1,21 @@
+{
+  "businessDefinition": "The sales region the customer is invoiced in.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "dataType": "string",
+  "expression": "region",
+  "folder": "Sales",
+  "id": "region",
+  "kind": "dimension",
+  "name": "Region",
+  "owner": "Sales operations",
+  "synonyms": [
+    "territory",
+    "geography"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:dimension:region"
+}

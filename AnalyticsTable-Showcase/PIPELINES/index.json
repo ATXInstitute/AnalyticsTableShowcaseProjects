@@ -1,0 +1,7 @@
+{
+  "app": "AnalyticsTablePipelines",
+  "version": 1,
+  "slugs": [
+    "build-executive-report"
+  ]
+}

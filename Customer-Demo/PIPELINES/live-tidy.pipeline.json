@@ -1,0 +1,103 @@
+{
+  "app": "AnalyticsTablePipeline",
+  "binding": {
+    "kind": "pinnedStatic",
+    "label": "Live orders — last 3 days (pinned)",
+    "pinnedDataId": "pin-live-orders",
+    "tabId": "live"
+  },
+  "createdAt": "2026-06-30T06:15:00.000Z",
+  "id": "pipe-live-tidy",
+  "name": "Live tidy — sort and paint the live block",
+  "onError": "stop",
+  "slug": "live-tidy",
+  "steps": [
+    {
+      "enabled": true,
+      "id": "tidy-sort",
+      "label": "1 — Biggest orders first",
+      "order": 1,
+      "params": {
+        "keys": [
+          {
+            "column": "revenue",
+            "direction": "desc"
+          }
+        ]
+      },
+      "type": "sort"
+    },
+    {
+      "enabled": true,
+      "id": "tidy-header",
+      "label": "2 — Paint the header",
+      "order": 2,
+      "params": {
+        "columns": [],
+        "style": {
+          "alignH": "center",
+          "backgroundColor": "#12324F",
+          "bold": true,
+          "color": "#FFFFFF",
+          "fontSize": 11
+        }
+      },
+      "type": "formatHeader"
+    },
+    {
+      "enabled": true,
+      "id": "tidy-colour",
+      "label": "3 — Colour the data",
+      "order": 3,
+      "params": {
+        "rules": [
+          {
+            "bg": "#E8F5EE",
+            "column": "revenue",
+            "fg": "#1E7B4D",
+            "id": "live-big",
+            "name": "at or above €9500",
+            "op": ">=",
+            "value": "9500"
+          },
+          {
+            "bg": "#FDF2E9",
+            "column": "revenue",
+            "fg": "#B8571E",
+            "id": "live-small",
+            "name": "below €3500",
+            "op": "<",
+            "value": "3500"
+          },
+          {
+            "bg": "#EAF1F7",
+            "column": "channel",
+            "fg": "#1B6FA8",
+            "id": "live-partner",
+            "name": "partner order",
+            "op": "=",
+            "value": "Partner"
+          }
+        ]
+      },
+      "type": "condFormat"
+    },
+    {
+      "enabled": true,
+      "id": "tidy-borders",
+      "label": "4 — Rule the table",
+      "order": 4,
+      "params": {
+        "color": "#C9D8E4",
+        "columns": [],
+        "mode": "all",
+        "style": "solid",
+        "target": "all",
+        "width": 1
+      },
+      "type": "borders"
+    }
+  ],
+  "updatedAt": "2026-06-30T06:15:00.000Z",
+  "version": 1
+}

@@ -1,0 +1,21 @@
+{
+  "businessDefinition": "How the order reached us: Online, Retail or Partner.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "dataType": "string",
+  "expression": "channel",
+  "folder": "Sales",
+  "id": "channel",
+  "kind": "dimension",
+  "name": "Channel",
+  "owner": "Sales operations",
+  "synonyms": [
+    "sales channel",
+    "route to market"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:dimension:channel"
+}

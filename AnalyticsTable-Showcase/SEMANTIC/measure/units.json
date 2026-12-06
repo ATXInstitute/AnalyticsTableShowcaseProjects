@@ -1,0 +1,21 @@
+{
+  "agg": "sum",
+  "businessDefinition": "Number of devices shipped.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "expression": "units",
+  "folder": "Sales",
+  "id": "units",
+  "kind": "measure",
+  "name": "Units sold",
+  "owner": "Sales operations",
+  "synonyms": [
+    "volume",
+    "quantity"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:measure:units"
+}

@@ -1,0 +1,12 @@
+{
+  "createdAt": "2026-10-31T08:00:00.000Z",
+  "formula": "{{urn:analytics:measure:revenue}} / {{urn:analytics:measure:units}}",
+  "id": "revenue_per_unit",
+  "kind": "calculated_member",
+  "name": "Revenue per unit",
+  "tags": [
+    "semantic-layer-test"
+  ],
+  "updatedAt": "2026-10-31T08:00:00.000Z",
+  "urn": "urn:analytics:calculated_member:revenue_per_unit"
+}

@@ -1,0 +1,16 @@
+{
+  "agg": "count",
+  "createdAt": "2026-12-04T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:kc_orders",
+  "expression": "order_id",
+  "folder": "KPI Cockpit",
+  "id": "kc_orders_count",
+  "kind": "measure",
+  "name": "Orders",
+  "owner": "Sales operations",
+  "tags": [
+    "kpi-cockpit"
+  ],
+  "updatedAt": "2026-12-04T08:00:00.000Z",
+  "urn": "urn:analytics:measure:kc_orders_count"
+}

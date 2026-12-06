@@ -1,0 +1,42 @@
+{
+  "app": "AnalyticsTablePipeline",
+  "version": 1,
+  "id": "nb-long-py",
+  "name": "Long run - Python notebook (2 h)",
+  "slug": "long-run-python-notebook-2-h",
+  "binding": {
+    "kind": "gridRange",
+    "sheetId": "nb-long",
+    "range": {
+      "startRow": 31,
+      "endRow": 32,
+      "startCol": 0,
+      "endCol": 6
+    },
+    "includeHeaders": true,
+    "label": "LongRun C1R32:C7R33"
+  },
+  "steps": [
+    {
+      "id": "nb-long-py-step",
+      "order": 1,
+      "type": "runNotebook",
+      "enabled": true,
+      "label": "Run notebook \"08 Long run - Python (2 h)\", result long_python",
+      "params": {
+        "path": "Notebooks/08 Long run - Python (2 h).sql",
+        "cell": "long_python",
+        "placement": {
+          "enabled": true,
+          "tabId": "nb-long",
+          "startCell": "C1R32",
+          "mode": "cells",
+          "includeHeaders": true
+        }
+      }
+    }
+  ],
+  "onError": "stop",
+  "createdAt": "2026-12-05T12:00:00.000Z",
+  "updatedAt": "2026-12-05T12:00:00.000Z"
+}

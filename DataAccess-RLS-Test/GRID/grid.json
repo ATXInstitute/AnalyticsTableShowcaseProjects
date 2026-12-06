@@ -1,0 +1,34 @@
+{
+  "app": "AnalyticsTableGrid",
+  "version": 1,
+  "savedAt": "2026-10-29T21:35:40.177Z",
+  "columnSizes": {
+    "readme": {
+      "C1": 220,
+      "C2": 560
+    },
+    "salaries": {
+      "C1": 160,
+      "C5": 240
+    },
+    "totals": {
+      "C1": 260
+    },
+    "checks": {
+      "C1": 120
+    }
+  },
+  "rowSizes": {},
+  "columnColors": {},
+  "hiddenColumns": {},
+  "hiddenRows": {},
+  "condRules": [],
+  "outlineGroups": {},
+  "cellMerges": {},
+  "formatVersion": 2,
+  "savedBy": {
+    "app": "AnalyticsTable",
+    "version": "1.5.0",
+    "format": 2
+  }
+}

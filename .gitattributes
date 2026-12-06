@@ -1,0 +1,8 @@
+* text=auto
+*.duckdb binary
+*.atxz binary
+*.xlsx binary
+*.docx binary
+*.pdf binary
+*.png binary
+*.zip binary

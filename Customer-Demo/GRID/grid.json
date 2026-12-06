@@ -1,0 +1,274 @@
+{
+  "app": "AnalyticsTableGrid",
+  "version": 1,
+  "savedAt": "2026-10-10T06:54:26.153Z",
+  "columnSizes": {
+    "live": {
+      "C1": 110,
+      "C2": 110,
+      "C3": 110,
+      "C4": 100,
+      "C5": 110,
+      "C6": 80,
+      "C7": 24,
+      "C8": 700
+    },
+    "daily": {
+      "C1": 200,
+      "C2": 140,
+      "C3": 140,
+      "C4": 24,
+      "C5": 660
+    },
+    "welcome": {
+      "C1": 40,
+      "C2": 150,
+      "C3": 520,
+      "C4": 470
+    },
+    "timeline": {
+      "C1": 60,
+      "C2": 780
+    },
+    "import": {
+      "C1": 60,
+      "C2": 840
+    },
+    "rawimport": {
+      "C1": 90,
+      "C2": 110,
+      "C3": 100,
+      "C4": 80,
+      "C5": 80,
+      "C6": 150,
+      "C7": 280,
+      "C8": 100,
+      "C9": 70,
+      "C10": 24,
+      "C11": 620
+    },
+    "privacy": {
+      "C1": 100,
+      "C2": 200,
+      "C3": 160,
+      "C4": 290,
+      "C5": 150,
+      "C6": 110,
+      "C7": 100,
+      "C8": 250,
+      "C9": 100,
+      "C10": 110,
+      "C11": 24,
+      "C12": 640
+    },
+    "pipeline": {
+      "C1": 90,
+      "C2": 110,
+      "C3": 100,
+      "C4": 80,
+      "C5": 80,
+      "C6": 150,
+      "C7": 280,
+      "C8": 100,
+      "C9": 70,
+      "C10": 24,
+      "C11": 700
+    },
+    "sales": {
+      "C1": 90,
+      "C2": 130,
+      "C3": 90,
+      "C4": 80,
+      "C5": 80,
+      "C6": 100,
+      "C7": 70,
+      "C8": 90
+    },
+    "pinned": {
+      "C1": 230,
+      "C2": 130,
+      "C3": 120,
+      "C4": 160,
+      "C5": 24,
+      "C6": 660
+    },
+    "report": {
+      "C1": 130,
+      "C2": 120,
+      "C3": 110,
+      "C4": 620
+    },
+    "analysis": {
+      "C1": 300,
+      "C2": 320,
+      "C3": 130,
+      "C4": 560
+    },
+    "design": {
+      "C1": 130,
+      "C2": 120,
+      "C3": 110,
+      "C4": 110,
+      "C5": 24,
+      "C6": 620
+    },
+    "agent": {
+      "C1": 420,
+      "C2": 150,
+      "C3": 250,
+      "C4": 24,
+      "C5": 640
+    },
+    "value": {
+      "C1": 300,
+      "C2": 140,
+      "C3": 24,
+      "C4": 300,
+      "C5": 420
+    },
+    "scale": {
+      "C1": 130,
+      "C2": 120,
+      "C3": 110,
+      "C4": 110,
+      "C5": 110,
+      "C6": 110,
+      "C7": 24,
+      "C8": 250,
+      "C9": 660
+    },
+    "governance": {
+      "C1": 260,
+      "C2": 90,
+      "C3": 110,
+      "C4": 24,
+      "C5": 720
+    }
+  },
+  "rowSizes": {
+    "welcome": {
+      "1": 42
+    }
+  },
+  "columnColors": {},
+  "hiddenColumns": {},
+  "hiddenRows": {},
+  "condRules": [
+    {
+      "tabId": "rawimport",
+      "scope": "cell",
+      "id": "raw-outlier-high",
+      "col": "C8",
+      "op": ">",
+      "val": "100000",
+      "bg": "#FDE7E9",
+      "fg": "#A4262C",
+      "appliesTo": [
+        {
+          "startRow": 7,
+          "endRow": 26,
+          "startCol": 0,
+          "endCol": 10
+        }
+      ],
+      "name": "outlier — far above the band"
+    },
+    {
+      "tabId": "rawimport",
+      "scope": "cell",
+      "id": "raw-outlier-low",
+      "col": "C8",
+      "op": "<=",
+      "val": "0",
+      "bg": "#FFF4CE",
+      "fg": "#8A5300",
+      "appliesTo": [
+        {
+          "startRow": 7,
+          "endRow": 26,
+          "startCol": 0,
+          "endCol": 10
+        }
+      ],
+      "name": "outlier — zero or negative"
+    },
+    {
+      "tabId": "sales",
+      "scope": "cell",
+      "id": "sales-margin-strong",
+      "col": "C8",
+      "op": ">=",
+      "val": "35",
+      "bg": "#E8F5EE",
+      "fg": "#1E7B4D",
+      "appliesTo": [
+        {
+          "startRow": 4,
+          "endRow": 111,
+          "startCol": 7,
+          "endCol": 7
+        }
+      ],
+      "name": "margin at or above 35%"
+    },
+    {
+      "tabId": "sales",
+      "scope": "cell",
+      "id": "sales-margin-thin",
+      "col": "C8",
+      "op": "<",
+      "val": "26",
+      "bg": "#FDF2E9",
+      "fg": "#B8571E",
+      "appliesTo": [
+        {
+          "startRow": 4,
+          "endRow": 111,
+          "startCol": 7,
+          "endCol": 7
+        }
+      ],
+      "name": "margin below 26%"
+    },
+    {
+      "tabId": "design",
+      "scope": "cell",
+      "id": "design-risk",
+      "col": "C4",
+      "op": "=",
+      "val": "At risk",
+      "bg": "#FDE7E9",
+      "fg": "#A4262C",
+      "appliesTo": [
+        {
+          "startRow": 7,
+          "endRow": 12,
+          "startCol": 0,
+          "endCol": 3
+        }
+      ],
+      "name": "at risk — colour the whole row"
+    },
+    {
+      "tabId": "design",
+      "scope": "cell",
+      "id": "design-watch",
+      "col": "C4",
+      "op": "=",
+      "val": "Watch",
+      "bg": "#FFF4CE",
+      "fg": "#8A5300",
+      "appliesTo": [
+        {
+          "startRow": 7,
+          "endRow": 12,
+          "startCol": 0,
+          "endCol": 3
+        }
+      ],
+      "name": "watch — colour the whole row"
+    }
+  ],
+  "outlineGroups": {},
+  "cellMerges": {}
+}

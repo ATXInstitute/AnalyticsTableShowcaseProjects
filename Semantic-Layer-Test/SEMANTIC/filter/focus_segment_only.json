@@ -1,0 +1,13 @@
+{
+  "createdAt": "2026-10-31T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:customers",
+  "expression": "segment = {{urn:analytics:parameter:focus_segment}}",
+  "id": "focus_segment_only",
+  "kind": "filter",
+  "name": "Focus segment only",
+  "tags": [
+    "semantic-layer-test"
+  ],
+  "updatedAt": "2026-10-31T08:00:00.000Z",
+  "urn": "urn:analytics:filter:focus_segment_only"
+}

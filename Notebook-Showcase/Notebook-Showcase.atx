@@ -1,0 +1,1792 @@
+{
+  "app": "AnalyticsTableProject",
+  "version": 1,
+  "exportedAt": "2026-12-05T14:44:34.523Z",
+  "activeTabId": "nb-start",
+  "tabs": [
+    {
+      "id": "nb-start",
+      "kind": "sheet",
+      "name": "Start",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Notebook-Showcase",
+          "C2": "SQL notebooks and Python scripts (release 1.9)."
+        },
+        {
+          "C1": "",
+          "C2": ""
+        },
+        {
+          "C1": "First",
+          "C2": "Choose Enable content in the yellow strip. A project opened from a folder starts in Protected View, where no SQL or Python runs."
+        },
+        {
+          "C1": "Python",
+          "C2": "Settings -> Python must show a green line (Python 3.8+ with pandas). Empty = found automatically."
+        },
+        {
+          "C1": "",
+          "C2": ""
+        },
+        {
+          "C1": "1. The notebook",
+          "C2": "SQL -> Queries panel -> Notebooks -> \"01 Notebook tour\" (opens in the notebook window). Press Run all."
+        },
+        {
+          "C1": "",
+          "C2": "Text, two Parameters, SQL that makes its own data, a chained SQL cell, three Python cells, three charts, and SQL reading a Python result."
+        },
+        {
+          "C1": "",
+          "C2": "Change the region parameter to 'US' and Run all again: the chained cell and its chart follow."
+        },
+        {
+          "C1": "",
+          "C2": "\"02 Python only\" shows a notebook that is all Python."
+        },
+        {
+          "C1": "",
+          "C2": "\"03 Sheet range\" reads the Sales sheet into the notebook (a Sheet range cell), then SQL, Python and charts over it."
+        },
+        {
+          "C1": "",
+          "C2": "\"04 Report app\" shows the App view, check cells, live values in Text, a mask and pie/area charts; the pipeline \"Notebook - report app as a step\" runs it as a pipeline step."
+        },
+        {
+          "C1": "",
+          "C2": "\"05 Delivery and charts\" delivers its scheduled report as HTML and PDF, and shows bars with a line, a heatmap, code colouring and the Format button."
+        },
+        {
+          "C1": "",
+          "C2": "\"06 Objects app\" puts dashboard objects in a notebook: KPI cards, a region filter, charts, a table with colour rules and a Run notebook button on the App canvas, over outlier, cluster and masking analysis cells."
+        },
+        {
+          "C1": "",
+          "C2": "\"07 Long run - SQL (2 h)\" and \"08 Long run - Python (2 h)\" run for two hours each, to see how the app copes with long jobs. The LongRun sheet has the scenarios; the default limits (6 h) are enough."
+        },
+        {
+          "C1": "",
+          "C2": "The Notebook dashboard (Dashboard ribbon -> Switch) is an ordinary dashboard whose KPI, chart and tables read results of \"06 Objects app\" (source type Notebook result)."
+        },
+        {
+          "C1": "",
+          "C2": "Two of them are already open as TABS (marked NB) next to these sheets. + at the end of the sheet strip -> Notebook opens any notebook as a tab; the notebook window has Open as tab."
+        },
+        {
+          "C1": "",
+          "C2": ""
+        },
+        {
+          "C1": "2. The pipeline",
+          "C2": "Transform -> Pipelines -> \"Python - margin columns\" -> Run."
+        },
+        {
+          "C1": "",
+          "C2": "Step 1 (Run Python) adds Margin and Margin % to the Sales sheet; step 2 only prints a summary (no output: the table passes on unchanged)."
+        },
+        {
+          "C1": "",
+          "C2": "Open a step (pencil) to see the editor: the interpreter line, the input/output contract, Insert an example, row and time limits."
+        },
+        {
+          "C1": "",
+          "C2": "The run log shows what each step printed. Ctrl+Z undoes the run."
+        },
+        {
+          "C1": "",
+          "C2": "\"Long run - SQL notebook (2 h)\" and \"Long run - Python notebook (2 h)\" run notebooks 07 and 08 as one step each and write their receipt to the LongRun sheet. Their schedules are DISABLED: Scheduler -> Run now."
+        },
+        {
+          "C1": "",
+          "C2": ""
+        },
+        {
+          "C1": "Reset",
+          "C2": "node generate.mjs notebook (in the generator folder) rebuilds this project."
+        }
+      ],
+      "rowCount": 24,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "nb-sales",
+      "kind": "sheet",
+      "name": "Sales",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "C4",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "C5",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "C6",
+          "type": "DOUBLE"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Month",
+          "C2": "Region",
+          "C3": "Revenue",
+          "C4": "Cost",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-01",
+          "C2": "EU",
+          "C3": 160,
+          "C4": 88,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-01",
+          "C2": "US",
+          "C3": 200,
+          "C4": 110,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-01",
+          "C2": "APAC",
+          "C3": 110,
+          "C4": 61,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-01",
+          "C2": "LATAM",
+          "C3": 70,
+          "C4": 39,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-02",
+          "C2": "EU",
+          "C3": 175,
+          "C4": 102,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-02",
+          "C2": "US",
+          "C3": 215,
+          "C4": 125,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-02",
+          "C2": "APAC",
+          "C3": 125,
+          "C4": 73,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-02",
+          "C2": "LATAM",
+          "C3": 85,
+          "C4": 49,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-03",
+          "C2": "EU",
+          "C3": 190,
+          "C4": 116,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-03",
+          "C2": "US",
+          "C3": 230,
+          "C4": 140,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-03",
+          "C2": "APAC",
+          "C3": 140,
+          "C4": 85,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-03",
+          "C2": "LATAM",
+          "C3": 100,
+          "C4": 61,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-04",
+          "C2": "EU",
+          "C3": 187,
+          "C4": 120,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-04",
+          "C2": "US",
+          "C3": 227,
+          "C4": 145,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-04",
+          "C2": "APAC",
+          "C3": 137,
+          "C4": 88,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-04",
+          "C2": "LATAM",
+          "C3": 97,
+          "C4": 62,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-05",
+          "C2": "EU",
+          "C3": 202,
+          "C4": 111,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-05",
+          "C2": "US",
+          "C3": 242,
+          "C4": 133,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-05",
+          "C2": "APAC",
+          "C3": 152,
+          "C4": 84,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-05",
+          "C2": "LATAM",
+          "C3": 112,
+          "C4": 62,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-06",
+          "C2": "EU",
+          "C3": 217,
+          "C4": 126,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-06",
+          "C2": "US",
+          "C3": 257,
+          "C4": 149,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-06",
+          "C2": "APAC",
+          "C3": 167,
+          "C4": 97,
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2026-06",
+          "C2": "LATAM",
+          "C3": 127,
+          "C4": 74,
+          "C5": "",
+          "C6": ""
+        }
+      ],
+      "rowCount": 25,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "nb-long",
+      "kind": "sheet",
+      "name": "LongRun",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        },
+        {
+          "name": "C7",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Long runs — a 2-hour SQL cell and a 2-hour Python cell",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Notebooks \"07 Long run - SQL (2 h)\" and \"08 Long run - Python (2 h)\". Run L1 first. Fill in the Result column.",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Limits a long run meets — the smallest one wins",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Setting",
+          "C2": "Default",
+          "C3": "For a 2 h run",
+          "C4": "Where",
+          "C5": "Applies to",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Background job timeout (s)",
+          "C2": "21600 (6 h; was 7200)",
+          "C3": "default is enough",
+          "C4": "Settings → Advanced configuration. An install still on the old untouched 7200 moves to 21600 on upgrade.",
+          "C5": "SQL and Python cells (both run in the background lane)",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "ANALYTICS_PYTHON_MAX_TIMEOUT_SEC",
+          "C2": "21600 (6 h; was 600)",
+          "C3": "default is enough",
+          "C4": "Environment, then restart the app. PowerShell: [Environment]::SetEnvironmentVariable('ANALYTICS_PYTHON_MAX_TIMEOUT_SEC','600','User')",
+          "C5": "Python cells; max 86400 (was 3600)",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Python cell Time limit (s)",
+          "C2": "21600 when empty (was a fixed 120)",
+          "C3": "empty is enough",
+          "C4": "Under the Python cell; timeout= in the file",
+          "C5": "08 Long run - Python",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Query timeout (s)",
+          "C2": "7200 (unchanged)",
+          "C3": "not used here",
+          "C4": "Settings → Advanced configuration",
+          "C5": "SQL editor, pins, Refresh — NOT notebook cells",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Scheduled refresh timeout (min)",
+          "C2": "360",
+          "C3": "360 is enough",
+          "C4": "Settings → Advanced configuration (saved in the project)",
+          "C5": "The two pipelines when run from the Scheduler",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Idle shutdown (h)",
+          "C2": "24",
+          "C3": "unchanged",
+          "C4": "Settings → Advanced configuration",
+          "C5": "Never stops a running job",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Scenarios",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "ID",
+          "C2": "Scenario",
+          "C3": "How",
+          "C4": "Expected",
+          "C5": "Watch",
+          "C6": "Result",
+          "C7": ""
+        },
+        {
+          "C1": "L1",
+          "C2": "Smoke, 1 minute each",
+          "C3": "07 and 08: run_minutes = 1 (App view or the parameter cell), Run all.",
+          "C4": "Both OK after ~60 s. long_sql elapsed_s ≈ 60, reached_deadline 1; long_python heartbeats ≈ 12, max_gap_s ≈ 5. Checks pass. Text shows the receipt.",
+          "C5": "Do this first: it proves Python, DuckDB and the trust strip are fine.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L2",
+          "C2": "Python, server ceiling",
+          "C3": "Set ANALYTICS_PYTHON_MAX_TIMEOUT_SEC = 600 (PowerShell on the Settings row above), restart the app. 08: run_minutes = 15. Afterwards remove it: [Environment]::SetEnvironmentVariable('ANALYTICS_PYTHON_MAX_TIMEOUT_SEC',$null,'User') and restart.",
+          "C4": "Stopped after 600 s: \"The script did not finish within 600 s and was stopped.\" The check says Not run. The server's ceiling wins over the cell's 6 h default.",
+          "C5": "python.exe gone right after. Audit log: python.run failure python_timeout.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L3",
+          "C2": "Python, the cell's own limit",
+          "C3": "08: Time limit = 30, run_minutes = 1, Run all. Empty the box afterwards.",
+          "C4": "Stopped after 30 s with the same message (30 s).",
+          "C5": "Proves timeout= reaches the server.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L4",
+          "C2": "SQL, background limit",
+          "C3": "Settings → Background job timeout = 300. 07: run_minutes = 10, Run all. Put it back afterwards.",
+          "C4": "Stopped after 300 s: \"The background query was stopped after 300 s … Background job timeout\". The check says Not run.",
+          "C5": "Query Monitor: the query leaves the list when stopped.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L5",
+          "C2": "2-hour SQL",
+          "C3": "Defaults (Settings → Advanced: Background job timeout shows 21600). 07: run_minutes = 120, Run all.",
+          "C4": "Running ~2 h, then OK. elapsed_s 7200 (±2), reached_deadline 1, check passes, Text filled in.",
+          "C5": "Window responsive all the time; ~1 core busy; memory flat; Query Monitor shows it for 2 h.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L6",
+          "C2": "2-hour Python",
+          "C3": "Defaults (no environment variable, empty Time limit). 08: run_minutes = 120, Run all.",
+          "C4": "Running ~2 h, then OK. elapsed_s ≈ 7200, heartbeats ≈ 1440, max_gap_s ≈ 5, all checks pass.",
+          "C5": "One python.exe for 2 h, near-zero CPU.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L7",
+          "C2": "The old 7200 s default",
+          "C3": "Background job timeout = 7200 (the default before 2026-12-05). 07: run_minutes = 120. Put 21600 back afterwards.",
+          "C4": "The run is planned to end exactly at the limit: either OK, or stopped \"after 7200 s\". Both are correct; a hang, a blank error or a spinner that never stops is a defect.",
+          "C5": "Why the default became 6 h.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L8",
+          "C2": "From the Scheduler",
+          "C3": "With the defaults: Scheduler → \"Long run - SQL notebook (2 h)\" → Run now; then \"Long run - Python notebook (2 h)\" → Run now.",
+          "C4": "Each shows running, then OK after ~2 h; its receipt appears below on this sheet. If they run at the same time, write down whether the second one waits (queued) or runs alongside.",
+          "C5": "Scheduled refresh timeout 360 min is not hit. Status survives closing the Scheduler panel.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L9",
+          "C2": "Stop mid-run",
+          "C3": "During L5 or L6 press Stop in the notebook (or Query Monitor → Stop).",
+          "C4": "The cell stops within a few seconds; the cells below say Not run; no receipt.",
+          "C5": "python.exe ends; DuckDB CPU drops to idle.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L10",
+          "C2": "Window vs tab",
+          "C3": "Start 07 with run_minutes = 5 in the notebook WINDOW, close the window. Then open it as a TAB (+ → Notebook), Run all, switch to the Start sheet, come back after 5 min.",
+          "C4": "Closing the window stops the run. The tab keeps running while hidden and shows the receipt when you return.",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L11",
+          "C2": "Computer sleeps",
+          "C3": "During L5 or L6 put the computer to sleep for 10 minutes, wake it.",
+          "C4": "The run still ends at the planned time (wall clock). Python: max_gap_s ≈ 600, so the last check rule fails on purpose; elapsed_s still ≈ 7200.",
+          "C5": "Write down whether the run survived the sleep at all.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "L12",
+          "C2": "Close the app mid-run",
+          "C3": "During L6 or L8 close AnalyticsTable. Reopen the project.",
+          "C4": "No python.exe left running; the project opens normally; a scheduled run reopens as \"interrupted\".",
+          "C5": "Task Manager right after closing.",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Receipt — pipeline \"Long run - SQL notebook (2 h)\" writes long_sql here",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "planned_s",
+          "C2": "started_utc",
+          "C3": "finished_utc",
+          "C4": "elapsed_s",
+          "C5": "iterations",
+          "C6": "reached_deadline",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "Receipt — pipeline \"Long run - Python notebook (2 h)\" writes long_python here",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "planned_s",
+          "C2": "started_utc",
+          "C3": "finished_utc",
+          "C4": "elapsed_s",
+          "C5": "heartbeats",
+          "C6": "max_gap_s",
+          "C7": "reached_deadline"
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": ""
+        }
+      ],
+      "rowCount": 35,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "nb-dash",
+      "kind": "dashboard",
+      "name": "Notebook dashboard",
+      "sql": "",
+      "columns": [],
+      "rows": [],
+      "rowCount": 0,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 100,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {},
+      "widgets": [
+        {
+          "id": "nbd-title",
+          "kind": "title",
+          "layout": {
+            "x": 20,
+            "y": 16,
+            "width": 700,
+            "height": 52
+          },
+          "config": {
+            "text": "Read from a notebook — \"06 Objects app\"",
+            "fontSize": 22,
+            "fontBold": true,
+            "align": "left",
+            "vAlign": "middle",
+            "color": "#1f2a44"
+          }
+        },
+        {
+          "id": "nbd-region",
+          "kind": "dropdownFilter",
+          "layout": {
+            "x": 740,
+            "y": 16,
+            "width": 240,
+            "height": 80
+          },
+          "config": {
+            "sourceKind": "notebook",
+            "notebookPath": "Notebooks/06 Objects app.sql",
+            "notebookCell": "flagged",
+            "column": "region",
+            "label": "Region",
+            "multiSelect": true
+          }
+        },
+        {
+          "id": "nbd-revenue",
+          "kind": "kpiNumber",
+          "layout": {
+            "x": 20,
+            "y": 84,
+            "width": 260,
+            "height": 120
+          },
+          "config": {
+            "sourceKind": "notebook",
+            "notebookPath": "Notebooks/06 Objects app.sql",
+            "notebookCell": "flagged",
+            "valueColumn": "revenue",
+            "aggregation": "sum",
+            "label": "Revenue (all 48 rows)",
+            "decimals": 0,
+            "thousandSeparator": ",",
+            "prefix": "$"
+          }
+        },
+        {
+          "id": "nbd-outliers",
+          "kind": "kpiNumber",
+          "layout": {
+            "x": 300,
+            "y": 84,
+            "width": 260,
+            "height": 120
+          },
+          "config": {
+            "sourceKind": "notebook",
+            "notebookPath": "Notebooks/06 Objects app.sql",
+            "notebookCell": "flagged",
+            "valueColumn": "outlier",
+            "aggregation": "count",
+            "label": "Rows checked for outliers",
+            "decimals": 0
+          }
+        },
+        {
+          "id": "nbd-chart",
+          "kind": "chart",
+          "layout": {
+            "x": 20,
+            "y": 220,
+            "width": 520,
+            "height": 300
+          },
+          "config": {
+            "aggregation": "sum",
+            "limit": 200,
+            "showLegend": false,
+            "showGrid": true,
+            "showXAxis": true,
+            "showYAxis": true,
+            "fontSize": 11,
+            "showDataLabels": true,
+            "barRadius": 4,
+            "palette": [
+              "#0f6cbd",
+              "#22d3ee",
+              "#f59e0b",
+              "#10b981"
+            ],
+            "sourceKind": "notebook",
+            "notebookPath": "Notebooks/06 Objects app.sql",
+            "notebookCell": "flagged",
+            "chartType": "bar",
+            "dimension": "region",
+            "series": [
+              {
+                "column": "revenue"
+              }
+            ],
+            "title": "Revenue by region (notebook cell: flagged)"
+          }
+        },
+        {
+          "id": "nbd-names",
+          "kind": "dataTable",
+          "layout": {
+            "x": 560,
+            "y": 220,
+            "width": 520,
+            "height": 300
+          },
+          "config": {
+            "sourceKind": "notebook",
+            "notebookPath": "Notebooks/06 Objects app.sql",
+            "notebookCell": "name_check",
+            "title": "Names with text anomalies (notebook cell: name_check)",
+            "columns": [],
+            "conditions": [],
+            "rowLimit": 100,
+            "refreshSeconds": 0,
+            "zebra": true,
+            "clickToSort": true,
+            "rules": [
+              {
+                "column": "anomaly_count",
+                "op": "gt",
+                "value": "0",
+                "background": "#fff4ce",
+                "color": "#8a5300",
+                "bold": true,
+                "wholeRow": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nb-tab-tour",
+      "kind": "notebook",
+      "name": "Notebook tour",
+      "notebookPath": "Notebooks/01 Notebook tour.sql",
+      "sql": "",
+      "columns": [],
+      "rows": [],
+      "rowCount": 0,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000
+    },
+    {
+      "id": "nb-tab-range",
+      "kind": "notebook",
+      "name": "Sheet range",
+      "notebookPath": "Notebooks/03 Sheet range.sql",
+      "sql": "",
+      "columns": [],
+      "rows": [],
+      "rowCount": 0,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000
+    }
+  ],
+  "cellStyles": {
+    "nb-start": {
+      "0:0": {
+        "fontBold": true,
+        "fontSize": 14
+      },
+      "2:0": {
+        "fontBold": true
+      },
+      "3:0": {
+        "fontBold": true
+      },
+      "5:0": {
+        "fontBold": true
+      },
+      "17:0": {
+        "fontBold": true
+      },
+      "23:0": {
+        "fontBold": true
+      }
+    },
+    "nb-sales": {
+      "0:0": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#123",
+        "cellAlignH": "center"
+      },
+      "0:1": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#123",
+        "cellAlignH": "center"
+      },
+      "0:2": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#123",
+        "cellAlignH": "center"
+      },
+      "0:3": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#123",
+        "cellAlignH": "center"
+      }
+    },
+    "nb-long": {
+      "0:0": {
+        "fontBold": true,
+        "fontSize": 16,
+        "color": "#1b3a5c"
+      },
+      "1:0": {
+        "fontItalic": true,
+        "color": "#605e5c"
+      },
+      "2:0": {
+        "fontBold": true,
+        "backgroundColor": "#f3f2f1",
+        "color": "#333"
+      },
+      "3:0": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c"
+      },
+      "3:1": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c"
+      },
+      "3:2": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c"
+      },
+      "3:3": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c"
+      },
+      "3:4": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c"
+      },
+      "4:0": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "4:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "4:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "4:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "4:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "5:0": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "5:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "5:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "5:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "5:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "6:0": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "6:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "6:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "6:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "6:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "7:0": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "7:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "7:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "7:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "7:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "8:0": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "8:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "8:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "8:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "8:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "9:0": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "9:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "9:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "9:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "9:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "11:0": {
+        "fontBold": true,
+        "backgroundColor": "#f3f2f1",
+        "color": "#333"
+      },
+      "12:0": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "12:1": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "12:2": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "12:3": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "12:4": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "12:5": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "13:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "13:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "13:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "13:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "13:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "13:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "14:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "14:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "14:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "14:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "14:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "14:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "15:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "15:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "15:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "15:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "15:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "15:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "16:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "16:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "16:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "16:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "16:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "16:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "17:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "17:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "17:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "17:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "17:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "17:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "18:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "18:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "18:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "18:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "18:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "18:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "19:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "19:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "19:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "19:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "19:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "19:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "20:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "20:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "20:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "20:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "20:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "20:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "21:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "21:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "21:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "21:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "21:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "21:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "22:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "22:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "22:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "22:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "22:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "22:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "23:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "23:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "23:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "23:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "23:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "23:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "24:0": {
+        "wrapText": true,
+        "cellAlignV": "top",
+        "fontBold": true
+      },
+      "24:1": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "24:2": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "24:3": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "24:4": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "24:5": {
+        "wrapText": true,
+        "cellAlignV": "top"
+      },
+      "26:0": {
+        "fontBold": true,
+        "backgroundColor": "#f3f2f1",
+        "color": "#333"
+      },
+      "27:0": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "27:1": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "27:2": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "27:3": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "27:4": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "27:5": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "30:0": {
+        "fontBold": true,
+        "backgroundColor": "#f3f2f1",
+        "color": "#333"
+      },
+      "31:0": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "31:1": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "31:2": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "31:3": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "31:4": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "31:5": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      },
+      "31:6": {
+        "fontBold": true,
+        "backgroundColor": "#e8eef7",
+        "color": "#1b3a5c",
+        "cellAlignH": "center"
+      }
+    },
+    "nb-dash": {}
+  },
+  "savedQueries": [],
+  "parameters": [],
+  "connections": [],
+  "reports": [],
+  "refreshSchedules": [
+    {
+      "id": "nb-long-sql-sched",
+      "name": "Long run - SQL notebook (2 h)",
+      "target": {
+        "kind": "pipeline",
+        "pipelineId": "nb-long-sql",
+        "refreshFirst": false,
+        "label": "Long run - SQL notebook (2 h)"
+      },
+      "intervalMinutes": 0,
+      "runAtStartup": false,
+      "catchUpMissed": false,
+      "enabled": false
+    },
+    {
+      "id": "nb-long-py-sched",
+      "name": "Long run - Python notebook (2 h)",
+      "target": {
+        "kind": "pipeline",
+        "pipelineId": "nb-long-py",
+        "refreshFirst": false,
+        "label": "Long run - Python notebook (2 h)"
+      },
+      "intervalMinutes": 0,
+      "runAtStartup": false,
+      "catchUpMissed": false,
+      "enabled": false
+    }
+  ],
+  "scheduleRuns": {
+    "nb-long-sql-sched": {
+      "status": "idle"
+    },
+    "nb-long-py-sched": {
+      "status": "idle"
+    }
+  },
+  "refreshTimeoutMinutes": 360,
+  "duckdbSizeLimitMb": 0,
+  "savedRecodeTables": [],
+  "pipelines": [
+    {
+      "id": "nb-python-margin",
+      "name": "Python - margin columns",
+      "slug": "python-margin-columns",
+      "binding": {
+        "kind": "gridRange",
+        "sheetId": "nb-sales",
+        "range": {
+          "startRow": 0,
+          "endRow": 24,
+          "startCol": 0,
+          "endCol": 3
+        },
+        "includeHeaders": true,
+        "label": "Sales C1R1:C4R25"
+      },
+      "steps": [
+        {
+          "id": "nb-py-margin",
+          "order": 1,
+          "type": "runPython",
+          "enabled": true,
+          "label": "Run Python (7 lines)",
+          "params": {
+            "code": "df = input.copy()\n# Values read from a sheet can arrive as text: make the two numbers numbers.\nfor col in ['Revenue', 'Cost']:\n    df[col] = pd.to_numeric(df[col], errors='coerce')\ndf['Margin'] = df['Revenue'] - df['Cost']\ndf['Margin %'] = (df['Margin'] / df['Revenue'] * 100).round(1)\nprint('Rows:', len(df), '| average margin %:', round(df['Margin %'].mean(), 1))\noutput = df",
+            "inputName": "input",
+            "limit": 10000,
+            "timeoutSec": 60,
+            "placement": {
+              "enabled": false,
+              "startCell": "C1R1",
+              "mode": "pin",
+              "includeHeaders": true
+            }
+          }
+        },
+        {
+          "id": "nb-py-totals",
+          "order": 2,
+          "type": "runPython",
+          "enabled": true,
+          "label": "Run Python (6 lines)",
+          "params": {
+            "code": "df = input.copy()\nfor col in ['Revenue', 'Margin']:\n    df[col] = pd.to_numeric(df[col], errors='coerce')\ntotals = df.groupby('Region', as_index=False)[['Revenue', 'Margin']].sum()\ntotals['Margin %'] = (totals['Margin'] / totals['Revenue'] * 100).round(1)\nprint(totals.to_string(index=False))",
+            "inputName": "input",
+            "limit": 10000,
+            "timeoutSec": 60,
+            "placement": {
+              "enabled": false,
+              "startCell": "C1R1",
+              "mode": "pin",
+              "includeHeaders": true
+            }
+          }
+        }
+      ],
+      "onError": "stop",
+      "createdAt": "2026-12-03T20:00:00.000Z",
+      "updatedAt": "2026-12-03T20:00:00.000Z"
+    },
+    {
+      "id": "nb-notebook-step",
+      "name": "Notebook - report app as a step",
+      "slug": "notebook-report-app-as-a-step",
+      "binding": {
+        "kind": "gridRange",
+        "sheetId": "nb-sales",
+        "range": {
+          "startRow": 0,
+          "endRow": 24,
+          "startCol": 0,
+          "endCol": 3
+        },
+        "includeHeaders": true,
+        "label": "Sales C1R1:C4R25"
+      },
+      "steps": [
+        {
+          "id": "nb-run-report-app",
+          "order": 1,
+          "type": "runNotebook",
+          "enabled": true,
+          "label": "Run notebook \"04 Report app\", result totals",
+          "params": {
+            "path": "Notebooks/04 Report app.sql",
+            "cell": "totals",
+            "placement": {
+              "enabled": true,
+              "tabId": "nb-start",
+              "startCell": "C4R20",
+              "mode": "cells",
+              "includeHeaders": true
+            }
+          }
+        }
+      ],
+      "onError": "stop",
+      "createdAt": "2026-12-04T20:00:00.000Z",
+      "updatedAt": "2026-12-04T20:00:00.000Z"
+    },
+    {
+      "id": "nb-long-sql",
+      "name": "Long run - SQL notebook (2 h)",
+      "slug": "long-run-sql-notebook-2-h",
+      "binding": {
+        "kind": "gridRange",
+        "sheetId": "nb-long",
+        "range": {
+          "startRow": 27,
+          "endRow": 28,
+          "startCol": 0,
+          "endCol": 5
+        },
+        "includeHeaders": true,
+        "label": "LongRun C1R28:C6R29"
+      },
+      "steps": [
+        {
+          "id": "nb-long-sql-step",
+          "order": 1,
+          "type": "runNotebook",
+          "enabled": true,
+          "label": "Run notebook \"07 Long run - SQL (2 h)\", result long_sql",
+          "params": {
+            "path": "Notebooks/07 Long run - SQL (2 h).sql",
+            "cell": "long_sql",
+            "placement": {
+              "enabled": true,
+              "tabId": "nb-long",
+              "startCell": "C1R28",
+              "mode": "cells",
+              "includeHeaders": true
+            }
+          }
+        }
+      ],
+      "onError": "stop",
+      "createdAt": "2026-12-05T12:00:00.000Z",
+      "updatedAt": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "id": "nb-long-py",
+      "name": "Long run - Python notebook (2 h)",
+      "slug": "long-run-python-notebook-2-h",
+      "binding": {
+        "kind": "gridRange",
+        "sheetId": "nb-long",
+        "range": {
+          "startRow": 31,
+          "endRow": 32,
+          "startCol": 0,
+          "endCol": 6
+        },
+        "includeHeaders": true,
+        "label": "LongRun C1R32:C7R33"
+      },
+      "steps": [
+        {
+          "id": "nb-long-py-step",
+          "order": 1,
+          "type": "runNotebook",
+          "enabled": true,
+          "label": "Run notebook \"08 Long run - Python (2 h)\", result long_python",
+          "params": {
+            "path": "Notebooks/08 Long run - Python (2 h).sql",
+            "cell": "long_python",
+            "placement": {
+              "enabled": true,
+              "tabId": "nb-long",
+              "startCell": "C1R32",
+              "mode": "cells",
+              "includeHeaders": true
+            }
+          }
+        }
+      ],
+      "onError": "stop",
+      "createdAt": "2026-12-05T12:00:00.000Z",
+      "updatedAt": "2026-12-05T12:00:00.000Z"
+    }
+  ],
+  "namedRanges": [],
+  "valueLists": [],
+  "listCells": {},
+  "rowFilters": {},
+  "filterIcons": {}
+}

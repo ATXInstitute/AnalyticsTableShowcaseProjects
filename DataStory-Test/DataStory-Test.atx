@@ -1,0 +1,1012 @@
+{
+  "app": "AnalyticsTableProject",
+  "version": 1,
+  "exportedAt": "2026-11-03T08:48:27.867Z",
+  "activeTabId": "readme",
+  "tabs": [
+    {
+      "id": "readme",
+      "kind": "sheet",
+      "name": "Read me",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "DataStory-Test — data stories, AI explanation boxes and AI alert paragraphs",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Step",
+          "C2": "What to do",
+          "C3": "What you should see",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "1",
+          "C2": "Open the Sales dashboard, then Dashboard → Data story.",
+          "C3": "The story \"Sales — monthly story\" with 3 subjects (Revenue, Units, Budget).",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2",
+          "C2": "Press \"Write the story\" with NO AI model configured.",
+          "C3": "Mode \"Written from templates\"; a note says no model is configured; every sentence has source numbers.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "3",
+          "C2": "Read the first sentence.",
+          "C3": "Revenue in 2026-10 was 6,714, +47.6% vs 2026-09. See the Expected sheet.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "4",
+          "C2": "Configure a model (Ask Greg → Providers) and write the story again.",
+          "C3": "Mode \"Written by AI\"; every figure matches the Expected sheet; the sources list names compare_periods / detect_anomalies / key_drivers / forecast_series.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "5",
+          "C2": "Write it again without changing anything.",
+          "C3": "Badge \"Unchanged — reused\": the model was not called (AI audit shows outcome cached).",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "6",
+          "C2": "Download Markdown and Document (.html).",
+          "C3": "Footnotes / numbered sources; the HTML opens in a browser and in Word.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "7",
+          "C2": "Export → PDF report → \"Monthly sales story\" → Export PDF.",
+          "C3": "Page 1: the story with [n] marks and Sources; the chart; an AI explanation box in a ruled frame; the table and its box. \"AI-generated\" notes under the AI blocks.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "8",
+          "C2": "Transform → Alerts → \"Revenue anomaly by region\" → Check with AI.",
+          "C3": "Verdict \"Fires on the current data\" (North spiked in 2026-10) and a short explanation; nothing is sent.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "9",
+          "C2": "Set a mail profile, switch the rule on, Check now.",
+          "C3": "The message carries the AI paragraph and an \"AI-generated (model)\" line.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "10",
+          "C2": "Ask Greg → Data policy → user level \"schema only\"; write the story again.",
+          "C3": "The model is not called; templates; a note says the policy allows the model no figures.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        }
+      ],
+      "rowCount": 30,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "expected",
+      "kind": "sheet",
+      "name": "Expected",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Figure",
+          "C2": "Value",
+          "C3": "Where it appears",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Latest complete month",
+          "C2": "2026-10",
+          "C3": "every period-comparison fact",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Revenue, latest month",
+          "C2": "6,714",
+          "C3": "fact \"Revenue in … was …\"",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Revenue, month before",
+          "C2": "4,548 (2026-09)",
+          "C3": "same fact",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Change vs previous month",
+          "C2": "+47.6%",
+          "C3": "same fact",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Revenue, a year earlier",
+          "C2": "4,020 (2025-10)",
+          "C3": "year-on-year fact",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Change vs a year earlier",
+          "C2": "+67.0%",
+          "C3": "year-on-year fact",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "North, change vs previous month",
+          "C2": "+2,130",
+          "C3": "contribution fact (By region, North moved …)",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "North share of the total change",
+          "C2": "98%",
+          "C3": "contribution fact",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "North, latest month",
+          "C2": "3,177",
+          "C3": "anomaly fact (North spiked) and the SQL block",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Budget total (no date column)",
+          "C2": "10,000",
+          "C3": "level fact \"Budget is … over 4 rows\"",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Rows in sales",
+          "C2": "792",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        }
+      ],
+      "rowCount": 30,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "dash-sales",
+      "kind": "dashboard",
+      "name": "Sales",
+      "sql": "",
+      "columns": [],
+      "rows": [],
+      "rowCount": 0,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 100,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {},
+      "widgets": [
+        {
+          "id": "ds-title",
+          "kind": "title",
+          "layout": {
+            "x": 20,
+            "y": 20,
+            "width": 940,
+            "height": 56
+          },
+          "config": {
+            "text": "Sales — the dashboard the data story narrates",
+            "fontSize": 22,
+            "fontBold": true,
+            "align": "left",
+            "vAlign": "middle",
+            "color": "#1b1b28",
+            "backgroundColor": "#f5f6fa"
+          }
+        },
+        {
+          "id": "ds-kpi",
+          "kind": "kpiNumber",
+          "layout": {
+            "x": 20,
+            "y": 96,
+            "width": 220,
+            "height": 110
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "sales",
+            "sourceKind": "table",
+            "valueColumn": "amount",
+            "aggregation": "sum",
+            "label": "Revenue",
+            "decimals": 0,
+            "thousandSeparator": ",",
+            "decimalSeparator": ".",
+            "backgroundColor": "#f5f6fa",
+            "numberStyle": {
+              "color": "#1b1b28",
+              "fontBold": true,
+              "fontSize": 30
+            },
+            "labelStyle": {
+              "color": "#8a8886",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "ds-trend",
+          "kind": "chart",
+          "layout": {
+            "x": 260,
+            "y": 96,
+            "width": 700,
+            "height": 300
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "sales",
+            "sourceKind": "table",
+            "limit": 200,
+            "showLegend": true,
+            "legendPosition": "bottom",
+            "showGrid": true,
+            "showXAxis": true,
+            "showYAxis": true,
+            "fontSize": 11,
+            "axisColor": "#8a8886",
+            "showDataLabels": false,
+            "curveType": "monotone",
+            "showDots": false,
+            "strokeWidth": 2,
+            "areaOpacity": 0.25,
+            "stacked": false,
+            "barRadius": 4,
+            "innerRadius": 0,
+            "showPercentage": true,
+            "palette": [
+              "#6366f1",
+              "#22d3ee",
+              "#f59e0b",
+              "#10b981",
+              "#f43f5e",
+              "#a78bfa"
+            ],
+            "backgroundColor": "#ffffff",
+            "chartType": "line",
+            "dimension": "order_date",
+            "series": [
+              {
+                "column": "amount"
+              }
+            ],
+            "aggregation": "sum",
+            "title": "Revenue trend"
+          }
+        },
+        {
+          "id": "ds-region",
+          "kind": "chart",
+          "layout": {
+            "x": 20,
+            "y": 416,
+            "width": 460,
+            "height": 300
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "sales",
+            "sourceKind": "table",
+            "limit": 200,
+            "showLegend": true,
+            "legendPosition": "bottom",
+            "showGrid": true,
+            "showXAxis": true,
+            "showYAxis": true,
+            "fontSize": 11,
+            "axisColor": "#8a8886",
+            "showDataLabels": true,
+            "curveType": "monotone",
+            "showDots": false,
+            "strokeWidth": 2,
+            "areaOpacity": 0.25,
+            "stacked": false,
+            "barRadius": 4,
+            "innerRadius": 0,
+            "showPercentage": true,
+            "palette": [
+              "#6366f1",
+              "#22d3ee",
+              "#f59e0b",
+              "#10b981",
+              "#f43f5e",
+              "#a78bfa"
+            ],
+            "backgroundColor": "#ffffff",
+            "chartType": "bar",
+            "dimension": "region",
+            "series": [
+              {
+                "column": "amount"
+              }
+            ],
+            "aggregation": "sum",
+            "title": "Revenue by region"
+          }
+        },
+        {
+          "id": "ds-pivot",
+          "kind": "pivotTable",
+          "layout": {
+            "x": 500,
+            "y": 416,
+            "width": 460,
+            "height": 300
+          },
+          "config": {
+            "connectionId": "__local_duckdb__",
+            "schema": "main",
+            "table": "sales",
+            "sourceKind": "table",
+            "rowDimensions": [
+              "region"
+            ],
+            "columnDimensions": [
+              "channel"
+            ],
+            "valueColumn": "units",
+            "aggregation": "sum",
+            "showSubtotals": false,
+            "showGrandTotal": true,
+            "title": "Units by region and channel",
+            "styles": {
+              "header": {
+                "backgroundColor": "#f5f6fa",
+                "color": "#1b1b28",
+                "fontBold": true
+              },
+              "row": {
+                "color": "#1b1b28"
+              },
+              "subtotal": {
+                "backgroundColor": "#f5f6fa",
+                "fontItalic": true
+              },
+              "grandTotal": {
+                "backgroundColor": "#f5f6fa",
+                "color": "#1b1b28",
+                "fontBold": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "connections": [],
+  "cellStyles": {},
+  "savedQueries": [],
+  "parameters": [],
+  "refreshSchedules": [],
+  "scheduleRuns": {},
+  "refreshTimeoutMinutes": 360,
+  "duckdbSizeLimitMb": 0,
+  "savedRecodeTables": [],
+  "pipelines": [],
+  "namedRanges": [],
+  "valueLists": [],
+  "listCells": {},
+  "rowFilters": {},
+  "filterIcons": {},
+  "reports": [
+    {
+      "id": "rpt-story",
+      "name": "Monthly sales story",
+      "description": "A data story, a chart with an AI explanation box, and a table with one.",
+      "createdAt": "2026-11-03T08:48:27.867Z",
+      "updatedAt": "2026-11-03T08:48:27.867Z",
+      "blocks": [
+        {
+          "id": "b-story",
+          "title": "What happened last month",
+          "caption": "",
+          "headingLevel": 1,
+          "startOnNewPage": false,
+          "enabled": true,
+          "source": {
+            "kind": "dataStory",
+            "storyId": "story_datastory_test"
+          }
+        },
+        {
+          "id": "b-chart",
+          "title": "Revenue by region",
+          "caption": "",
+          "headingLevel": 1,
+          "startOnNewPage": false,
+          "enabled": true,
+          "source": {
+            "kind": "reportObject",
+            "tabId": "dash-sales",
+            "widgetId": "ds-region"
+          },
+          "image": {
+            "captureWidth": 1000,
+            "captureHeight": 560,
+            "fit": "width",
+            "align": "left"
+          }
+        },
+        {
+          "id": "b-chart-ai",
+          "title": "Why the regions differ",
+          "caption": "",
+          "headingLevel": 2,
+          "startOnNewPage": false,
+          "enabled": true,
+          "source": {
+            "kind": "explanation",
+            "targetBlockId": "b-chart",
+            "prompt": "",
+            "maxWords": 60
+          }
+        },
+        {
+          "id": "b-sql",
+          "title": "Last month by region",
+          "caption": "",
+          "headingLevel": 1,
+          "startOnNewPage": false,
+          "enabled": true,
+          "source": {
+            "kind": "sqlQuery",
+            "sql": "SELECT region, SUM(amount) AS revenue, SUM(units) AS units FROM sales WHERE strftime(order_date, '%Y-%m') = (SELECT MAX(strftime(order_date, '%Y-%m')) FROM sales) GROUP BY 1 ORDER BY 2 DESC",
+            "label": "Last month by region"
+          }
+        },
+        {
+          "id": "b-sql-ai",
+          "title": "Explanation",
+          "caption": "",
+          "headingLevel": 2,
+          "startOnNewPage": false,
+          "enabled": true,
+          "source": {
+            "kind": "explanation",
+            "targetBlockId": "b-sql",
+            "prompt": "Which region stands out last month, and by how much?",
+            "maxWords": 50
+          }
+        }
+      ],
+      "destination": {
+        "dirPath": "",
+        "fileName": "monthly-sales-story",
+        "cloudConnectionId": ""
+      }
+    }
+  ],
+  "dataStories": [
+    {
+      "id": "story_datastory_test",
+      "name": "Sales — monthly story",
+      "dashboardTabId": "dash-sales",
+      "audience": "the sales leadership team",
+      "focus": "",
+      "maxSentences": 6,
+      "providerId": null,
+      "mode": "ai",
+      "onUnverified": "drop",
+      "createdAt": "2026-11-03T08:48:27.867Z",
+      "updatedAt": "2026-11-03T08:48:27.867Z",
+      "subjects": [
+        {
+          "id": "sub-rev",
+          "label": "Revenue",
+          "source": {
+            "kind": "table",
+            "table": "sales",
+            "dateColumn": "order_date",
+            "valueColumn": "amount",
+            "aggregation": "sum",
+            "grain": "month",
+            "groupBy": "region",
+            "drivers": [
+              "region",
+              "channel",
+              "units"
+            ],
+            "forecastHorizon": 3
+          }
+        },
+        {
+          "id": "sub-units",
+          "label": "Units",
+          "source": {
+            "kind": "table",
+            "table": "sales",
+            "dateColumn": "order_date",
+            "valueColumn": "units",
+            "aggregation": "sum",
+            "grain": "month",
+            "groupBy": "channel",
+            "drivers": [],
+            "forecastHorizon": 0
+          }
+        },
+        {
+          "id": "sub-budget",
+          "label": "Budget",
+          "source": {
+            "kind": "table",
+            "table": "budget",
+            "dateColumn": "",
+            "valueColumn": "budget",
+            "aggregation": "sum",
+            "grain": "auto",
+            "groupBy": "",
+            "drivers": [],
+            "forecastHorizon": 0
+          }
+        }
+      ]
+    }
+  ],
+  "alertRules": [
+    {
+      "id": "alert-north-spike",
+      "name": "Revenue anomaly by region",
+      "enabled": false,
+      "source": {
+        "kind": "insight",
+        "watch": {
+          "check": "anomaly",
+          "source": {
+            "kind": "table",
+            "table": "sales",
+            "dateColumn": "order_date",
+            "valueColumn": "amount",
+            "aggregation": "sum",
+            "grain": "month",
+            "groupBy": "region"
+          },
+          "sensitivity": "normal"
+        }
+      },
+      "condition": {
+        "kind": "threshold",
+        "column": "fires",
+        "agg": "max",
+        "op": ">",
+        "value": 0
+      },
+      "mailProfileId": "",
+      "to": [
+        "you@example.com"
+      ],
+      "subject": "{{pipelineName}}: {{col:headline}}",
+      "bodyTemplate": "{{col:headline}}\n\n{{aiExplanation}}\n\n{{col:detail}}",
+      "bodyFormat": "html",
+      "attachment": {
+        "table": "none"
+      },
+      "inlineTable": {
+        "enabled": false,
+        "maxRows": 20
+      },
+      "suppression": {
+        "onlyOnChange": true,
+        "cooldownMinutes": 0,
+        "notifyOnRecovery": false,
+        "maxPerDay": 24
+      },
+      "ai": {
+        "explain": true,
+        "maxWords": 60,
+        "providerId": null
+      },
+      "createdAt": "2026-11-03T08:48:27.867Z",
+      "updatedAt": "2026-11-03T08:48:27.867Z"
+    }
+  ]
+}

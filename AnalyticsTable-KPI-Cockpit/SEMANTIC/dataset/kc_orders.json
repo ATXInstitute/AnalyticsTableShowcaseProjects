@@ -1,0 +1,80 @@
+{
+  "columns": [
+    {
+      "name": "order_id",
+      "type": "INTEGER"
+    },
+    {
+      "name": "order_date",
+      "type": "DATE"
+    },
+    {
+      "name": "month",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "quarter",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "region",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "city",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "channel",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "category",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "units",
+      "type": "INTEGER"
+    },
+    {
+      "name": "revenue",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cost",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "margin_pct",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "returned_pct",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "delivery_days",
+      "type": "DOUBLE"
+    }
+  ],
+  "createdAt": "2026-12-04T08:00:00.000Z",
+  "description": "The order lines in project.duckdb, 2024-01-01 to 2026-11-30.",
+  "folder": "KPI Cockpit",
+  "id": "kc_orders",
+  "kind": "dataset",
+  "name": "Order lines (KPI Cockpit)",
+  "owner": "Sales operations",
+  "source": {
+    "connectionId": "__local_duckdb__",
+    "table": "orders"
+  },
+  "tags": [
+    "kpi-cockpit"
+  ],
+  "updatedAt": "2026-12-04T08:00:00.000Z",
+  "urn": "urn:analytics:dataset:kc_orders"
+}

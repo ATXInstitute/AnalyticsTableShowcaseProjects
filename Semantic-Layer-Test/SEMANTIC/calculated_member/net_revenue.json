@@ -1,0 +1,16 @@
+{
+  "businessDefinition": "Revenue minus every recorded discount.",
+  "createdAt": "2026-10-31T08:00:00.000Z",
+  "formula": "{{urn:analytics:measure:revenue}} - {{urn:analytics:measure:discount_total}}",
+  "id": "net_revenue",
+  "kind": "calculated_member",
+  "name": "Net revenue",
+  "synonyms": [
+    "revenue after discount"
+  ],
+  "tags": [
+    "semantic-layer-test"
+  ],
+  "updatedAt": "2026-10-31T08:00:00.000Z",
+  "urn": "urn:analytics:calculated_member:net_revenue"
+}

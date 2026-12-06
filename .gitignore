@@ -1,0 +1,17 @@
+# DuckDB write-ahead logs and temp files (the project.duckdb files themselves ARE committed)
+*.wal
+*.duckdb.tmp/
+
+# App-made backups and old project copies
+BACKUPS/
+*.bak
+*.atx.before-*
+
+# Knowledge bases are built per user (tied to their embedding model)
+KNOWLEDGE/
+
+# OS / editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/

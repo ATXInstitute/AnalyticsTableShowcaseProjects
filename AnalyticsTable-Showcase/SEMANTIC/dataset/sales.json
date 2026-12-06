@@ -1,0 +1,86 @@
+{
+  "businessDefinition": "One row per order line booked by Aurora Devices, in euros, net of discounts.",
+  "columns": [
+    {
+      "name": "order_id",
+      "type": "INTEGER"
+    },
+    {
+      "name": "order_date",
+      "type": "DATE"
+    },
+    {
+      "name": "month",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "quarter",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "region",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "product",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "category",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "channel",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "customer",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "units",
+      "type": "INTEGER"
+    },
+    {
+      "name": "unit_price",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "revenue",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cost",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "margin_pct",
+      "type": "DOUBLE"
+    }
+  ],
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "description": "The 10,000 order lines in project.duckdb, January 2025 to September 2026.",
+  "folder": "Sales",
+  "id": "sales",
+  "kind": "dataset",
+  "name": "Sales order lines",
+  "owner": "Sales operations",
+  "source": {
+    "connectionId": "__local_duckdb__",
+    "table": "sales"
+  },
+  "synonyms": [
+    "orders",
+    "transactions",
+    "sales"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:dataset:sales"
+}

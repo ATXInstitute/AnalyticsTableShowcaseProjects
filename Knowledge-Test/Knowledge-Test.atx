@@ -1,0 +1,1909 @@
+{
+  "app": "AnalyticsTableProject",
+  "version": 1,
+  "formatVersion": 2,
+  "savedBy": {
+    "app": "AnalyticsTable",
+    "version": "1.6.0",
+    "format": 2
+  },
+  "exportedAt": "2026-11-11T07:33:25.103Z",
+  "activeTabId": "overview",
+  "tabs": [
+    {
+      "id": "overview",
+      "kind": "sheet",
+      "name": "Overview",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Knowledge bases — full overview",
+          "C2": "64 capabilities; 62 checked automatically by tools/verify.mjs, 5 measured against your embedding model with --live, the rest by hand (Read me)",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "ID",
+          "C2": "Area",
+          "C3": "Capability",
+          "C4": "Where in the app",
+          "C5": "Try it in this project",
+          "C6": "Checked by"
+        },
+        {
+          "C1": "A1",
+          "C2": "Bases",
+          "C3": "Create a base in the project folder",
+          "C4": "Knowledge → New → In this project",
+          "C5": "Read me step 1",
+          "C6": "auto"
+        },
+        {
+          "C1": "A2",
+          "C2": "Bases",
+          "C3": "Shared base for every project",
+          "C4": "Knowledge → New → Shared",
+          "C5": "Create one named \"Shared risk\"",
+          "C6": "auto"
+        },
+        {
+          "C1": "A3",
+          "C2": "Bases",
+          "C3": "Names are unique within a scope",
+          "C4": "Knowledge → New",
+          "C5": "Create \"Risk policies\" twice",
+          "C6": "auto"
+        },
+        {
+          "C1": "A4",
+          "C2": "Bases",
+          "C3": "Rename, description, tags, grants validated",
+          "C4": "Workspace → Settings",
+          "C5": "Rename the base",
+          "C6": "auto"
+        },
+        {
+          "C1": "A5",
+          "C2": "Bases",
+          "C3": "Delete only with the name typed back",
+          "C4": "Knowledge → Delete",
+          "C5": "Delete a scratch base",
+          "C6": "auto"
+        },
+        {
+          "C1": "A6",
+          "C2": "Bases",
+          "C3": "Export and import (.atxkb)",
+          "C4": "Knowledge → Export / Import",
+          "C5": "Export, then import under a new name",
+          "C6": "auto"
+        },
+        {
+          "C1": "A7",
+          "C2": "Bases",
+          "C3": "Re-embed into a copy with another model",
+          "C4": "Knowledge → Copy",
+          "C5": "Needs a second embedding profile",
+          "C6": "auto (offline)"
+        },
+        {
+          "C1": "B1",
+          "C2": "Sources",
+          "C3": "Sheet range with key and business date",
+          "C4": "Knowledge → Range",
+          "C5": "Limits!C1R2:C4R6, key Desk, date ReportDate",
+          "C6": "auto"
+        },
+        {
+          "C1": "B2",
+          "C2": "Sources",
+          "C3": "Pinned query (the block as the grid shows it)",
+          "C4": "Knowledge → Pinned query",
+          "C5": "Pins sheet: \"Stop-loss policies (pinned)\"",
+          "C6": "auto"
+        },
+        {
+          "C1": "B3",
+          "C2": "Sources",
+          "C3": "Saved query, re-run on every refresh",
+          "C4": "Knowledge → Saved query",
+          "C5": "stop-loss-policies",
+          "C6": "auto"
+        },
+        {
+          "C1": "B4",
+          "C2": "Sources",
+          "C3": "Table of the project database",
+          "C4": "Knowledge → Table",
+          "C5": "desk_policy, key policy_id",
+          "C6": "auto"
+        },
+        {
+          "C1": "B5",
+          "C2": "Sources",
+          "C3": "Read-only SQL; a write is refused",
+          "C4": "Knowledge → SQL",
+          "C5": "SELECT … FROM desk_policy WHERE desk = 'Rates'",
+          "C6": "auto"
+        },
+        {
+          "C1": "B6",
+          "C2": "Sources",
+          "C3": "Documents: a folder with subfolders",
+          "C4": "Knowledge → Documents",
+          "C5": "The Policies folder",
+          "C6": "auto"
+        },
+        {
+          "C1": "B7",
+          "C2": "Sources",
+          "C3": "Upload a document; a new upload replaces it",
+          "C4": "Knowledge → Upload",
+          "C5": "Upload price-sources.md twice",
+          "C6": "auto"
+        },
+        {
+          "C1": "B8",
+          "C2": "Sources",
+          "C3": "Pipeline step \"Add to knowledge base\": one source per step",
+          "C4": "Transform → Pipelines → Add step",
+          "C5": "A pipeline over Limits!C1R2:C4R6",
+          "C6": "auto"
+        },
+        {
+          "C1": "C1",
+          "C2": "Mapping",
+          "C3": "Embed / Keep only columns",
+          "C4": "Add content → Preview → columns",
+          "C5": "Untick Currency, keep ReportDate only",
+          "C6": "auto"
+        },
+        {
+          "C1": "C2",
+          "C2": "Mapping",
+          "C3": "Row text template",
+          "C4": "Add content → Row text template",
+          "C5": "{Desk} limit {Limit} {Currency}",
+          "C6": "auto"
+        },
+        {
+          "C1": "C3",
+          "C2": "Mapping",
+          "C3": "Chunking: per row, groups of rows, long text, whole block",
+          "C4": "Add content → Chunking",
+          "C5": "Add the table four ways",
+          "C6": "auto"
+        },
+        {
+          "C1": "C4",
+          "C2": "Mapping",
+          "C3": "Preview: exactly what is embedded, nothing stored",
+          "C4": "Add content → Preview",
+          "C5": "Any source",
+          "C6": "auto"
+        },
+        {
+          "C1": "D1",
+          "C2": "Documents",
+          "C3": "Pages, headings and messages become pieces",
+          "C4": "Documents preview",
+          "C5": "4 documents, 9 pages or sections",
+          "C6": "auto"
+        },
+        {
+          "C1": "D2",
+          "C2": "Documents",
+          "C3": "A document's own date is its business date",
+          "C4": "Search results → dated …",
+          "C5": "Word file dated 2026-10-15",
+          "C6": "auto"
+        },
+        {
+          "C1": "D3",
+          "C2": "Documents",
+          "C3": "A scan without text is reported (no OCR)",
+          "C4": "Documents preview warnings",
+          "C5": "archive/scan-2024.pdf",
+          "C6": "auto"
+        },
+        {
+          "C1": "D4",
+          "C2": "Documents",
+          "C3": "E-mail attachments are listed, not read",
+          "C4": "Documents preview warnings",
+          "C5": "bval-fallback-change.eml",
+          "C6": "auto"
+        },
+        {
+          "C1": "E1",
+          "C2": "Search",
+          "C3": "Keyword (BM25): exact codes, no model",
+          "C4": "Search → Keyword",
+          "C5": "DE0001102580",
+          "C6": "auto"
+        },
+        {
+          "C1": "E2",
+          "C2": "Search",
+          "C3": "Hybrid: meaning and words (default)",
+          "C4": "Search → Hybrid",
+          "C5": "who must a limit breach be escalated to",
+          "C6": "auto + live"
+        },
+        {
+          "C1": "E3",
+          "C2": "Search",
+          "C3": "Similarity: meaning only",
+          "C4": "Search → Similarity",
+          "C5": "fallback price for a government bond",
+          "C6": "auto + live"
+        },
+        {
+          "C1": "E4",
+          "C2": "Search",
+          "C3": "Diverse: no near-repeats",
+          "C4": "Search → Diverse",
+          "C5": "stop-loss",
+          "C6": "auto"
+        },
+        {
+          "C1": "E5",
+          "C2": "Search",
+          "C3": "Exact similarity: full scan, checks the index",
+          "C4": "Search → Exact similarity",
+          "C5": "same question as Similarity",
+          "C6": "auto"
+        },
+        {
+          "C1": "E6",
+          "C2": "Search",
+          "C3": "Filters: source, sheet, business date, min similarity",
+          "C4": "Search → filters",
+          "C5": "Business date from 2026-11-01",
+          "C6": "auto"
+        },
+        {
+          "C1": "E7",
+          "C2": "Search",
+          "C3": "As of: what was valid on a date",
+          "C4": "Search → As of",
+          "C5": "Rates as of 2026-10-15 after Keep newer",
+          "C6": "auto"
+        },
+        {
+          "C1": "F1",
+          "C2": "Conflicts",
+          "C3": "Contradiction by key, exact, no model",
+          "C4": "Conflicts → Find conflicts",
+          "C5": "Rates 50 vs 40",
+          "C6": "auto"
+        },
+        {
+          "C1": "F2",
+          "C2": "Conflicts",
+          "C3": "Same key, same value: no conflict of any kind",
+          "C4": "Conflicts",
+          "C5": "FX 30/30, Credit 20/20 not listed",
+          "C6": "auto"
+        },
+        {
+          "C1": "F3",
+          "C2": "Conflicts",
+          "C3": "Duplicates",
+          "C4": "Conflicts → Kind: Duplicate",
+          "C5": "P-01, P-02 from the table and the saved query",
+          "C6": "auto"
+        },
+        {
+          "C1": "F4",
+          "C2": "Conflicts",
+          "C3": "Possible contradiction between documents, newer marked",
+          "C4": "Conflicts → Kind: Possible",
+          "C5": "escalation 2025 PDF vs 2026 Word",
+          "C6": "auto + live"
+        },
+        {
+          "C1": "F5",
+          "C2": "Conflicts",
+          "C3": "Near-identical text with different numbers names them",
+          "C4": "Conflicts",
+          "C5": "one hour / four hours",
+          "C6": "auto"
+        },
+        {
+          "C1": "F6",
+          "C2": "Conflicts",
+          "C3": "Not a conflict is remembered",
+          "C4": "Conflicts → Not a conflict",
+          "C5": "Dismiss a pair, find again",
+          "C6": "auto"
+        },
+        {
+          "C1": "F7",
+          "C2": "Conflicts",
+          "C3": "Keep newer: outdated, still in the as-of view",
+          "C4": "Conflicts → Keep newer",
+          "C5": "Rates",
+          "C6": "auto"
+        },
+        {
+          "C1": "F8",
+          "C2": "Conflicts",
+          "C3": "Resolve all by newest date, previewed first",
+          "C4": "Conflicts → Resolve all…",
+          "C5": "After Find conflicts",
+          "C6": "auto"
+        },
+        {
+          "C1": "F9",
+          "C2": "Conflicts",
+          "C3": "Threshold tuned to the embedding model",
+          "C4": "Settings → Possible-contradiction similarity",
+          "C5": "verify --live prints a recommendation",
+          "C6": "live"
+        },
+        {
+          "C1": "G1",
+          "C2": "Freshness",
+          "C3": "Check: Current / Changed without changing anything",
+          "C4": "Sources → Check all",
+          "C5": "Insert a row into desk_policy",
+          "C6": "auto"
+        },
+        {
+          "C1": "G2",
+          "C2": "Freshness",
+          "C3": "Refresh: only changed rows are embedded again",
+          "C4": "Sources → refresh",
+          "C5": "FX 30 → 35 in November",
+          "C6": "auto"
+        },
+        {
+          "C1": "G3",
+          "C2": "Freshness",
+          "C3": "A row that disappears goes outdated",
+          "C4": "Sources → refresh",
+          "C5": "Delete Credit from November",
+          "C6": "auto"
+        },
+        {
+          "C1": "G4",
+          "C2": "Freshness",
+          "C3": "Refresh queries: server sources; sheets need the app",
+          "C4": "Knowledge → Refresh queries",
+          "C5": "Any base",
+          "C6": "auto"
+        },
+        {
+          "C1": "G5",
+          "C2": "Freshness",
+          "C3": "Scheduler target \"Knowledge bases\"",
+          "C4": "Export → Schedules → Knowledge bases",
+          "C5": "Weekdays 06:30, only due",
+          "C6": "manual"
+        },
+        {
+          "C1": "H1",
+          "C2": "Lifecycle",
+          "C3": "Mark outdated with a reason",
+          "C4": "Chunks → Mark outdated",
+          "C5": "Any piece",
+          "C6": "auto"
+        },
+        {
+          "C1": "H2",
+          "C2": "Lifecycle",
+          "C3": "Delete is soft; restore",
+          "C4": "Chunks → Delete / Restore",
+          "C5": "Any piece",
+          "C6": "auto"
+        },
+        {
+          "C1": "H3",
+          "C2": "Lifecycle",
+          "C3": "Purge after retention, or Purge now",
+          "C4": "Settings → Purge deleted now",
+          "C5": "Any deleted piece",
+          "C6": "auto"
+        },
+        {
+          "C1": "H4",
+          "C2": "Lifecycle",
+          "C3": "Deleting needs a second person (server installs)",
+          "C4": "Settings → four-eyes switch",
+          "C5": "On a desktop it is not enforced",
+          "C6": "auto"
+        },
+        {
+          "C1": "I1",
+          "C2": "Governance",
+          "C3": "Classification ceiling for the embedding model",
+          "C4": "New → Classification",
+          "C5": "Restricted with a cloud model is refused",
+          "C6": "auto"
+        },
+        {
+          "C1": "I2",
+          "C2": "Governance",
+          "C3": "Personal-data columns stay out of cloud embeddings",
+          "C4": "Preview → excluded columns",
+          "C5": "A \"Client name\" column",
+          "C6": "auto"
+        },
+        {
+          "C1": "I3",
+          "C2": "Governance",
+          "C3": "Access: owner, restricted, grants, deny wins",
+          "C4": "Settings → Owner / Restricted / Access",
+          "C5": "Server install with users",
+          "C6": "auto"
+        },
+        {
+          "C1": "I4",
+          "C2": "Governance",
+          "C3": "Catalog object with lineage; restricted hidden",
+          "C4": "Settings → Catalog & usage",
+          "C5": "The base and its sources",
+          "C6": "auto"
+        },
+        {
+          "C1": "I5",
+          "C2": "Governance",
+          "C3": "Activity log and audit trail",
+          "C4": "Workspace → Activity",
+          "C5": "Every change is listed",
+          "C6": "auto"
+        },
+        {
+          "C1": "I6",
+          "C2": "Governance",
+          "C3": "AI conflict judge: off by default, manage only",
+          "C4": "Settings → AI conflict judge",
+          "C5": "Needs a chat model",
+          "C6": "auto (default) + manual"
+        },
+        {
+          "C1": "J1",
+          "C2": "Ask Greg",
+          "C3": "Tools offered only when a base is selected",
+          "C4": "Use in Ask Greg",
+          "C5": "Tick the base",
+          "C6": "auto"
+        },
+        {
+          "C1": "J2",
+          "C2": "Ask Greg",
+          "C3": "search_knowledge cites base, document and date",
+          "C4": "Ask Greg",
+          "C5": "What is the escalation deadline?",
+          "C6": "auto + manual"
+        },
+        {
+          "C1": "J3",
+          "C2": "Ask Greg",
+          "C3": "list_knowledge_bases names only the selection",
+          "C4": "Ask Greg",
+          "C5": "Two bases, one ticked",
+          "C6": "auto"
+        },
+        {
+          "C1": "J4",
+          "C2": "Ask Greg",
+          "C3": "Proposal: add a sheet range (a person places it)",
+          "C4": "Ask Greg card → Place",
+          "C5": "Keep the October limits in Risk policies",
+          "C6": "auto (shape) + manual"
+        },
+        {
+          "C1": "J5",
+          "C2": "Ask Greg",
+          "C3": "Proposal: a knowledge-base schedule",
+          "C4": "Ask Greg card → Place",
+          "C5": "Refresh it every weekday at 06:30",
+          "C6": "auto (shape) + manual"
+        },
+        {
+          "C1": "J6",
+          "C2": "Ask Greg",
+          "C3": "Outdated pieces answer only an as-of question",
+          "C4": "Ask Greg",
+          "C5": "After Keep newer on Rates",
+          "C6": "auto"
+        },
+        {
+          "C1": "K1",
+          "C2": "Maintenance",
+          "C3": "Integrity check",
+          "C4": "Knowledge → Check",
+          "C5": "Any base",
+          "C6": "auto"
+        },
+        {
+          "C1": "K2",
+          "C2": "Maintenance",
+          "C3": "Rebuild index",
+          "C4": "Knowledge → Rebuild index",
+          "C5": "Any base",
+          "C6": "auto"
+        },
+        {
+          "C1": "K3",
+          "C2": "Maintenance",
+          "C3": "Compact",
+          "C4": "Knowledge → Compact",
+          "C5": "After a purge",
+          "C6": "auto"
+        },
+        {
+          "C1": "K4",
+          "C2": "Maintenance",
+          "C3": "Search-quality evaluation: hit rate and MRR",
+          "C4": "Knowledge → Evaluate",
+          "C5": "6 questions in tools/data.mjs",
+          "C6": "auto + live"
+        }
+      ],
+      "rowCount": 67,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "readme",
+      "kind": "sheet",
+      "name": "Read me",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "Knowledge-Test — knowledge bases: ranges, a table, a saved query and documents, with contradictions to find",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Step",
+          "C2": "What to do",
+          "C3": "What you should see",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "1",
+          "C2": "Knowledge → New. Name \"Risk policies\", scope This project, your embedding model, Create.",
+          "C3": "An empty base; KNOWLEDGE/ appears in the project folder.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "2",
+          "C2": "Select Limits!C1R2:C4R6 (October, with its header row), Knowledge → Selection. Key Desk, Date ReportDate, label \"Limits October\". Preview, Add.",
+          "C3": "4 rows → 4 pieces, each with Limits!range, project Knowledge-Test and its ReportDate.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "3",
+          "C2": "Same for November: Limits!C1R9:C4R12, label \"Limits November\".",
+          "C3": "3 rows → 3 pieces.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "4",
+          "C2": "Knowledge → Table → desk_policy, key policy_id, date effective_date.",
+          "C3": "5 rows → 5 pieces.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "5",
+          "C2": "Knowledge → Saved query → stop-loss-policies, key policy_id, date effective_date.",
+          "C3": "2 rows → 2 pieces — the same two stop-loss rows as the table.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "6",
+          "C2": "Knowledge → Documents → the Policies folder of this project, Include subfolders, Preview.",
+          "C3": "4 documents, 9 pages or sections — scan-2024.pdf has no text layer (no OCR) and is reported; the e-mail attachment is listed but not read. Add.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "7",
+          "C2": "Search \"DE0001102580\" with Keyword.",
+          "C3": "price-sources.md — Government bonds first.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "8",
+          "C2": "Search \"who must a limit breach be escalated to and how fast\" with Hybrid.",
+          "C3": "The escalation documents first: the 2026 Word file (four hours) and the 2025 PDF (one hour).",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "9",
+          "C2": "Conflicts → Find conflicts.",
+          "C3": "A contradiction: Rates 50 (Oct) vs 40 (Nov). FX and Credit agree — NOT listed. 2 duplicates (P-01, P-02 from the table and the saved query). Possible contradictions between documents (see Expected).",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "10",
+          "C2": "Keep newer on the Rates contradiction. Search \"Rates limit\".",
+          "C3": "Only 40 answers. With As of 2026-10-15, the 50 is shown as valid then.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "11",
+          "C2": "Tick Use in Ask Greg and ask: \"What is the escalation deadline for a limit breach?\"",
+          "C3": "Four hours, citing escalation-2026.docx and saying it replaced the one-hour rule.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "12",
+          "C2": "Change FX in the November block to 35, select it again and Sources → refresh \"Limits November\".",
+          "C3": "One changed row: the old FX piece goes outdated, a new one is added, the other two are not re-embedded; a new contradiction FX 30 vs 35.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "13",
+          "C2": "Evaluate → add the 6 questions of the Expected sheet (question and the text that must be found) and Run with Hybrid, top 3.",
+          "C3": "Hit rate 100 % offline; with your model at least 5 of 6.",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Note",
+          "C2": "Add each block on its own, not the whole sheet (C1R1:C4R12): with the whole sheet the title rows (\"October limits…\", \"November limits…\") and the second header become pieces, the first row is not a header, and Desk cannot be the key — so the Rates contradiction is not found.",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        }
+      ],
+      "rowCount": 30,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "limits",
+      "kind": "sheet",
+      "name": "Limits",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        },
+        {
+          "name": "C7",
+          "type": "TEXT"
+        },
+        {
+          "name": "C8",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "October limits (EUR m)",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Desk",
+          "C2": "Limit",
+          "C3": "Currency",
+          "C4": "ReportDate",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Rates",
+          "C2": 50,
+          "C3": "EUR",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "FX",
+          "C2": 30,
+          "C3": "EUR",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Credit",
+          "C2": 20,
+          "C3": "EUR",
+          "C4": "2026-10-01",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Equities",
+          "C2": 60,
+          "C3": "EUR",
+          "C4": "2026-10-01",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "November limits (EUR m)",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Desk",
+          "C2": "Limit",
+          "C3": "Currency",
+          "C4": "ReportDate",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Rates",
+          "C2": 40,
+          "C3": "EUR",
+          "C4": "2026-11-02",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "FX",
+          "C2": 30,
+          "C3": "EUR",
+          "C4": "2026-11-02",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "Credit",
+          "C2": 20,
+          "C3": "EUR",
+          "C4": "2026-11-02",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": "",
+          "C7": "",
+          "C8": ""
+        }
+      ],
+      "rowCount": 30,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [
+        {
+          "id": "3bfd90f6-8217-493b-b749-ed0dbcafea04",
+          "sourceType": "query",
+          "sourceTabId": "",
+          "sourceLabel": "stop-loss-policies",
+          "queryId": "sql-stop-loss-policies.sql",
+          "sql": "SELECT policy_id, desk, topic, text, effective_date FROM desk_policy WHERE topic = 'Stop-loss' ORDER BY policy_id\n",
+          "includeHeaders": true,
+          "startRow": 2,
+          "startCol": 3,
+          "rowCount": 2,
+          "colCount": 5,
+          "insertedAt": "2026-11-09T20:49:21.560Z",
+          "sourceRows": [
+            {
+              "policy_id": "P-01",
+              "desk": "Rates",
+              "topic": "Stop-loss",
+              "text": "The Rates desk stop-loss is 2 million EUR per day.",
+              "effective_date": "2026-01-01"
+            },
+            {
+              "policy_id": "P-02",
+              "desk": "FX",
+              "topic": "Stop-loss",
+              "text": "The FX desk stop-loss is 1.5 million EUR per day.",
+              "effective_date": "2026-01-01"
+            }
+          ],
+          "sourceColumns": [
+            "policy_id",
+            "desk",
+            "topic",
+            "text",
+            "effective_date"
+          ],
+          "rowsOmitted": false
+        }
+      ],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "pins",
+      "kind": "sheet",
+      "name": "Pins",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "P-02",
+          "C2": "FX",
+          "C3": "Stop-loss",
+          "C4": "The FX desk stop-loss is 1.5 million EUR per day.",
+          "C5": "2026-01-01",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        }
+      ],
+      "rowCount": 30,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [
+        {
+          "id": "pin-stop-loss",
+          "sourceType": "query",
+          "sourceTabId": "",
+          "sourceLabel": "Stop-loss policies (pinned)",
+          "sql": "SELECT policy_id, desk, topic, text, effective_date FROM desk_policy WHERE topic = 'Stop-loss' ORDER BY policy_id",
+          "sourceColumns": [
+            "policy_id",
+            "desk",
+            "topic",
+            "text",
+            "effective_date"
+          ],
+          "sourceRows": [
+            {
+              "policy_id": "P-01",
+              "desk": "Rates",
+              "topic": "Stop-loss",
+              "text": "The Rates desk stop-loss is 2 million EUR per day.",
+              "effective_date": "2026-01-01"
+            },
+            {
+              "policy_id": "P-02",
+              "desk": "FX",
+              "topic": "Stop-loss",
+              "text": "The FX desk stop-loss is 1.5 million EUR per day.",
+              "effective_date": "2026-01-01"
+            }
+          ],
+          "includeHeaders": true,
+          "startRow": 0,
+          "startCol": 0,
+          "rowCount": 2,
+          "colCount": 5,
+          "insertedAt": "2026-11-01T00:00:00.000Z",
+          "mode": "static",
+          "rowsOmitted": false
+        }
+      ],
+      "cellFormulas": {},
+      "cellValues": {}
+    },
+    {
+      "id": "expected",
+      "kind": "sheet",
+      "name": "Expected",
+      "sql": "",
+      "columns": [
+        {
+          "name": "C1",
+          "type": "TEXT"
+        },
+        {
+          "name": "C2",
+          "type": "TEXT"
+        },
+        {
+          "name": "C3",
+          "type": "TEXT"
+        },
+        {
+          "name": "C4",
+          "type": "TEXT"
+        },
+        {
+          "name": "C5",
+          "type": "TEXT"
+        },
+        {
+          "name": "C6",
+          "type": "TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "C1": "What",
+          "C2": "Expected",
+          "C3": "Why",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Pieces after steps 2–6",
+          "C2": "4 + 3 + 5 + 2 + 9 = 23",
+          "C3": "one per row, one per page or section (default chunking)",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Duplicates",
+          "C2": "P-01 and P-02",
+          "C3": "the saved query returns two rows of the table",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Document warnings",
+          "C2": "scan-2024.pdf: no text layer; bval-coverage.xlsx: attachment listed, not read",
+          "C3": "the scan is a drawing — scanned pages need OCR, which the app does not do",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Contradiction (exact, no model)",
+          "C2": "Rates: Limit 50 vs 40",
+          "C3": "same key Desk = Rates, different value",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Not a conflict",
+          "C2": "FX 30 / 30, Credit 20 / 20",
+          "C3": "same key, same values — only the date differs",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Possible contradiction",
+          "C2": "escalation-2025.pdf p1 (one hour) vs escalation-2026.docx Escalation (four hours)",
+          "C3": "very similar meaning, different files; the 2026 one is newer (own date 2026-10-15)",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Possible contradiction",
+          "C2": "escalation-2025.pdf p2 (CBBT fallback) vs bval-fallback-change.eml (previous day's BVAL)",
+          "C3": "depends on the model: lower Settings → Possible contradiction threshold if it is missing",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Document dates",
+          "C2": "PDF 2025-03-01, Word 2026-10-15, e-mail 2026-10-20, Markdown = file date",
+          "C3": "a document's own date wins over the file's modified time",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Keyword search DE0001102580",
+          "C2": "price-sources.md — Government bonds",
+          "C3": "an exact identifier; needs no model",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Ask Greg",
+          "C2": "four hours, escalation-2026.docx",
+          "C3": "it cites the base, document and date of what it used",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Evaluation question",
+          "C2": "Text that must be found",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Who must a breach of a trading limit be escalated to, and how fast?",
+          "C2": "within four hours",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Which instrument is the ten-year Bund benchmark?",
+          "C2": "DE0001102580",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "What is the fallback price for a EUR government bond without a BVAL price?",
+          "C2": "previous day's BVAL price",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "Which fixings are used for the month-end revaluation of FX positions?",
+          "C2": "WM/Reuters",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "How long is a temporary limit increase valid?",
+          "C2": "five business days",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "What is the daily stop-loss of the FX desk?",
+          "C2": "1.5 million",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        },
+        {
+          "C1": "",
+          "C2": "",
+          "C3": "",
+          "C4": "",
+          "C5": "",
+          "C6": ""
+        }
+      ],
+      "rowCount": 30,
+      "durationMs": 0,
+      "page": 1,
+      "pageSize": 1000,
+      "sourceBindings": [],
+      "cellFormulas": {},
+      "cellValues": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "c8f6b6d5-3cbb-4e2b-8dba-0b2896c9acef",
+      "name": "Local DuckDB",
+      "kind": "duckdb",
+      "target": "playground.duckdb",
+      "hasSecrets": false,
+      "notes": "Default local analytics database",
+      "isDefault": true
+    }
+  ],
+  "cellStyles": {
+    "__global": {
+      "__global": {}
+    }
+  },
+  "savedQueries": [
+    {
+      "type": "sql",
+      "id": "sql-stop-loss-policies.sql",
+      "name": "stop-loss-policies",
+      "sql": "SELECT policy_id, desk, topic, text, effective_date FROM desk_policy WHERE topic = 'Stop-loss' ORDER BY policy_id\n",
+      "isPinned": false,
+      "filename": "stop-loss-policies.sql",
+      "path": "stop-loss-policies.sql"
+    }
+  ],
+  "parameters": [],
+  "refreshSchedules": [],
+  "scheduleRuns": {},
+  "importRuns": [],
+  "refreshTimeoutMinutes": 360,
+  "duckdbSizeLimitMb": 0,
+  "savedRecodeTables": [],
+  "pipelines": [],
+  "namedRanges": [],
+  "valueLists": [],
+  "listCells": {},
+  "rowFilters": {},
+  "filterIcons": {},
+  "reports": [],
+  "dataStories": [],
+  "alertRules": [],
+  "cloudMirror": {
+    "enabled": false,
+    "mode": "zip",
+    "includeData": true
+  }
+}

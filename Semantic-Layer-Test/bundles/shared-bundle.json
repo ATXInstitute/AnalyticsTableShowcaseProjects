@@ -1,0 +1,704 @@
+{
+  "app": "AnalyticsTableSemantic",
+  "version": 1,
+  "exportedAt": "2026-10-31T00:00:00.000Z",
+  "scope": [],
+  "objects": [
+    {
+      "kind": "dataset",
+      "urn": "urn:analytics:dataset:orders",
+      "id": "orders",
+      "name": "Orders",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "description": "One row per order.",
+      "businessDefinition": "Every order placed, whatever its status, in the currency of the invoice.",
+      "owner": "Sales operations",
+      "source": {
+        "connectionId": "__local_duckdb__",
+        "table": "orders"
+      },
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "order_date",
+          "type": "DATE"
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "qty",
+          "type": "INTEGER"
+        },
+        {
+          "name": "amount",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "discount",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "channel",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "kind": "dataset",
+      "urn": "urn:analytics:dataset:customers",
+      "id": "customers",
+      "name": "Customers",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "source": {
+        "connectionId": "__local_duckdb__",
+        "table": "customers"
+      },
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "customer_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "segment",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "kind": "dataset",
+      "urn": "urn:analytics:dataset:geo",
+      "id": "geo",
+      "name": "Geography",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "source": {
+        "connectionId": "__local_duckdb__",
+        "table": "geo"
+      },
+      "columns": [
+        {
+          "name": "city_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "kind": "dataset",
+      "urn": "urn:analytics:dataset:products",
+      "id": "products",
+      "name": "Products",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "source": {
+        "connectionId": "__local_duckdb__",
+        "table": "products"
+      },
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "subcategory",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "list_price",
+          "type": "DOUBLE"
+        }
+      ]
+    },
+    {
+      "kind": "dataset",
+      "urn": "urn:analytics:dataset:shipments",
+      "id": "shipments",
+      "name": "Shipments",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "source": {
+        "connectionId": "__local_duckdb__",
+        "table": "shipments"
+      },
+      "columns": [
+        {
+          "name": "shipment_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "carrier",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "kind": "dataset",
+      "urn": "urn:analytics:dataset:completed_orders",
+      "id": "completed_orders",
+      "name": "Completed orders",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "description": "A SQL-view dataset over the Orders dataset.",
+      "source": {
+        "connectionId": "__local_duckdb__",
+        "sql": "SELECT * FROM {{urn:analytics:dataset:orders}} WHERE status = 'completed'"
+      },
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "amount",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "channel",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "kind": "join",
+      "urn": "urn:analytics:join:orders_customers",
+      "id": "orders_customers",
+      "name": "Orders → customers",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "leftDatasetUrn": "urn:analytics:dataset:orders",
+      "rightDatasetUrn": "urn:analytics:dataset:customers",
+      "condition": "orders.customer_id = customers.customer_id",
+      "cardinality": "many-to-one",
+      "joinType": "left"
+    },
+    {
+      "kind": "join",
+      "urn": "urn:analytics:join:customers_geo",
+      "id": "customers_geo",
+      "name": "Customers → geography",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "leftDatasetUrn": "urn:analytics:dataset:customers",
+      "rightDatasetUrn": "urn:analytics:dataset:geo",
+      "condition": "customers.city_id = geo.city_id",
+      "cardinality": "many-to-one",
+      "joinType": "left"
+    },
+    {
+      "kind": "join",
+      "urn": "urn:analytics:join:orders_products",
+      "id": "orders_products",
+      "name": "Orders → products",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "leftDatasetUrn": "urn:analytics:dataset:orders",
+      "rightDatasetUrn": "urn:analytics:dataset:products",
+      "condition": "orders.product_id = products.product_id",
+      "cardinality": "many-to-one",
+      "joinType": "left"
+    },
+    {
+      "kind": "join",
+      "urn": "urn:analytics:join:orders_shipments",
+      "id": "orders_shipments",
+      "name": "Orders → shipments (to-many)",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "leftDatasetUrn": "urn:analytics:dataset:orders",
+      "rightDatasetUrn": "urn:analytics:dataset:shipments",
+      "condition": "orders.order_id = shipments.order_id",
+      "cardinality": "one-to-many",
+      "joinType": "left"
+    },
+    {
+      "kind": "dimension",
+      "urn": "urn:analytics:dimension:geography",
+      "id": "geography",
+      "name": "Geography",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:geo",
+      "expression": "region",
+      "dataType": "string",
+      "synonyms": [
+        "location",
+        "territory"
+      ],
+      "levels": [
+        {
+          "name": "Region",
+          "expression": "region"
+        },
+        {
+          "name": "Country",
+          "expression": "country"
+        },
+        {
+          "name": "City",
+          "expression": "city"
+        }
+      ]
+    },
+    {
+      "kind": "dimension",
+      "urn": "urn:analytics:dimension:product",
+      "id": "product",
+      "name": "Product",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:products",
+      "expression": "category",
+      "dataType": "string",
+      "levels": [
+        {
+          "name": "Category",
+          "expression": "category"
+        },
+        {
+          "name": "Subcategory",
+          "expression": "subcategory"
+        },
+        {
+          "name": "Product",
+          "expression": "product_name",
+          "label": "Product name"
+        }
+      ]
+    },
+    {
+      "kind": "dimension",
+      "urn": "urn:analytics:dimension:order_date",
+      "id": "order_date",
+      "name": "Order date",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "order_date",
+      "dataType": "date",
+      "levels": [
+        {
+          "name": "Year",
+          "expression": "year(order_date)"
+        },
+        {
+          "name": "Quarter",
+          "expression": "CAST(year(order_date) AS VARCHAR) || '-Q' || CAST(quarter(order_date) AS VARCHAR)"
+        },
+        {
+          "name": "Month",
+          "expression": "strftime(order_date, '%Y-%m')"
+        }
+      ]
+    },
+    {
+      "kind": "dimension",
+      "urn": "urn:analytics:dimension:channel",
+      "id": "channel",
+      "name": "Sales channel",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "channel",
+      "dataType": "string"
+    },
+    {
+      "kind": "dimension",
+      "urn": "urn:analytics:dimension:status",
+      "id": "status",
+      "name": "Order status",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "status",
+      "dataType": "string"
+    },
+    {
+      "kind": "dimension",
+      "urn": "urn:analytics:dimension:customer_name",
+      "id": "customer_name",
+      "name": "Customer name",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:customers",
+      "expression": "customer_name",
+      "dataType": "string",
+      "synonyms": [
+        "client name"
+      ]
+    },
+    {
+      "kind": "dimension",
+      "urn": "urn:analytics:dimension:segment",
+      "id": "segment",
+      "name": "Customer segment",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:customers",
+      "expression": "segment",
+      "dataType": "string"
+    },
+    {
+      "kind": "dimension",
+      "urn": "urn:analytics:dimension:carrier",
+      "id": "carrier",
+      "name": "Carrier",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:shipments",
+      "expression": "carrier",
+      "dataType": "string"
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:revenue",
+      "id": "revenue",
+      "name": "Revenue",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "amount",
+      "agg": "sum",
+      "synonyms": [
+        "turnover",
+        "sales"
+      ],
+      "unit": "EUR",
+      "format": "#,##0",
+      "businessDefinition": "Gross order value: list price times quantity, before discounts, every status included.",
+      "owner": "Finance — revenue reporting"
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:order_count",
+      "id": "order_count",
+      "name": "Order count",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "order_id",
+      "agg": "count",
+      "synonyms": [
+        "number of orders"
+      ]
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:active_customers",
+      "id": "active_customers",
+      "name": "Active customers",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "customer_id",
+      "agg": "count_distinct",
+      "businessDefinition": "Customers with at least one order."
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:avg_order_value",
+      "id": "avg_order_value",
+      "name": "Average order value",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "amount",
+      "agg": "avg",
+      "synonyms": [
+        "AOV",
+        "basket size"
+      ]
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:smallest_order",
+      "id": "smallest_order",
+      "name": "Smallest order",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "amount",
+      "agg": "min"
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:largest_order",
+      "id": "largest_order",
+      "name": "Largest order",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "amount",
+      "agg": "max"
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:units",
+      "id": "units",
+      "name": "Units sold",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "qty",
+      "agg": "sum"
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:returned_revenue",
+      "id": "returned_revenue",
+      "name": "Returned revenue",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "SUM(amount) FILTER (WHERE status = 'returned')",
+      "agg": "custom",
+      "description": "A custom (already aggregated) expression."
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:customer_count",
+      "id": "customer_count",
+      "name": "Customer count",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:customers",
+      "expression": "customer_id",
+      "agg": "count_distinct",
+      "synonyms": [
+        "clients",
+        "customer base"
+      ]
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:shipment_count",
+      "id": "shipment_count",
+      "name": "Shipment count",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:shipments",
+      "expression": "shipment_id",
+      "agg": "count"
+    },
+    {
+      "kind": "measure",
+      "urn": "urn:analytics:measure:completed_revenue",
+      "id": "completed_revenue",
+      "name": "Completed revenue",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:completed_orders",
+      "expression": "amount",
+      "agg": "sum",
+      "businessDefinition": "Revenue of completed orders only (the SQL-view dataset)."
+    },
+    {
+      "kind": "calculated_member",
+      "urn": "urn:analytics:calculated_member:return_rate",
+      "id": "return_rate",
+      "name": "Return rate",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "formula": "{{urn:analytics:measure:returned_revenue}} / {{urn:analytics:measure:revenue}}",
+      "format": "0.0%"
+    },
+    {
+      "kind": "parameter",
+      "urn": "urn:analytics:parameter:min_amount",
+      "id": "min_amount",
+      "name": "Minimum order amount",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "dataType": "number",
+      "default": 0
+    },
+    {
+      "kind": "parameter",
+      "urn": "urn:analytics:parameter:channels",
+      "id": "channels",
+      "name": "Channels",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "dataType": "list_string",
+      "default": [
+        "web",
+        "store",
+        "phone"
+      ],
+      "allowedValues": [
+        "web",
+        "store",
+        "phone"
+      ]
+    },
+    {
+      "kind": "parameter",
+      "urn": "urn:analytics:parameter:since",
+      "id": "since",
+      "name": "Orders since",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "dataType": "date",
+      "default": "2025-01-01"
+    },
+    {
+      "kind": "parameter",
+      "urn": "urn:analytics:parameter:include_returns",
+      "id": "include_returns",
+      "name": "Include returns",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "dataType": "boolean",
+      "default": true
+    },
+    {
+      "kind": "filter",
+      "urn": "urn:analytics:filter:completed_only",
+      "id": "completed_only",
+      "name": "Completed orders only",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "status = 'completed'"
+    },
+    {
+      "kind": "filter",
+      "urn": "urn:analytics:filter:big_orders",
+      "id": "big_orders",
+      "name": "Big orders",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "amount >= {{urn:analytics:parameter:min_amount}}"
+    },
+    {
+      "kind": "filter",
+      "urn": "urn:analytics:filter:in_channels",
+      "id": "in_channels",
+      "name": "In the chosen channels",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "channel IN {{urn:analytics:parameter:channels}}"
+    },
+    {
+      "kind": "filter",
+      "urn": "urn:analytics:filter:since_date",
+      "id": "since_date",
+      "name": "Since a date",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "order_date >= {{urn:analytics:parameter:since}}"
+    },
+    {
+      "kind": "filter",
+      "urn": "urn:analytics:filter:returns_toggle",
+      "id": "returns_toggle",
+      "name": "Returns on/off",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:orders",
+      "expression": "({{urn:analytics:parameter:include_returns}} OR status <> 'returned')"
+    },
+    {
+      "kind": "filter",
+      "urn": "urn:analytics:filter:emea_only",
+      "id": "emea_only",
+      "name": "EMEA only",
+      "tags": [
+        "semantic-layer-test"
+      ],
+      "datasetUrn": "urn:analytics:dataset:geo",
+      "expression": "region = 'EMEA'"
+    }
+  ]
+}

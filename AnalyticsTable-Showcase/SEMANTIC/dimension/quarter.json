@@ -1,0 +1,21 @@
+{
+  "businessDefinition": "Calendar quarter of the order date, written 2026-Q1.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "dataType": "string",
+  "expression": "quarter",
+  "folder": "Sales",
+  "id": "quarter",
+  "kind": "dimension",
+  "name": "Quarter",
+  "owner": "Sales operations",
+  "synonyms": [
+    "period",
+    "fiscal quarter"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:dimension:quarter"
+}

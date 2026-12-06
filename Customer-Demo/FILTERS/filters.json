@@ -1,0 +1,50 @@
+{
+  "app": "AnalyticsTableFilters",
+  "version": 1,
+  "exportedAt": "2026-10-10T06:54:26.405Z",
+  "filters": {
+    "live": [
+      {
+        "kind": "values",
+        "column": "C4",
+        "include": [
+          "Direct",
+          "Partner",
+          "",
+          "channel"
+        ]
+      }
+    ]
+  },
+  "hiddenCounts": {
+    "live": 0
+  },
+  "icons": {
+    "live": [
+      {
+        "row": 7,
+        "col": 0
+      },
+      {
+        "row": 7,
+        "col": 1
+      },
+      {
+        "row": 7,
+        "col": 2
+      },
+      {
+        "row": 7,
+        "col": 3
+      },
+      {
+        "row": 7,
+        "col": 4
+      },
+      {
+        "row": 7,
+        "col": 5
+      }
+    ]
+  }
+}

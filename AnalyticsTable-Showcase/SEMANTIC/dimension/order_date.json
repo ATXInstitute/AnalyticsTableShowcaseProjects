@@ -1,0 +1,35 @@
+{
+  "businessDefinition": "The day the order was booked.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "dataType": "date",
+  "expression": "order_date",
+  "folder": "Sales",
+  "id": "order_date",
+  "kind": "dimension",
+  "levels": [
+    {
+      "name": "Year",
+      "expression": "strftime(order_date, '%Y')"
+    },
+    {
+      "name": "Quarter",
+      "expression": "quarter"
+    },
+    {
+      "name": "Month",
+      "expression": "month"
+    }
+  ],
+  "name": "Order date",
+  "owner": "Sales operations",
+  "synonyms": [
+    "date",
+    "booking date"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:dimension:order_date"
+}

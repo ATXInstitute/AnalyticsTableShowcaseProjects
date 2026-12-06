@@ -1,0 +1,16 @@
+{
+  "businessDefinition": "Revenue divided by the number of distinct customers who ordered.",
+  "createdAt": "2026-10-31T08:00:00.000Z",
+  "formula": "{{urn:analytics:measure:revenue}} / {{urn:analytics:measure:customer_count}}",
+  "id": "revenue_per_customer",
+  "kind": "calculated_member",
+  "name": "Revenue per customer",
+  "synonyms": [
+    "revenue per client"
+  ],
+  "tags": [
+    "semantic-layer-test"
+  ],
+  "updatedAt": "2026-10-31T08:00:00.000Z",
+  "urn": "urn:analytics:calculated_member:revenue_per_customer"
+}

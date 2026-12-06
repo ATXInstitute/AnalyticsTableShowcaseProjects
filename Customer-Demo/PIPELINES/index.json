@@ -1,0 +1,11 @@
+{
+  "app": "AnalyticsTablePipelines",
+  "version": 1,
+  "slugs": [
+    "live-grow",
+    "live-tidy",
+    "monthly-clean",
+    "publish-board-pack",
+    "reset-demo"
+  ]
+}

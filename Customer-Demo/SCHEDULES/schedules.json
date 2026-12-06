@@ -1,0 +1,496 @@
+{
+  "app": "AnalyticsTableSchedules",
+  "version": 1,
+  "exportedAt": "2026-10-10T06:54:26.169Z",
+  "refreshTimeoutMinutes": 360,
+  "schedules": [
+    {
+      "id": "sch-daily-import",
+      "name": "1 — Collect today's orders file",
+      "target": {
+        "kind": "import",
+        "label": "northwind-daily-orders.xlsx → daily_import",
+        "spec": {
+          "format": "xlsx",
+          "source": {
+            "kind": "local",
+            "path": "${sampleDir}\\northwind-daily-orders.xlsx"
+          },
+          "destination": {
+            "tabId": "live",
+            "tabName": "Live",
+            "startCell": "C1R52",
+            "asBinding": true,
+            "table": "daily_import"
+          },
+          "options": {
+            "shape": {
+              "hasHeader": true
+            },
+            "load": {
+              "writeMode": "replace"
+            }
+          }
+        }
+      },
+      "timeOfDay": "06:05",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "timeZone": "Europe/Warsaw",
+      "sequenceOrder": 1,
+      "runAtStartup": false,
+      "catchUpMissed": true,
+      "enabled": false
+    },
+    {
+      "id": "sch-live-grow",
+      "name": "2 — Merge and grow the live table",
+      "target": {
+        "kind": "pipeline",
+        "pipelineId": "pipe-live-grow",
+        "refreshFirst": false,
+        "label": "Live grow — merge the file, then add a day"
+      },
+      "timeOfDay": "06:10",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "timeZone": "Europe/Warsaw",
+      "sequenceOrder": 2,
+      "runAtStartup": false,
+      "catchUpMissed": true,
+      "enabled": false
+    },
+    {
+      "id": "sch-live-tidy",
+      "name": "3 — Re-read and tidy the live block",
+      "target": {
+        "kind": "pipeline",
+        "pipelineId": "pipe-live-tidy",
+        "refreshFirst": true,
+        "label": "Live tidy — re-read, sort, paint"
+      },
+      "timeOfDay": "06:15",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "timeZone": "Europe/Warsaw",
+      "sequenceOrder": 3,
+      "runAtStartup": false,
+      "catchUpMissed": true,
+      "enabled": false
+    },
+    {
+      "id": "sch-import",
+      "name": "4 — Import the supplier file",
+      "target": {
+        "kind": "import",
+        "label": "northwind-june.xlsx → Import",
+        "spec": {
+          "format": "xlsx",
+          "source": {
+            "kind": "local",
+            "path": "${sampleDir}\\northwind-june.xlsx"
+          },
+          "destination": {
+            "tabId": "import",
+            "tabName": "Import",
+            "startCell": "C2R32",
+            "asBinding": true,
+            "table": "raw_import"
+          },
+          "options": {
+            "shape": {
+              "hasHeader": true
+            },
+            "load": {
+              "writeMode": "replace"
+            }
+          }
+        }
+      },
+      "timeOfDay": "06:30",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "timeZone": "Europe/Warsaw",
+      "sequenceOrder": 4,
+      "runAtStartup": false,
+      "catchUpMissed": true,
+      "enabled": false
+    },
+    {
+      "id": "sch-refresh",
+      "name": "5 — Refresh every pinned query",
+      "target": {
+        "kind": "allBindings"
+      },
+      "timeOfDay": "06:35",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "timeZone": "Europe/Warsaw",
+      "sequenceOrder": 5,
+      "runAtStartup": false,
+      "catchUpMissed": true,
+      "enabled": false
+    },
+    {
+      "id": "sch-clean",
+      "name": "6 — Clean and mask",
+      "target": {
+        "kind": "pipeline",
+        "pipelineId": "pipe-monthly-clean",
+        "refreshFirst": true,
+        "label": "Monthly clean"
+      },
+      "timeOfDay": "06:40",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "timeZone": "Europe/Warsaw",
+      "sequenceOrder": 6,
+      "runAtStartup": false,
+      "catchUpMissed": true,
+      "enabled": false
+    },
+    {
+      "id": "sch-extract",
+      "name": "7 — Publish the masked extract",
+      "target": {
+        "kind": "export",
+        "label": "Masked customer extract → .xlsx",
+        "spec": {
+          "source": {
+            "kind": "grid",
+            "tabId": "pipeline",
+            "firstRowAsHeader": true
+          },
+          "dest": {
+            "kind": "xlsx",
+            "dirPath": "${outDir}",
+            "fileName": "Northwind-masked-${asOf}",
+            "sheetName": "Masked extract",
+            "includeHeader": true
+          }
+        }
+      },
+      "timeOfDay": "06:45",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "timeZone": "Europe/Warsaw",
+      "sequenceOrder": 7,
+      "runAtStartup": false,
+      "catchUpMissed": true,
+      "enabled": false
+    },
+    {
+      "id": "sch-pdf",
+      "name": "8 — Print the board pack",
+      "target": {
+        "kind": "pipeline",
+        "pipelineId": "pipe-publish-board-pack",
+        "refreshFirst": true,
+        "label": "Publish — aggregate, format, print the board pack"
+      },
+      "timeOfDay": "07:00",
+      "daysOfWeek": [
+        1
+      ],
+      "timeZone": "Europe/Warsaw",
+      "sequenceOrder": 8,
+      "runAtStartup": false,
+      "catchUpMissed": true,
+      "enabled": false
+    },
+    {
+      "id": "sch-summary",
+      "name": "9 — Mail-round the dashboard summary",
+      "target": {
+        "kind": "export",
+        "label": "Dashboard summary → PDF",
+        "spec": {
+          "source": {
+            "kind": "grid",
+            "tabId": "sales",
+            "firstRowAsHeader": true
+          },
+          "dest": {
+            "kind": "pdf",
+            "dirPath": "${outDir}",
+            "fileName": "Northwind-dashboard-${asOf}",
+            "reportId": "rpt-dashboard-summary"
+          }
+        }
+      },
+      "timeOfDay": "07:15",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "timeZone": "Europe/Warsaw",
+      "sequenceOrder": 9,
+      "runAtStartup": false,
+      "catchUpMissed": true,
+      "enabled": false
+    },
+    {
+      "id": "sch-backup",
+      "name": "10 — Back the project up",
+      "target": {
+        "kind": "backup",
+        "label": "Whole project → BACKUPS, newest four kept",
+        "spec": {
+          "destPath": "${backupDir}",
+          "maxVersions": 4
+        }
+      },
+      "timeOfDay": "23:00",
+      "daysOfWeek": [
+        0
+      ],
+      "timeZone": "Europe/Warsaw",
+      "sequenceOrder": 10,
+      "runAtStartup": false,
+      "catchUpMissed": true,
+      "enabled": false
+    }
+  ],
+  "runs": {
+    "sch-daily-import": {
+      "status": "ok",
+      "lastRunAt": "2026-09-25T04:05:00.000Z",
+      "lastDurationMs": 1140
+    },
+    "sch-live-grow": {
+      "status": "ok",
+      "lastRunAt": "2026-09-25T04:10:00.000Z",
+      "lastDurationMs": 2310
+    },
+    "sch-live-tidy": {
+      "status": "ok",
+      "lastRunAt": "2026-09-25T04:15:00.000Z",
+      "lastDurationMs": 1870
+    },
+    "sch-import": {
+      "status": "ok",
+      "lastRunAt": "2026-09-25T04:30:00.000Z",
+      "lastDurationMs": 3450
+    },
+    "sch-refresh": {
+      "status": "ok",
+      "lastRunAt": "2026-09-25T04:35:00.000Z",
+      "lastDurationMs": 4920
+    },
+    "sch-clean": {
+      "status": "ok",
+      "lastRunAt": "2026-09-25T04:40:00.000Z",
+      "lastDurationMs": 2680
+    },
+    "sch-extract": {
+      "status": "ok",
+      "lastRunAt": "2026-09-25T04:45:00.000Z",
+      "lastDurationMs": 1260
+    },
+    "sch-pdf": {
+      "status": "ok",
+      "lastRunAt": "2026-09-21T05:00:00.000Z",
+      "lastDurationMs": 9740
+    },
+    "sch-summary": {
+      "status": "ok",
+      "lastRunAt": "2026-09-25T05:15:00.000Z",
+      "lastDurationMs": 5310
+    },
+    "sch-backup": {
+      "status": "interrupted",
+      "lastRunAt": "2026-09-20T21:00:00.000Z"
+    }
+  },
+  "importRuns": [
+    {
+      "id": "imp-0002",
+      "at": "2026-09-25T04:30:00.000Z",
+      "status": "ok",
+      "durationMs": 3450,
+      "trigger": "schedule",
+      "sourceKind": "local",
+      "sourceLabel": "${projectDir}\\SAMPLES\\northwind-june.xlsx",
+      "format": "xlsx",
+      "scheduleId": "sch-import",
+      "scheduleName": "4 — Import the supplier file",
+      "destination": "Import!C2R32",
+      "table": "raw_import",
+      "writeMode": "replace",
+      "rows": 20,
+      "columns": 9
+    },
+    {
+      "id": "imp-0001",
+      "at": "2026-09-25T04:05:00.000Z",
+      "status": "ok",
+      "durationMs": 1140,
+      "trigger": "schedule",
+      "sourceKind": "local",
+      "sourceLabel": "${projectDir}\\SAMPLES\\northwind-daily-orders.xlsx",
+      "format": "xlsx",
+      "scheduleId": "sch-daily-import",
+      "scheduleName": "1 — Collect today's orders file",
+      "destination": "Live!C2R34",
+      "table": "daily_import",
+      "writeMode": "replace",
+      "rows": 9,
+      "columns": 6
+    },
+    {
+      "id": "imp-0004",
+      "at": "2026-09-24T04:30:00.000Z",
+      "status": "ok",
+      "durationMs": 3340,
+      "trigger": "schedule",
+      "sourceKind": "local",
+      "sourceLabel": "${projectDir}\\SAMPLES\\northwind-june.xlsx",
+      "format": "xlsx",
+      "scheduleId": "sch-import",
+      "scheduleName": "4 — Import the supplier file",
+      "destination": "Import!C2R32",
+      "table": "raw_import",
+      "writeMode": "replace",
+      "rows": 20,
+      "columns": 9
+    },
+    {
+      "id": "imp-0003",
+      "at": "2026-09-24T04:05:00.000Z",
+      "status": "ok",
+      "durationMs": 1080,
+      "trigger": "schedule",
+      "sourceKind": "local",
+      "sourceLabel": "${projectDir}\\SAMPLES\\northwind-daily-orders.xlsx",
+      "format": "xlsx",
+      "scheduleId": "sch-daily-import",
+      "scheduleName": "1 — Collect today's orders file",
+      "destination": "Live!C2R34",
+      "table": "daily_import",
+      "writeMode": "replace",
+      "rows": 9,
+      "columns": 6
+    },
+    {
+      "id": "imp-0006",
+      "at": "2026-09-23T07:12:00.000Z",
+      "status": "ok",
+      "durationMs": 3620,
+      "trigger": "manual",
+      "sourceKind": "local",
+      "sourceLabel": "${projectDir}\\SAMPLES\\northwind-june.xlsx",
+      "format": "xlsx",
+      "destination": "Import!C2R32",
+      "table": "raw_import",
+      "note": "Run by hand once the file arrived.",
+      "writeMode": "replace",
+      "rows": 20,
+      "columns": 9
+    },
+    {
+      "id": "imp-0007",
+      "at": "2026-09-23T04:30:00.000Z",
+      "status": "failed",
+      "durationMs": 41180,
+      "trigger": "schedule",
+      "sourceKind": "local",
+      "sourceLabel": "${projectDir}\\SAMPLES\\northwind-june.xlsx",
+      "format": "xlsx",
+      "scheduleId": "sch-import",
+      "scheduleName": "4 — Import the supplier file",
+      "destination": "Import!C2R32",
+      "table": "raw_import",
+      "error": "Excel file not found at ${projectDir}\\SAMPLES\\northwind-june.xlsx",
+      "attempts": 3
+    },
+    {
+      "id": "imp-0005",
+      "at": "2026-09-23T04:05:00.000Z",
+      "status": "ok",
+      "durationMs": 1020,
+      "trigger": "schedule",
+      "sourceKind": "local",
+      "sourceLabel": "${projectDir}\\SAMPLES\\northwind-daily-orders.xlsx",
+      "format": "xlsx",
+      "scheduleId": "sch-daily-import",
+      "scheduleName": "1 — Collect today's orders file",
+      "destination": "Live!C2R34",
+      "table": "daily_import",
+      "writeMode": "replace",
+      "rows": 9,
+      "columns": 6
+    },
+    {
+      "id": "imp-0009",
+      "at": "2026-09-22T04:30:00.000Z",
+      "status": "ok",
+      "durationMs": 3120,
+      "trigger": "schedule",
+      "sourceKind": "local",
+      "sourceLabel": "${projectDir}\\SAMPLES\\northwind-june.xlsx",
+      "format": "xlsx",
+      "scheduleId": "sch-import",
+      "scheduleName": "4 — Import the supplier file",
+      "destination": "Import!C2R32",
+      "table": "raw_import",
+      "writeMode": "replace",
+      "rows": 20,
+      "columns": 9
+    },
+    {
+      "id": "imp-0008",
+      "at": "2026-09-22T04:05:00.000Z",
+      "status": "ok",
+      "durationMs": 960,
+      "trigger": "schedule",
+      "sourceKind": "local",
+      "sourceLabel": "${projectDir}\\SAMPLES\\northwind-daily-orders.xlsx",
+      "format": "xlsx",
+      "scheduleId": "sch-daily-import",
+      "scheduleName": "1 — Collect today's orders file",
+      "destination": "Live!C2R34",
+      "table": "daily_import",
+      "writeMode": "replace",
+      "rows": 9,
+      "columns": 6
+    }
+  ]
+}

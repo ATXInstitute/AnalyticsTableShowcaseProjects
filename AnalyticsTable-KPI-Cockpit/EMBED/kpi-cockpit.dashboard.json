@@ -1,0 +1,105 @@
+{
+  "kind": "dashboard",
+  "urn": "urn:analytics:dashboard:kpi_cockpit",
+  "id": "kpi_cockpit",
+  "name": "KPI Cockpit (governed)",
+  "layout": {
+    "cols": 12,
+    "rowHeight": 32
+  },
+  "widgets": [
+    {
+      "id": "when",
+      "type": "filter",
+      "mode": "date",
+      "defaultPreset": "all",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "dimensionUrn": "urn:analytics:dimension:kc_order_date",
+      "title": "Order date"
+    },
+    {
+      "id": "where",
+      "type": "filter",
+      "layout": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 3
+      },
+      "dimensionUrn": "urn:analytics:dimension:kc_region",
+      "title": "Region"
+    },
+    {
+      "id": "mtd",
+      "type": "kpi",
+      "title": "Revenue · month to date",
+      "layout": {
+        "x": 0,
+        "y": 3,
+        "w": 4,
+        "h": 4
+      },
+      "measureUrn": "urn:analytics:measure:kc_revenue",
+      "unit": "€",
+      "dateDimensionUrn": "urn:analytics:dimension:kc_order_date",
+      "period": "month",
+      "comparison": "previousPeriod",
+      "deltaMode": "both"
+    },
+    {
+      "id": "quarter",
+      "type": "kpi",
+      "title": "Orders · last full quarter",
+      "layout": {
+        "x": 4,
+        "y": 3,
+        "w": 4,
+        "h": 4
+      },
+      "measureUrn": "urn:analytics:measure:kc_orders_count",
+      "dateDimensionUrn": "urn:analytics:dimension:kc_order_date",
+      "period": "quarter",
+      "periodMode": "lastComplete",
+      "comparison": "previousYear"
+    },
+    {
+      "id": "ytd",
+      "type": "kpi",
+      "title": "Revenue · year to date",
+      "layout": {
+        "x": 8,
+        "y": 3,
+        "w": 4,
+        "h": 4
+      },
+      "measureUrn": "urn:analytics:measure:kc_revenue",
+      "unit": "€",
+      "dateDimensionUrn": "urn:analytics:dimension:kc_order_date",
+      "period": "year",
+      "comparison": "target",
+      "target": 3000000,
+      "display": "bullet"
+    },
+    {
+      "id": "byregion",
+      "type": "chart",
+      "chartType": "bar",
+      "title": "Revenue by region",
+      "layout": {
+        "x": 0,
+        "y": 7,
+        "w": 12,
+        "h": 7
+      },
+      "measureUrns": [
+        "urn:analytics:measure:kc_revenue"
+      ],
+      "dimensionUrn": "urn:analytics:dimension:kc_region"
+    }
+  ]
+}

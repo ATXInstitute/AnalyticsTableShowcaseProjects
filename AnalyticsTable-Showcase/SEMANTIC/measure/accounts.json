@@ -1,0 +1,21 @@
+{
+  "agg": "count_distinct",
+  "businessDefinition": "Distinct customers with at least one order line.",
+  "createdAt": "2026-11-07T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:sales",
+  "expression": "customer",
+  "folder": "Sales",
+  "id": "accounts",
+  "kind": "measure",
+  "name": "Active accounts",
+  "owner": "Sales operations",
+  "synonyms": [
+    "customers",
+    "active customers"
+  ],
+  "tags": [
+    "showcase"
+  ],
+  "updatedAt": "2026-11-07T08:00:00.000Z",
+  "urn": "urn:analytics:measure:accounts"
+}

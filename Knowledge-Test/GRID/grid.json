@@ -1,0 +1,51 @@
+{
+  "app": "AnalyticsTableGrid",
+  "version": 1,
+  "savedAt": "2026-11-10T22:06:44.943Z",
+  "columnSizes": {
+    "overview": {
+      "C1": 50,
+      "C2": 110,
+      "C3": 380,
+      "C4": 300,
+      "C5": 380,
+      "C6": 100
+    },
+    "pins": {
+      "C1": 80,
+      "C2": 80,
+      "C3": 100,
+      "C4": 420,
+      "C5": 110
+    },
+    "readme": {
+      "C1": 320,
+      "C2": 320,
+      "C3": 560
+    },
+    "limits": {
+      "C1": 200,
+      "C2": 90,
+      "C3": 90,
+      "C4": 120
+    },
+    "expected": {
+      "C1": 230,
+      "C2": 470,
+      "C3": 470
+    }
+  },
+  "rowSizes": {},
+  "columnColors": {},
+  "hiddenColumns": {},
+  "hiddenRows": {},
+  "condRules": [],
+  "outlineGroups": {},
+  "cellMerges": {},
+  "formatVersion": 2,
+  "savedBy": {
+    "app": "AnalyticsTable",
+    "version": "1.6.0",
+    "format": 2
+  }
+}

@@ -1,0 +1,1 @@
+CREATE TABLE my_copy AS SELECT * FROM trades

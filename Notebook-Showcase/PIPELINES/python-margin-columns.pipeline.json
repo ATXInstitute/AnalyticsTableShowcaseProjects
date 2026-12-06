@@ -1,0 +1,62 @@
+{
+  "app": "AnalyticsTablePipeline",
+  "version": 1,
+  "id": "nb-python-margin",
+  "name": "Python - margin columns",
+  "slug": "python-margin-columns",
+  "binding": {
+    "kind": "gridRange",
+    "sheetId": "nb-sales",
+    "range": {
+      "startRow": 0,
+      "endRow": 24,
+      "startCol": 0,
+      "endCol": 3
+    },
+    "includeHeaders": true,
+    "label": "Sales C1R1:C4R25"
+  },
+  "steps": [
+    {
+      "id": "nb-py-margin",
+      "order": 1,
+      "type": "runPython",
+      "enabled": true,
+      "label": "Run Python (7 lines)",
+      "params": {
+        "code": "df = input.copy()\n# Values read from a sheet can arrive as text: make the two numbers numbers.\nfor col in ['Revenue', 'Cost']:\n    df[col] = pd.to_numeric(df[col], errors='coerce')\ndf['Margin'] = df['Revenue'] - df['Cost']\ndf['Margin %'] = (df['Margin'] / df['Revenue'] * 100).round(1)\nprint('Rows:', len(df), '| average margin %:', round(df['Margin %'].mean(), 1))\noutput = df",
+        "inputName": "input",
+        "limit": 10000,
+        "timeoutSec": 60,
+        "placement": {
+          "enabled": false,
+          "startCell": "C1R1",
+          "mode": "pin",
+          "includeHeaders": true
+        }
+      }
+    },
+    {
+      "id": "nb-py-totals",
+      "order": 2,
+      "type": "runPython",
+      "enabled": true,
+      "label": "Run Python (6 lines)",
+      "params": {
+        "code": "df = input.copy()\nfor col in ['Revenue', 'Margin']:\n    df[col] = pd.to_numeric(df[col], errors='coerce')\ntotals = df.groupby('Region', as_index=False)[['Revenue', 'Margin']].sum()\ntotals['Margin %'] = (totals['Margin'] / totals['Revenue'] * 100).round(1)\nprint(totals.to_string(index=False))",
+        "inputName": "input",
+        "limit": 10000,
+        "timeoutSec": 60,
+        "placement": {
+          "enabled": false,
+          "startCell": "C1R1",
+          "mode": "pin",
+          "includeHeaders": true
+        }
+      }
+    }
+  ],
+  "onError": "stop",
+  "createdAt": "2026-12-03T20:00:00.000Z",
+  "updatedAt": "2026-12-03T20:00:00.000Z"
+}

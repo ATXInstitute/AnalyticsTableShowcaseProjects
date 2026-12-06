@@ -1,0 +1,65 @@
+{
+  "app": "AnalyticsTableLists",
+  "version": 1,
+  "exportedAt": "2026-10-10T06:54:26.464Z",
+  "lists": [
+    {
+      "id": "list-status",
+      "name": "Delivery status",
+      "source": {
+        "kind": "manual",
+        "values": [
+          "On track",
+          "Watch",
+          "At risk",
+          "Complete"
+        ]
+      },
+      "values": [
+        "On track",
+        "Watch",
+        "At risk",
+        "Complete"
+      ],
+      "allowBlank": false,
+      "sortValues": false,
+      "createdAt": "2026-06-01T09:00:00.000Z",
+      "updatedAt": "2026-06-01T09:00:00.000Z"
+    },
+    {
+      "id": "list-products-duckdb",
+      "name": "Products (from DuckDB)",
+      "source": {
+        "kind": "query",
+        "sql": "SELECT DISTINCT product FROM sales ORDER BY 1",
+        "column": "product"
+      },
+      "values": [
+        "Atlas",
+        "Falcon",
+        "Meridian"
+      ],
+      "lastRefreshedAt": "2026-06-30T06:35:00.000Z",
+      "allowBlank": false,
+      "sortValues": true,
+      "createdAt": "2026-06-01T09:00:00.000Z",
+      "updatedAt": "2026-06-30T06:35:00.000Z"
+    }
+  ],
+  "assignments": {
+    "design": {
+      "7:2": "list-products-duckdb",
+      "7:3": "list-status",
+      "8:2": "list-products-duckdb",
+      "8:3": "list-status",
+      "9:2": "list-products-duckdb",
+      "9:3": "list-status",
+      "10:2": "list-products-duckdb",
+      "10:3": "list-status",
+      "11:2": "list-products-duckdb",
+      "11:3": "list-status",
+      "12:2": "list-products-duckdb",
+      "12:3": "list-status"
+    }
+  }
+}

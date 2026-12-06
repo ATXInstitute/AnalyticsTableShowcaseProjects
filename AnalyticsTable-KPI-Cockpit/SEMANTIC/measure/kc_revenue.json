@@ -1,0 +1,17 @@
+{
+  "agg": "sum",
+  "createdAt": "2026-12-04T08:00:00.000Z",
+  "datasetUrn": "urn:analytics:dataset:kc_orders",
+  "expression": "revenue",
+  "folder": "KPI Cockpit",
+  "format": "#,##0",
+  "id": "kc_revenue",
+  "kind": "measure",
+  "name": "Revenue",
+  "owner": "Sales operations",
+  "tags": [
+    "kpi-cockpit"
+  ],
+  "updatedAt": "2026-12-04T08:00:00.000Z",
+  "urn": "urn:analytics:measure:kc_revenue"
+}
